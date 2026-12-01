@@ -1,3 +1,13 @@
+### [krateo-blueprints/keycloak-provider-kog 0.16.1](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.16.1) — 2026-12-01
+
+- **`KeycloakClientRegistrationPolicy` with all-`[]` fields now documented as requiring oasgen-provider ≥ 0.93.0.** On 0.92.0, a single-key policy set to `[]` entered `DriftNotConverging` after repeated reconcile attempts; on 0.93.0 it reaches `Ready=True` with zero updates. The chart floor remains ≥ 0.91.1; upgrade oasgen-provider if you observe this drift pattern. (#79)
+- Switched the release pipeline from the repo-local `release-tag.yaml` to the shared `release-oci` 3.5.1 workflow (blueprints channel). `compositiondefinition.yaml` now lives beside `Chart.yaml` as required by that workflow; `hack/check-chart-push.py` is removed. (#87)
+- Added `retracted-versions.yaml` listing chart versions the installer's retraction gate must not pin. (#85)
+
+[full note](notes/keycloak-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.44](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.44) — 2026-10-21
 
 Tenants no longer need to carry platform-level secrets or know platform topology details in their CR. Every template now calls `selfservice-krateo.applyPlatform` first, which merges keys from the `<parentBrokerNamespace>/selfservice-platform` ConfigMap over the tenant CR. When the ConfigMap is present, it wins for:

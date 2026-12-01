@@ -1,0 +1,220 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.44](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.44) — 2026-10-21
+
+Tenants no longer need to carry platform-level secrets or know platform topology details in their CR. Every template now calls `selfservice-krateo.applyPlatform` first, which merges keys from the `<parentBrokerNamespace>/selfservice-platform` ConfigMap over the tenant CR. When the ConfigMap is present, it wins for:
+- `ingress.domain`, `ingress.issuer`, `ingress.class`
+- `llm-gateway-url`
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.43](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.43) — 2026-10-21
+
+- **Edge gateway: portal had no healthy backends** — the tenant edge's frontend alias Service was selecting on `app.kubernetes.io/name=krateo-frontend`, but the frontend pod deployed by installer 0.3.429's frontend chart carries the label `app.kubernetes.io/name=frontend`. This label mismatch left the portal hostname with no endpoints, resulting in failed requests. The selector in `chart/templates/ingress.yaml` is now corrected to match the actual pod label. The `authn`, `snowplow`, and `krateo-sse-proxy` aliases were already correct and are unchanged.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.42](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.42) — 2026-10-21
+
+**Tenant edge Gateway could not reach the agentgateway xDS controller** — when `childKrateo.ingress.domain` is set, the tenant gets its own Gateway whose agentgateway proxy needs to pull config over xDS from `agentgateway.krateo-system:9978`. The full isolation policy introduced in 0.2.33 only allowed the parent gateway's pods in `krateo-system`, so the edge proxy was never configured.
+A new `tenantIsolation.edgeControlPlane` egress rule is now added to the NetworkPolicy, permitting TCP 9978 to pods labelled `app.kubernetes.io/name=agentgateway` in `krateo-system`. The rule is only rendered when `ingress.domain` is set; installations without a custom domain are unaffected.
+**Files changed:** `chart/templates/networkpolicy.yaml`, `chart/values.schema.json`, `chart/values.yaml`
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.41](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.41) — 2026-10-21
+
+**Fresh child Autopilot agent never came up unattended** — kagent (0.10.1) does not retry an Agent whose referenced sub-agent did not yet exist at creation time. Because the Autopilot agent and the agents it calls are all created in the same release, every new child hit this: the Autopilot agent stayed `Accepted=False` indefinitely and required a manual `kagent-controller` restart. Both children on the GKE demo were affected.
+A new CronJob (`childKrateo.agents.kagentSettle`) is now delivered into each child cluster (runs every 3 minutes, `alpine/k8s:1.36.5`, non-root, read-only rootfs, Role scoped to reading kagent Agent/MCPServer/ModelConfig objects and patching the `kagent-controller` Deployment). When an Agent is stuck on a `"<Kind>.kagent.dev <name> not found"` error and that object now exists, the job restarts `kagent-controller` once. A genuinely missing reference is left alone, preventing restart loops.
+The workaround is enabled by default when `agents` is enabled, and absent when agents are disabled or the feature flag is off. Remove once [kagent-dev/kagent#2599](upstream) is fixed.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
+### [krateo-blueprints/ingress-blueprint 0.14.0](https://github.com/krateo-blueprints/ingress-blueprint/releases/tag/0.14.0) — 2026-10-20
+
+- **Per-tenant LLM spend in ClickHouse** — the `llm.metering.tenantLabel` policy now stamps the tenant identifier onto access-log lines (`frontend.accessLog.attributes`) in addition to the Prometheus metrics label. Because the platform ships telemetry to ClickHouse via OTel log collection rather than scraping `/metrics`, the metrics label was never reaching the store; the access-log attribute is. SQL queries over `otel_logs` can now aggregate LLM cost and call counts per tenant. No configuration change is required if `llm.metering.tenantLabel` is already set; the attribute is emitted automatically from this release onward. (`agentgateway/templates/llm.yaml`, `agentgateway/values.yaml`)
+
+[full note](notes/ingress-blueprint.md)
+
+---
+
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.40](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.40) — 2026-10-20
+
+The trust anchor for trial and plan resolution moves from tenant namespace annotations
+to three ConfigMaps in `krateo-system`:
+- **`tenant-onboarding`** (written by the SaaS installer): `default-llm-plan`,
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.39](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.39) — 2026-10-20
+
+- **trial-reaper:** Fixed a bug in `trial-teardown.sh` where the tenant-namespace guard combined a name argument with a label selector (`kubectl get namespace <name> -l <label>`), which kubectl rejects outright. Any label-qualified tenant namespace (e.g. one carrying `krateo.io/tenant=true` but not prefixed with `tenant-`) would fail the guard on every reaper pass and never be torn down. The fix lists namespaces by label and matches the name from the results instead. The old behaviour failed safe — nothing was deleted incorrectly — but expired trials were silently skipped.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.38](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.38) — 2026-10-20
+
+**Tenants could bypass trial expiry and escalate LLM credit plan** — two privilege-escalation paths closed:
+- A tenant with write access to their own `SelfserviceKrateo` CR could remove the `trial.krateo.io/duration-hours` annotation and never expire. Trial duration is now anchored to the **tenant namespace** annotation (`duration-hours`), which is cluster-scoped and therefore beyond tenant reach. CR-level annotations are ignored by the reaper.
+- Since 0.2.32, `childKrateo.agents.plan: standard` in the CR allowed a tenant to claim a larger LLM credit. The client key's plan is now resolved from the namespace annotation `llm.krateo.io/plan` (via Helm lookup; the CDC can read namespaces), overriding the tenant-editable CR field.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.37](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.37) — 2026-10-20
+
+The per-tenant `trial.reaper` block in `selfservice-krateo` was broken in multiple ways and has been replaced by a new standalone `trial-reaper` chart that runs once per platform rather than once per tenant.
+**What was wrong with the old reaper:**
+- The image (`ghcr.io/krateo-blueprints/kubectl-python:latest`) does not exist; preflight skips `:latest` tags so CI never caught this — the reaper would fail at pod start.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.36](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.36) — 2026-10-20
+
+**`childKrateo.nodes.mode` default changed from `real` to `fake`.**
+Existing deployments that rely on the default `real` mode will now expose fake node data to tenants after upgrading. To restore the previous behaviour, explicitly set `childKrateo.nodes.mode: real` in your values.
+- **Fake node mode is now the default.** Tenants no longer see external IPs, host kernel/OS details, or cloud-provider node labels (e.g. the 34 GKE labels a real node carries). Instead, tenants see 6 generic labels and generated capacity values. Only node names remain real. This closes the T4 node-exposure finding.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.35](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.35) — 2026-10-20
+
+Adds `childKrateo.nodes.mode` to control how the child vcluster surfaces nodes to tenants.
+- **`real`** (default, unchanged) — existing behaviour; vcluster syncs real nodes from the host.
+- **`fake`** — sets `sync.fromHost.nodes.enabled: false` in the child vcluster config, causing vcluster OSS to generate fake nodes. Only the node name comes from the host; addresses, labels, capacity, and OS metadata are synthesised. This closes information that real-node sync currently leaks to tenants (verified: real external IPs, kernel/OS version, all 34 node labels; internal IPs were already masked by vcluster).
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.34](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.34) — 2026-10-20
+
+**DNS resolution broken under full isolation on GKE (NodeLocal DNSCache)**
+The full-isolation `NetworkPolicy` introduced in 0.2.33 timed out all DNS lookups from tenant pods on GKE clusters running Calico. GKE's NodeLocal DNSCache answers the `kube-dns` Service IP directly on the node's host network without DNAT, so the `kube-system` pod selector in the egress rule never matched and every name resolution failed. Internet egress and the LLM broker failed by hostname while raw-IP targets still worked.
+**Fix:** a new `tenantIsolation.dnsCIDRs` value accepts one or more DNS addresses (e.g. the NodeLocal DNSCache address `169.254.20.10`) and adds them to the DNS egress rule on port 53 only. Legacy mode (isolation disabled) is unchanged.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.33](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.33) — 2026-10-20
+
+The previous NetworkPolicy was ingress-only. That had two problems:
+- **LoadBalancer-exposed tenants broke** when the policy was enforced: external clients and health checks are not pod sources, so they were refused.
+- **Egress was entirely open**, meaning a tenant pod could reach the parent cluster's `krateo-system` internals and node ports.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
+### [krateo-blueprints/ingress-blueprint 0.13.0](https://github.com/krateo-blueprints/ingress-blueprint/releases/tag/0.13.0) — 2026-10-20
+
+`credits.enabled` now renders an `AgentgatewayPolicy/llm-credits` on the LLM route using agentgateway's own LOCAL token bucket, keyed by `apiKey.tenant`. The external-balance-service design (Envoy RLS `backendRef`) has been removed entirely — it was never built.
+**What changed in `values.yaml` / `values.schema.json`:**
+- `domain`, `costExpression`, `perRequestCap`, and `service` keys are gone. Remove them from any overrides.
+
+[full note](notes/ingress-blueprint.md)
+
+---
+
+### [krateo-blueprints/ingress-blueprint 0.12.0](https://github.com/krateo-blueprints/ingress-blueprint/releases/tag/0.12.0) — 2026-10-20
+
+- **agentgateway: bumped upstream 1.4.1 → 1.6.0 to fix broken tool calls on Vertex Gemini 3.6+.**
+  On 1.4.1, every tool round-trip routed to Vertex Gemini ≥ 3.6 failed with
+  `400 "Requests ending with a model turn are not supported"`. The upstream
+
+[full note](notes/ingress-blueprint.md)
+
+---
+
+### [krateo-blueprints/ingress-blueprint 0.11.0](https://github.com/krateo-blueprints/ingress-blueprint/releases/tag/0.11.0) — 2026-10-20
+
+`agentgateway` now supports a `llm.metering.tenantLabel` option (enabled by default when `llm` is on) that renders an `AgentgatewayPolicy` on the Gateway adding a `tenant` Prometheus label to `agentgateway_gen_ai_client_token_usage` metrics. Previously, all tenants' LLM token usage collapsed into a single series; now each series is tagged with the tenant identity derived from the authenticated API key's metadata (`apiKey.tenant`). Non-LLM requests carry `tenant="unknown"`. Cardinality scales with the number of tenants.
+Set `llm.metering.tenantLabel.enabled: false` to disable if the added cardinality is unwanted.
+A CI fix ensures release notes are actually generated and published for this repo. `secrets: inherit` does not propagate secrets across GitHub organisation boundaries into a reusable workflow; the symptom was silent — the gate condition evaluated false, all steps were skipped, and the job still reported success. Secrets are now passed explicitly by name.
+
+[full note](notes/ingress-blueprint.md)
+
+---
+
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.31](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.31) — 2026-10-20
+
+Child clusters with `agents.enabled` previously registered every agent CompositionDefinition but all chart pulls failed because no credential was available for the private `ghcr.io/krateo-agentiko` registry, leaving Autopilot permanently unstarted.
+A new opt-in field `childKrateo.agents.registryPull.secretName` names a Secret in the **parent** cluster that holds a scoped read token. At render time the blueprint:
+1. Copies the token into the child cluster as `agentiko-registry-pull`.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.30](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.30) — 2026-10-20
+
+- **vcluster**: Removed `componentValues.portal.tenant` from the child installer values. Installer 0.3.429 (introduced in 0.2.28) sets `additionalProperties: false` on `componentValues.portal` and has no `tenant` key, causing every child init-helm install to fail with `additional properties 'tenant' not allowed`. This prevented any Krateo from actually installing inside a child cluster despite the control plane appearing healthy.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.29](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.29) — 2026-10-20
+
+Removes the `patches:` list from `vcluster.sync.fromHost.nodes` in `chart/values.yaml`.
+The T4 host-node identity redaction added in 0.2.28 used `vcluster.sync.fromHost.nodes.patches`, which is a vCluster Pro feature (`vcp-distro-translate-patches`). On clusters without a Pro license the vCluster syncer crash-loops at startup with:
+> you are trying to use a vCluster pro feature 'Translate Patches' … not available in the open source vcluster
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.28](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.28) — 2026-10-19
+
+A new `childKrateo.agents` block provisions the coreAgents fleet inside a child cluster and routes all of its model traffic through the **parent** platform's agentgateway LLM broker (OpenAI wire format). The child holds no cloud credential; it presents a per-tenant client key that the parent's `llm-client-keys` policy accepts. The parent translates OpenAI → Vertex and meters each tenant's token spend centrally. The child-side raw key is seeded inside vcluster init manifests; deleting the SelfserviceKrateo CR (Helm uninstall) revokes the key automatically.
+**Default: disabled.** When `childKrateo.agents.enabled` is false the render is byte-identical to 0.2.27 — no LLM egress, no coreAgents.
+Also bumps `childKrateo.installer.version` from 0.3.39 → **0.3.429** to match the GKE demo parent.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
+### [krateo-blueprints/github-provider-kog 0.4.0](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.4.0) — 2026-10-19
+
+This release depends on the normalize-findby-before-match fix shipped in oasgen-provider 0.25.0 (#145 upstream). Clusters running an older version will not recover PullRequest CRs correctly.
+A `PullRequest` CR that has no `status.number` (e.g. after a controller restart before the status was written, or after a manual status wipe) previously had no way to find the underlying PR and would attempt to open a duplicate. It now issues a `GET /pulls?state=all&per_page=100` filtered by head and base to locate the existing PR before taking any mutating action.
+What changed in the chart:
+
+[full note](notes/github-provider-kog.md)
+
+---
+
+### [krateo-blueprints/krateo-aws-blueprint 0.3.3](https://github.com/krateo-blueprints/krateo-aws-blueprint/releases/tag/0.3.3) — 2026-10-08
+
+Three separate defects combined to prevent any AWS blueprint from reaching the Krateo Marketplace. All three are fixed in this release.
+**CompositionDefinition missing from packaged charts.**  
+`ackgen` rendered `compositiondefinition.yaml` beside the chart directory rather than inside it, so `helm package` never included it. The Marketplace gate hard-errors on a missing `compositiondefinition.yaml`. The file is now rendered inside the chart; the alongside copy is retained for the release attachment and docs. The published 0.3.0 packages on gh-pages fail this gate; 0.3.3 packages pass.
+
+[full note](notes/krateo-aws-blueprint.md)
+
+---
+
+### [krateo-blueprints/test-mongodb-db 0.1.2](https://github.com/krateo-blueprints/test-mongodb-db/releases/tag/0.1.2) — 2026-09-23
+
+- **Chart now installs as a Krateo composition** (`values.schema.json`). Two schema issues blocked installation via `composition-dynamic-controller`: `additionalProperties: false` at the root rejected the top-level `global` block the controller injects at render time, and five object fields had defaults that contradicted their own `required` lists, causing the generated CRD to be rejected as a non-structural schema. Both are corrected.
+
+[full note](notes/test-mongodb-db.md)
+
+---
+

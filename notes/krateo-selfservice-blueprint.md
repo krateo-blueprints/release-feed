@@ -1,0 +1,344 @@
+## 0.2.44 — 2026-10-21
+
+## 0.2.44
+
+### Platform settings ConfigMap + generated LLM client key (#83)
+
+Tenants no longer need to carry platform-level secrets or know platform topology details in their CR. Every template now calls `selfservice-krateo.applyPlatform` first, which merges keys from the `<parentBrokerNamespace>/selfservice-platform` ConfigMap over the tenant CR. When the ConfigMap is present, it wins for:
+
+- `ingress.domain`, `ingress.issuer`, `ingress.class`
+- `llm-gateway-url`
+- `agents-enabled`, `sso-federation`
+- `registry-pull-secret`
+- `tenant-isolation` (JSON-merged over `tenantIsolation`)
+
+**If you maintain a `selfservice-platform` ConfigMap**, its values now override whatever the tenant CR contains. Tenants can still edit their CR, but platform keys take precedence.
+
+**LLM client key generation**: `childKrateo.agents.clientKey` may now be left empty. A 48-character key is auto-generated and stored in a Secret named `<instanceName>-llm-client` in the host namespace. The key is reused on subsequent reconciliations via lookup. An explicit key in the CR still bypasses generation.
+
+**SSO edge routes** (keycloak, keystone, horizon, sso-bridge) are now rendered only when `ssoFederation` is enabled. Previously they were always emitted, producing routes that pointed nowhere.
+
+### Files changed
+
+`chart/templates/_helpers.tpl`, `chart/templates/ingress.yaml`, `chart/templates/networkpolicy.yaml`, `chart/templates/vcluster.yaml`, `chart/values.schema.json`, `chart/values.yaml`, `docs/configuration.md`
+
+
+## 0.2.43 — 2026-10-21
+
+## 0.2.43
+
+### Bug fixes
+
+- **Edge gateway: portal had no healthy backends** — the tenant edge's frontend alias Service was selecting on `app.kubernetes.io/name=krateo-frontend`, but the frontend pod deployed by installer 0.3.429's frontend chart carries the label `app.kubernetes.io/name=frontend`. This label mismatch left the portal hostname with no endpoints, resulting in failed requests. The selector in `chart/templates/ingress.yaml` is now corrected to match the actual pod label. The `authn`, `snowplow`, and `krateo-sse-proxy` aliases were already correct and are unchanged.
+
+
+## 0.2.42 — 2026-10-21
+
+## 0.2.42
+
+### Fixes
+
+**Tenant edge Gateway could not reach the agentgateway xDS controller** — when `childKrateo.ingress.domain` is set, the tenant gets its own Gateway whose agentgateway proxy needs to pull config over xDS from `agentgateway.krateo-system:9978`. The full isolation policy introduced in 0.2.33 only allowed the parent gateway's pods in `krateo-system`, so the edge proxy was never configured.
+
+A new `tenantIsolation.edgeControlPlane` egress rule is now added to the NetworkPolicy, permitting TCP 9978 to pods labelled `app.kubernetes.io/name=agentgateway` in `krateo-system`. The rule is only rendered when `ingress.domain` is set; installations without a custom domain are unaffected.
+
+**Files changed:** `chart/templates/networkpolicy.yaml`, `chart/values.schema.json`, `chart/values.yaml`
+
+
+## 0.2.41 — 2026-10-21
+
+## 0.2.41
+
+### Bug fixes
+
+**Fresh child Autopilot agent never came up unattended** — kagent (0.10.1) does not retry an Agent whose referenced sub-agent did not yet exist at creation time. Because the Autopilot agent and the agents it calls are all created in the same release, every new child hit this: the Autopilot agent stayed `Accepted=False` indefinitely and required a manual `kagent-controller` restart. Both children on the GKE demo were affected.
+
+A new CronJob (`childKrateo.agents.kagentSettle`) is now delivered into each child cluster (runs every 3 minutes, `alpine/k8s:1.36.5`, non-root, read-only rootfs, Role scoped to reading kagent Agent/MCPServer/ModelConfig objects and patching the `kagent-controller` Deployment). When an Agent is stuck on a `"<Kind>.kagent.dev <name> not found"` error and that object now exists, the job restarts `kagent-controller` once. A genuinely missing reference is left alone, preventing restart loops.
+
+The workaround is enabled by default when `agents` is enabled, and absent when agents are disabled or the feature flag is off. Remove once [kagent-dev/kagent#2599](upstream) is fixed.
+
+**Files changed:** `chart/templates/_kagent-settle.tpl` (new), `chart/templates/vcluster.yaml`, `chart/values.schema.json`, `chart/values.yaml`.
+
+
+## 0.2.40 — 2026-10-20
+
+## 0.2.40
+
+### Trial and plan source moved to `krateo-system` ConfigMaps
+
+The trust anchor for trial and plan resolution moves from tenant namespace annotations
+to three ConfigMaps in `krateo-system`:
+
+- **`tenant-onboarding`** (written by the SaaS installer): `default-llm-plan`,
+  `trial-duration-hours`.
+- **`tenant-plans`**: per-tenant overrides keyed by namespace — `trial` or `standard`.
+- **`trial-ledger`**: tenants whose trial has expired, written by the reaper.
+
+**Why the change:** namespace annotations cannot be used as a trust anchor when Kyverno's
+`tenant-namespace-on-login` policy is in play — it holds `synchronize: true` and rewrites
+namespace metadata on every sync, stripping any annotation added by another policy.
+Tenants cannot read or write these ConfigMaps, and Kyverno owns none of them.
+
+### Plan precedence (new rules)
+
+**trial-reaper:** namespace annotation → `tenant-plans` → `tenant-onboarding` default → `trial`
+
+**selfservice-krateo:** namespace annotation → `tenant-plans` → `tenant-onboarding` default;
+when `tenant-onboarding` exists the tenant-editable CR value is ignored entirely (an empty
+default is treated as `trial`).
+
+### Re-login loophole closed
+
+Before deleting `<ns>-clientconfig`, the reaper records the tenant in `trial-ledger`. Any
+namespace already in the ledger is torn down on the next pass regardless of its deadline,
+preventing authn from restoring access by recreating the ClientConfig on re-login.
+
+### trial-reaper Role change
+
+The reaper's Role gains `configmaps` `get`/`create`/`patch` in the gateway namespace to
+read and update the new ConfigMaps.
+
+### Files changed
+
+`chart/templates/vcluster.yaml`, `chart/values.schema.json`, `chart/values.yaml`,
+`docs/trial-lifecycle.md`, `trial-reaper/files/trial-reaper.sh`,
+`trial-reaper/files/trial-teardown.sh`, `trial-reaper/templates/reaper.yaml`
+
+
+## 0.2.39 — 2026-10-20
+
+## 0.2.39
+
+### Bug Fixes
+
+- **trial-reaper:** Fixed a bug in `trial-teardown.sh` where the tenant-namespace guard combined a name argument with a label selector (`kubectl get namespace <name> -l <label>`), which kubectl rejects outright. Any label-qualified tenant namespace (e.g. one carrying `krateo.io/tenant=true` but not prefixed with `tenant-`) would fail the guard on every reaper pass and never be torn down. The fix lists namespaces by label and matches the name from the results instead. The old behaviour failed safe — nothing was deleted incorrectly — but expired trials were silently skipped.
+
+
+## 0.2.38 — 2026-10-20
+
+## 0.2.38
+
+### Security fixes
+
+**Tenants could bypass trial expiry and escalate LLM credit plan** — two privilege-escalation paths closed:
+
+- A tenant with write access to their own `SelfserviceKrateo` CR could remove the `trial.krateo.io/duration-hours` annotation and never expire. Trial duration is now anchored to the **tenant namespace** annotation (`duration-hours`), which is cluster-scoped and therefore beyond tenant reach. CR-level annotations are ignored by the reaper.
+- Since 0.2.32, `childKrateo.agents.plan: standard` in the CR allowed a tenant to claim a larger LLM credit. The client key's plan is now resolved from the namespace annotation `llm.krateo.io/plan` (via Helm lookup; the CDC can read namespaces), overriding the tenant-editable CR field.
+
+### trial-reaper changes
+
+- Teardown sequence tightened: revoke every child's key → delete every `SelfserviceKrateo` → drain by label → revoke again → delete `<ns>-clientconfig` (prevents Kyverno regenerating the namespace and ends portal login) → delete PVCs → delete namespace.
+- Reaper now qualifies a namespace as a trial by `krateo.io/tenant=true` label **or** the `tenant-` prefix; platform namespaces are refused. Real tenant namespaces (named after the user, not `tenant-*`) are handled correctly.
+- Dry-run mode remains the default.
+
+### Documentation
+
+- `docs/trial-lifecycle.md` updated to reflect the hardened teardown sequence and the namespace-anchored expiry model.
+
+### Files changed
+
+`chart/templates/vcluster.yaml`, `chart/values.yaml`, `chart/values.schema.json`, `trial-reaper/files/trial-reaper.sh`, `trial-reaper/files/trial-teardown.sh`, `trial-reaper/templates/reaper.yaml`, `trial-reaper/values.yaml`, `trial-reaper/values.schema.json`, `docs/trial-lifecycle.md`
+
+
+## 0.2.37 — 2026-10-20
+
+## 0.2.37
+
+### Trial reaper rewritten as a platform singleton chart
+
+The per-tenant `trial.reaper` block in `selfservice-krateo` was broken in multiple ways and has been replaced by a new standalone `trial-reaper` chart that runs once per platform rather than once per tenant.
+
+**What was wrong with the old reaper:**
+
+- The image (`ghcr.io/krateo-blueprints/kubectl-python:latest`) does not exist; preflight skips `:latest` tags so CI never caught this — the reaper would fail at pod start.
+- Both scripts open with `${KUBECONFIG:?}` but the template set `KUBECONFIG=""`, so every run exited immediately without doing anything.
+- `dryRun: true` rendered the string `"true"`, but the scripts only honoured `"1"`, meaning a reaper configured as dry-run would have actually torn down live trials.
+- Teardown deleted the Vcluster CR, which the `SelfserviceKrateo` composition immediately recreates, rather than deleting the `SelfserviceKrateo` itself.
+- The client-key Secret was never passed, so the credential-revocation step was always skipped.
+- Every tenant ran its own reaper with cluster-wide delete rights and a colliding `ClusterRole` name.
+
+**What the new chart does:**
+
+- Runs as a single platform-level chart (`trial-reaper/`), not per-tenant.
+- Uses a pinned image (`docker.io/alpine/k8s:1.36.5`); schema rejects `:latest`; preflight resolves the digest.
+- Uses in-cluster `kubectl` when `KUBECONFIG` is unset.
+- Dry run is **on by default** (`1`/`true`/`yes` all accepted).
+- Refuses to act on trials outside `tenant-*` namespaces.
+- Correct teardown order: derive `clusterName`, revoke `<cluster>-llm-client-key`, delete the `SelfserviceKrateo` CR, wait for CR gone and 0 pods by label, re-revoke the key, reap PVCs, delete the namespace, verify.
+- RBAC scoped: cluster-wide only for `selfservicekrateoes`, `pods`, `pvcs`, and `namespaces`; Secrets access via a `Role` in the gateway namespace only.
+
+**Removed:** `chart/files/trial-reaper.sh`, `chart/files/trial-teardown.sh`, `hack/trial-reaper.sh`, `hack/trial-teardown.sh`, and the `trial.reaper` values block from `chart/values.yaml`.
+
+`docs/trial-lifecycle.md` has been rewritten to reflect the new lifecycle.
+
+
+## 0.2.36 — 2026-10-20
+
+## 0.2.36
+
+### Breaking
+
+**`childKrateo.nodes.mode` default changed from `real` to `fake`.**
+
+Existing deployments that rely on the default `real` mode will now expose fake node data to tenants after upgrading. To restore the previous behaviour, explicitly set `childKrateo.nodes.mode: real` in your values.
+
+### Changes
+
+- **Fake node mode is now the default.** Tenants no longer see external IPs, host kernel/OS details, or cloud-provider node labels (e.g. the 34 GKE labels a real node carries). Instead, tenants see 6 generic labels and generated capacity values. Only node names remain real. This closes the T4 node-exposure finding.
+
+  The `real` mode remains available by setting `childKrateo.nodes.mode: real` per CR. When the default takes effect, `nodes.enabled` renders as `false` in the child chart.
+
+  Validated on the demo cluster: full nested Krateo install (30 compositions) and LLM Autopilot queries that list nodes completed successfully under fake mode.
+
+**Files changed:** `chart/values.yaml`, `chart/values.schema.json`
+
+
+## 0.2.35 — 2026-10-20
+
+## 0.2.35
+
+### Per-tenant fake-node mode
+
+Adds `childKrateo.nodes.mode` to control how the child vcluster surfaces nodes to tenants.
+
+- **`real`** (default, unchanged) — existing behaviour; vcluster syncs real nodes from the host.
+- **`fake`** — sets `sync.fromHost.nodes.enabled: false` in the child vcluster config, causing vcluster OSS to generate fake nodes. Only the node name comes from the host; addresses, labels, capacity, and OS metadata are synthesised. This closes information that real-node sync currently leaks to tenants (verified: real external IPs, kernel/OS version, all 34 node labels; internal IPs were already masked by vcluster).
+
+The default remains `real` until a test child confirms nested Krateo + Autopilot function correctly on fake nodes. An invalid value for `mode` is rejected at render time. Real-mode output is byte-identical to 0.2.34; fake mode changes only the nodes block.
+
+**Files changed:** `chart/templates/vcluster.yaml`, `chart/values.schema.json`, `chart/values.yaml` (+34 lines, no deletions).
+
+
+## 0.2.34 — 2026-10-20
+
+## 0.2.34
+
+### Bug fix
+
+**DNS resolution broken under full isolation on GKE (NodeLocal DNSCache)**
+
+The full-isolation `NetworkPolicy` introduced in 0.2.33 timed out all DNS lookups from tenant pods on GKE clusters running Calico. GKE's NodeLocal DNSCache answers the `kube-dns` Service IP directly on the node's host network without DNAT, so the `kube-system` pod selector in the egress rule never matched and every name resolution failed. Internet egress and the LLM broker failed by hostname while raw-IP targets still worked.
+
+**Fix:** a new `tenantIsolation.dnsCIDRs` value accepts one or more DNS addresses (e.g. the NodeLocal DNSCache address `169.254.20.10`) and adds them to the DNS egress rule on port 53 only. Legacy mode (isolation disabled) is unchanged.
+
+**Files changed:** `chart/templates/networkpolicy.yaml`, `chart/values.yaml`, `chart/values.schema.json`
+
+### Action required
+
+If you run GKE with NodeLocal DNSCache and have `tenantIsolation` enabled, set `tenantIsolation.dnsCIDRs` to the node-local DNS address (typically `169.254.20.10`) after upgrading, or tenant pods will continue to lose DNS.
+
+
+## 0.2.33 — 2026-10-20
+
+## 0.2.33
+
+### Tenant network isolation — full ingress + egress (T4)
+
+The previous NetworkPolicy was ingress-only. That had two problems:
+
+- **LoadBalancer-exposed tenants broke** when the policy was enforced: external clients and health checks are not pod sources, so they were refused.
+- **Egress was entirely open**, meaning a tenant pod could reach the parent cluster's `krateo-system` internals and node ports.
+
+This release rewrites the policy to full isolation when `tenantIsolation.podCIDRs` is set:
+
+**Ingress** — allows traffic from the tenant's own namespace, any explicitly listed `allowedNamespaces`, and all non-pod sources (i.e. `0.0.0.0/0` minus pod and service CIDRs). External LoadBalancer traffic and health checks continue to work; other tenants' pods are refused.
+
+**Egress** — allows the tenant's own namespace, `kube-system` DNS, the parent gateway pods (LLM broker and parent hostnames), the API server on port 443 (needed by the vcluster syncer), and the broader internet (`0.0.0.0/0` minus pod, service, and node CIDRs).
+
+**Backward compatibility:** leaving `podCIDRs` empty preserves the old ingress-only behaviour; the rendered manifest is byte-identical to the previous policy.
+
+**New values** (all under `tenantIsolation`): `podCIDRs`, `serviceCIDRs`, `nodeCIDRs`, `apiServerCIDRs`, `parentGateway`.
+
+**Requirement:** the cluster must enforce NetworkPolicy (e.g. Calico, Cilium, GKE Dataplane V2).
+
+Files changed: `chart/templates/networkpolicy.yaml`, `chart/values.schema.json`, `chart/values.yaml`.
+
+
+## 0.2.31 — 2026-10-20
+
+## 0.2.31
+
+### Agent fleet registry credential for child Autopilot
+
+Child clusters with `agents.enabled` previously registered every agent CompositionDefinition but all chart pulls failed because no credential was available for the private `ghcr.io/krateo-agentiko` registry, leaving Autopilot permanently unstarted.
+
+A new opt-in field `childKrateo.agents.registryPull.secretName` names a Secret in the **parent** cluster that holds a scoped read token. At render time the blueprint:
+
+1. Copies the token into the child cluster as `agentiko-registry-pull`.
+2. Passes the child installer a `registryAuth.registries[]` entry scoped to the agentiko registry only — the token is never presented to other chart sources.
+
+Behaviour when `secretName` is empty is unchanged. A named but absent or keyless Secret fails the render with a clear error.
+
+**Security note:** the tenant admin is cluster-admin in the child and can read the token. Use a dedicated, revocable `read:packages`-only token — never a broad credential.
+
+Files changed: `chart/templates/vcluster.yaml`, `chart/values.schema.json`, `chart/values.yaml`.
+
+
+## 0.2.30 — 2026-10-20
+
+## 0.2.30
+
+### Bug Fixes
+
+- **vcluster**: Removed `componentValues.portal.tenant` from the child installer values. Installer 0.3.429 (introduced in 0.2.28) sets `additionalProperties: false` on `componentValues.portal` and has no `tenant` key, causing every child init-helm install to fail with `additional properties 'tenant' not allowed`. This prevented any Krateo from actually installing inside a child cluster despite the control plane appearing healthy.
+
+
+## 0.2.29 — 2026-10-20
+
+## 0.2.29
+
+### Bug Fix: vCluster crash-loop on unlicensed clusters
+
+Removes the `patches:` list from `vcluster.sync.fromHost.nodes` in `chart/values.yaml`.
+
+The T4 host-node identity redaction added in 0.2.28 used `vcluster.sync.fromHost.nodes.patches`, which is a vCluster Pro feature (`vcp-distro-translate-patches`). On clusters without a Pro license the vCluster syncer crash-loops at startup with:
+
+> you are trying to use a vCluster pro feature 'Translate Patches' … not available in the open source vcluster
+
+This prevented the control plane from reaching Ready, blocking all child provisioning. The bug was first exposed by the initial live instantiation on a non-Pro cluster (tenant-acme, 0.2.28); the configuration had never actually run before that point.
+
+The `clearImageStatus` setting and node-sync wiring from 0.2.28 are preserved. All other changes from 0.2.28 (agents/modelRoute) are intact.
+
+**Note:** if you need host-node identity redaction, it requires a vCluster Pro license Secret (`<namespace>/vcluster-platform-api-key`). Without it, restoring the `patches:` block will cause the crash-loop to recur.
+
+
+## 0.2.28 — 2026-10-19
+
+## 0.2.28
+
+### Child coreAgents fleet with parent-brokered LLM routing (opt-in)
+
+A new `childKrateo.agents` block provisions the coreAgents fleet inside a child cluster and routes all of its model traffic through the **parent** platform's agentgateway LLM broker (OpenAI wire format). The child holds no cloud credential; it presents a per-tenant client key that the parent's `llm-client-keys` policy accepts. The parent translates OpenAI → Vertex and meters each tenant's token spend centrally. The child-side raw key is seeded inside vcluster init manifests; deleting the SelfserviceKrateo CR (Helm uninstall) revokes the key automatically.
+
+**Default: disabled.** When `childKrateo.agents.enabled` is false the render is byte-identical to 0.2.27 — no LLM egress, no coreAgents.
+
+Also bumps `childKrateo.installer.version` from 0.3.39 → **0.3.429** to match the GKE demo parent.
+
+### Trial lifecycle: automated expiry reaper (validated live)
+
+A new reaper Deployment runs a continuous reconcile loop. `expiresAt` is derived from `creationTimestamp` + the `duration-hours` annotation (immutable by construction, no stamp-once race). Expired trials receive the credential-first ordered teardown. Scripts are mounted from a ConfigMap; no bespoke image required.
+
+### Credential-first trial teardown (validated live)
+
+An ordered teardown sequence: revoke the T2 gateway credit first (a copied token otherwise outlives the child), then delete the Vcluster CR, retained PVCs, DNS (guarded), and host namespace. Verification uses the `vcluster.loft.sh/managed-by` label — not the tenant name — because vcluster hash-truncates synced pod names past 63 chars, making name-based checks silently incomplete (proved live: name-grep found 40 pods; label found 103).
+
+### T4 hardening: host-node identity redaction + tenant-isolation NetworkPolicy
+
+**Host-node redaction** (render-verified, not yet live-validated): `sync.fromHost.nodes.patches` drops `status.addresses[ExternalIP]`, strips GKE/topology/instance-type labels, and blanks `kernelVersion`/`osImage`. Scheduling capacity is untouched.
+
+**Tenant isolation**: a new `templates/networkpolicy.yaml` renders a default-deny-ingress NetworkPolicy per child host namespace, allowing only intra-namespace traffic plus `tenantIsolation.allowedNamespaces` (default: `krateo-system`). Egress is left open.
+
+Image-enumeration leak from the prior hostile-tenant review is closed (`clearImageStatus: true`).
+
+### Fixes
+
+- **Teardown docs**: with ingress-blueprint 0.10.0 `external-dns policy=sync` deletes records automatically when the Vcluster CR is removed. STEP 4 previously claimed external-dns was upsert-only and never deleted — that was false and would mislead operators into thinking every teardown leaks DNS.
+- **CI secrets across org boundary**: `secrets: inherit` does not propagate across GitHub organisation boundaries. The release-notes workflow now passes secrets explicitly; previously `HAVE_CRED` was silently false and every step was skipped while the job still reported success.
+
+### Docs
+
+- `docs/hostile-tenant-review.md`: full findings from the live T4 review (credential and workload boundaries hold; residual items addressed above).
+- `docs/hostname-flattening-p04a.md`: design for flattening child hostnames from `svc.<tenant>.<domain>` to `svc-<tenant>.<domain>` to allow one shared wildcard certificate. **Not yet implemented.**
+- `docs/trial-lifecycle.md`: end-to-end trial lifecycle reference.
+
+

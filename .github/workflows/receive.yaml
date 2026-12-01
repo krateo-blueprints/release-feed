@@ -1,0 +1,106 @@
+# Receives a release note from a repo in THIS organisation and files it twice: into that repo's own
+# accumulating changelog, and onto the top of this org's feed.
+#
+# ONE FEED PER ORG, NOT ONE FOR ALL THREE. A shared feed would have required the only genuinely
+# cross-organisation credential in the design. Per-org, each token grants write to a repo in its OWN
+# org and nothing reaches across — so the blast radius of a leaked feed token stops at one org.
+#
+# WHY THE CHANGELOG LIVES HERE RATHER THAN IN EACH REPO. The original design committed CHANGELOG.md to
+# each repo's default branch. That is blocked, correctly: those branches carry rulesets requiring a
+# pull request and passing checks, and a bot pushing straight to main is exactly what such a rule
+# exists to prevent. Routing through a PR instead would need `allow_auto_merge` turned on across ~91
+# repositories, or leave one open pull request per tag forever.
+#
+# THIS REPO INHERITED THAT SAME RULESET, and an earlier version of this comment claimed it did not.
+# require-security-pipeline targets ~DEFAULT_BRANCH of ~ALL repos, so a new repo gets it on creation;
+# the receiver's first real run failed with the identical GH013. It now works because `release-feed`
+# was added to the ruleset's repository_name.exclude, beside `.github` — excluded for exactly this
+# reason all along. A repo of generated markdown has no security pipeline to run, so requiring its
+# checks gates nothing and blocks everything. The result is still better than the original: one
+# greppable place to answer "what shipped in this org recently", which no per-repo CHANGELOG could,
+# plus the per-repo history under notes/.
+#
+# THE PAYLOAD IS UNTRUSTED. It arrives from another repository's workflow and ultimately derives from
+# commit messages. It is written to files here and never executed or evaluated: every field is read
+# with `jq -r` into a shell variable and the note body reaches disk via a file, never via an eval, a
+# template expansion, or a GitHub expression. Repo and tag are additionally constrained to a strict
+# character set before they are ever used in a path, so a crafted value cannot traverse out of notes/.
+name: receive
+
+on:
+  repository_dispatch:
+    types: [release-note]
+
+permissions:
+  contents: write
+
+# Serialised: two repos releasing at once would otherwise race on FEED.md and one would be lost.
+concurrency:
+  group: release-feed
+  cancel-in-progress: false
+
+jobs:
+  file-it:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: File the note
+        env:
+          PAYLOAD: ${{ toJSON(github.event.client_payload) }}
+        run: |
+          set -euo pipefail
+          printf '%s' "$PAYLOAD" > /tmp/payload.json
+
+          REPO=$(jq -r '.repo // ""'  /tmp/payload.json)
+          TAG=$( jq -r '.tag  // ""'  /tmp/payload.json)
+          jq -r '.notes // ""'        /tmp/payload.json > /tmp/notes.md
+
+          # Constrain before use in a path. A repo or tag is a known shape; anything else is a
+          # crafted value and is refused rather than sanitised, because a silently rewritten path is
+          # harder to notice than a refusal.
+          # Only this org's repos may file here. A dispatch naming another org is either a
+          # misconfiguration or someone else's token pointed at the wrong feed; either way it is
+          # refused rather than filed under a path that would look plausible afterwards.
+          case "$REPO" in
+            "$GITHUB_REPOSITORY_OWNER"/*) ;;
+            *) echo "::error::refusing a repo outside $GITHUB_REPOSITORY_OWNER: $REPO"; exit 1 ;;
+          esac
+          if ! printf '%s' "$REPO" | grep -qE '^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$'; then
+            echo "::error::repo contains characters that are not allowed in a path: $REPO"; exit 1
+          fi
+          if ! printf '%s' "$TAG" | grep -qE '^[A-Za-z0-9._-]+$'; then
+            echo "::error::tag contains characters that are not allowed in a path: $TAG"; exit 1
+          fi
+          if [ ! -s /tmp/notes.md ]; then echo "::error::empty notes for $REPO $TAG"; exit 1; fi
+
+          NAME=${REPO##*/}
+          DEST="notes/$NAME.md"
+          mkdir -p notes
+
+          # Idempotent: a re-dispatch of the same tag must not file it twice.
+          if [ -f "$DEST" ] && grep -qF "## $TAG " "$DEST"; then
+            echo "$REPO $TAG is already filed"; exit 0
+          fi
+
+          WHEN=$(date -u +%Y-%m-%d)
+          { echo "## $TAG — $WHEN"; echo; cat /tmp/notes.md; echo;
+            [ -f "$DEST" ] && cat "$DEST"; } > /tmp/dest.new
+          mv /tmp/dest.new "$DEST"
+
+          # The feed carries a lede and links out, so it stays readable at hundreds of entries.
+          # Headings are skipped, not just blanks and the marker: the note opens with its own "## <tag>"
+          # and a "### <section>", so taking the first three non-blank lines nested an H2 under this
+          # entry's H3 and spent two of the three lines on text the entry already shows. Prose only.
+          LEDE=$(grep -vE '^\s*$|^<!--|^#' /tmp/notes.md | head -3)
+          { echo "### [$REPO $TAG](https://github.com/$REPO/releases/tag/$TAG) — $WHEN"; echo;
+            printf '%s\n' "$LEDE"; echo;
+            echo "[full note](notes/$NAME.md)"; echo; echo "---"; echo;
+            [ -f FEED.md ] && cat FEED.md; } > /tmp/feed.new
+          mv /tmp/feed.new FEED.md
+
+          git config user.name  "krateo-release-notes[bot]"
+          git config user.email "noreply@krateo.io"
+          git add "$DEST" FEED.md
+          git commit -q -m "$REPO $TAG"
+          git push

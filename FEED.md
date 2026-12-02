@@ -1,3 +1,13 @@
+### [krateo-blueprints/azuredevops-provider-kog 0.24.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.24.0) — 2026-12-02
+
+The required `oasgen-provider` dependency is updated from 1.6.0 to **1.8.1**. Update your cluster's `oasgen-provider` installation to 1.8.1 before or alongside this chart version.
+The pin affects the lint workflow's render-check and preflight-refs steps, plus the retracted-pin guard. All documentation references (README, chart description, `docs/`, `llms.txt`, and both example READMEs) now reflect 1.8.1.
+- Shared reusable workflows updated from 1.x to **3.5.1** across `lint.yaml`, `security.yml`, `release-notes.yaml`, and `release-oci.yaml`. 3.5.0 was skipped because its `release-oci` pinned a dead charts index-gate; 3.5.1 corrects that.
+
+[full note](notes/azuredevops-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/charts 1.15.0](https://github.com/krateo-blueprints/charts/releases/tag/1.15.0) — 2026-12-02
 
 **R5 is now enforced as a failure.** Previously the eight R5 conditions emitted warnings; from 1.15.0 they cause `repository-standard` to fail. Any repository that was relying on the advisory behaviour will now see CI failures until it brings its workflows into compliance. R9 and R8's reference checks remain advisory.

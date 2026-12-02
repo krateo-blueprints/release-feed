@@ -1,3 +1,13 @@
+### [krateo-blueprints/charts 1.15.0](https://github.com/krateo-blueprints/charts/releases/tag/1.15.0) — 2026-12-02
+
+**R5 is now enforced as a failure.** Previously the eight R5 conditions emitted warnings; from 1.15.0 they cause `repository-standard` to fail. Any repository that was relying on the advisory behaviour will now see CI failures until it brings its workflows into compliance. R9 and R8's reference checks remain advisory.
+- **R5 scope tightened** — R5 now applies only to repositories that actually ship a chart. Repositories whose only `Chart.yaml` lives under `test`, `e2e`, `examples`, `samples`, or `fixtures` are treated as chart-less and R5 is skipped, though a warning is emitted if a `release-tag.yaml` is found alongside that layout.
+- **R5 regex fix** — `index_channel` and `chart_version` values must now appear on the same line as their key. A trailing `\s*` previously matched a newline, so a `workflow_dispatch` input named `chart_version` (never passed to `release-oci`) was incorrectly counted as satisfying the R5 requirement. The fix ensures the check is not falsely passed by unrelated inputs.
+
+[full note](notes/charts.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-realm 0.7.3](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.7.3) — 2026-12-01
 
 - **Migrated to the shared `release-oci` workflow (R5).** `release-tag.yaml` (359 lines) and `hack/check-chart-push.py` (82 lines) are removed. The new `release.yaml` runs a lint preflight, the shared `release-oci 3.5.1` (channel `blueprints`), a packages-are-our-chart check, and a release-assets job. `compositiondefinition.yaml` moves into `helm/krateo-keycloak-realm/` so `release-oci` can find, stamp, and ship it. `ci/render-values.yaml` is added to give `release-oci`'s image gate the redirect URI and Keycloak URL the chart defaults require. `.helmignore` is updated to keep `ci/` out of the published package.

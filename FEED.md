@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.7.4](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.7.4) — 2026-12-07
+
+**`identityLifecycle.agentClientRequests.enabled`** — a new opt-in flag (default `false`) that renders a `KeycloakClientEnablementConfiguration` for the identity-lifecycle agent client. When set to `true` it behaves exactly like the other `KeycloakClientEnablementConfiguration` resources produced by this chart. Two preconditions are enforced: `identityLifecycle` must be enabled, and the `KeycloakClientEnablementConfiguration` kind must be served in the cluster; the render fails fast if either condition is not met.
+Relevant files: `helm/krateo-keycloak-realm/values.yaml`, `values.schema.json`, `templates/configurations.yaml`, `hack/check-client-enablement.py`.
+- CODEOWNERS now references the maintainers team rather than three individual logins.
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/keycloak-provider-kog 0.17.2](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.17.2) — 2026-12-07
 
 **keycloak-config-kog:** `KeycloakUser` resources could report `Ready` while `firstName`, `lastName`, or `email` had never been written to Keycloak. Keycloak omits these fields from `GET /users/{id}` when they are unset, so `rest-dynamic-controller` saw no key to reconcile and silently skipped them. Adding `requirePresentFields` entries for the three paths causes their absence to be treated as drift, so the controller now keeps reconciling until all three values are confirmed present. Measured against Keycloak 26.6.3.

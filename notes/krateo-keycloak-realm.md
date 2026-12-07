@@ -1,3 +1,19 @@
+## 0.7.4 — 2026-12-07
+
+## 0.7.4
+
+### New feature
+
+**`identityLifecycle.agentClientRequests.enabled`** — a new opt-in flag (default `false`) that renders a `KeycloakClientEnablementConfiguration` for the identity-lifecycle agent client. When set to `true` it behaves exactly like the other `KeycloakClientEnablementConfiguration` resources produced by this chart. Two preconditions are enforced: `identityLifecycle` must be enabled, and the `KeycloakClientEnablementConfiguration` kind must be served in the cluster; the render fails fast if either condition is not met.
+
+Relevant files: `helm/krateo-keycloak-realm/values.yaml`, `values.schema.json`, `templates/configurations.yaml`, `hack/check-client-enablement.py`.
+
+### Internal / CI
+
+- CODEOWNERS now references the maintainers team rather than three individual logins.
+- CI workflows (`release-notes`, `release-oci`) pinned to action version 3.8.0.
+
+
 ## 0.7.3 — 2026-12-01
 
 ## 0.7.3

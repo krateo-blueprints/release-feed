@@ -1,3 +1,13 @@
+### [krateo-blueprints/azuredevops-provider-kog 0.25.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.25.0) — 2026-12-07
+
+Pins oasgen-provider to 1.8.2 (chart 0.25.0). The lint workflow image (`OASGEN_IMAGE`) is updated from 1.8.1 to 1.8.2. Documentation, examples, and `Chart.yaml` are updated to reference 1.8.2 throughout; `docs/log.md` gains the 1.8.2 changelog section and `docs/overview.md` / `docs/usage.md` carry the corresponding notes.
+- Added `.github/CODEOWNERS` naming the maintainers team (replacing individual logins) so review requests route to the team automatically.
+- CI: bumped `krateo-blueprints/charts` shared workflow from 1.4.4 to 1.14.1 (dependabot).
+
+[full note](notes/azuredevops-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/azuredevops-provider-kog 0.24.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.24.0) — 2026-12-02
 
 The required `oasgen-provider` dependency is updated from 1.6.0 to **1.8.1**. Update your cluster's `oasgen-provider` installation to 1.8.1 before or alongside this chart version.

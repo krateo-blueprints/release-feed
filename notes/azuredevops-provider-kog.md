@@ -1,3 +1,17 @@
+## 0.25.0 — 2026-12-07
+
+## 0.25.0
+
+### oasgen-provider 1.8.2
+
+Pins oasgen-provider to 1.8.2 (chart 0.25.0). The lint workflow image (`OASGEN_IMAGE`) is updated from 1.8.1 to 1.8.2. Documentation, examples, and `Chart.yaml` are updated to reference 1.8.2 throughout; `docs/log.md` gains the 1.8.2 changelog section and `docs/overview.md` / `docs/usage.md` carry the corresponding notes.
+
+### Maintenance
+
+- Added `.github/CODEOWNERS` naming the maintainers team (replacing individual logins) so review requests route to the team automatically.
+- CI: bumped `krateo-blueprints/charts` shared workflow from 1.4.4 to 1.14.1 (dependabot).
+
+
 ## 0.24.0 — 2026-12-02
 
 ## 0.24.0

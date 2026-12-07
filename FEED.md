@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-ironic-operator-kog 0.3.15](https://github.com/krateo-blueprints/openstack-ironic-operator-kog/releases/tag/0.3.15) — 2026-12-07
+
+**baremetal-host** — `spec.undeploy: true` on a node whose provisioned state cannot be read (empty lookup) now emits an `undeploy-blocked` ConfigMap marker instead of silently dropping the instruction. Without this, an `active` node with an empty-state lookup stayed powered and provisioned with no record of the skipped instruction. The marker disappears on the next reconcile once the state is readable; it drives no transition.
+**kubernetes-cluster 0.17.4** — A typed `controlPlane.endpoint` is now validated before it is used: in-subnet membership and duplicate-address (arping) checks that previously ran only when deriving the VIP now also run when the operator supplies one. An out-of-subnet or already-occupied address now fails with a clear diagnostic rather than at a bare `test -n` check far from the cause.
+**kubernetes-cluster 0.17.3** — Subnet derivation in `cp-init.sh` and the replica `join.sh` now uses mask-aware arithmetic at four sites that previously sliced the first three octets. Clusters on anything other than a /24 were picking the wrong interface or probing outside their own subnet.
+
+[full note](notes/openstack-ironic-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-blueprint 0.4.3](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.4.3) — 2026-12-07
 
 - **Replaced `release-tag.yaml` with the shared `release-oci` workflow** (repository standard R5). The new `release.yaml` calls `release-oci` 3.6.0 with `index_channel: auto`, publishes both the `keycloak` and `keycloak-operator` charts, and runs the lint preflight and exact-packages check as caller jobs.

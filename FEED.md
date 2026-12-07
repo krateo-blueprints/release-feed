@@ -1,3 +1,13 @@
+### [krateo-blueprints/github-provider-kog 0.22.1](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.22.1) — 2026-12-07
+
+The `PullRequest` ResourceDescriptor now carries an explicit `findby` mapping for the `sort` and `direction` list parameters. This is required for compatibility with oasgen-provider 1.9.0, which changed how those fields are resolved during list-based adoption. No change to spec fields; no migration step needed.
+A new step in the `oas-adherence` job runs the declared oasgen-provider floor version against a local fake-GitHub server (`hack/fake-github.py`) and verifies that an all-empty `BranchProtection` is created and reaches `Ready`. oasgen-provider 1.8.5 is used as a negative control. This catches regressions in the floor declaration before they reach users.
+- **Terminal Ready reasons** (`SpecChangeNoUpdateVerb`, `CreateRefusedPersistently`, and others introduced in oasgen-provider ≥ 1.8.7): a canonical section in `docs/usage.md` now documents each reason, what triggers it for each kind in this chart, and how to clear it. Key correction: **revert is the only safe clearing action** for spec-change reasons — delete-and-recreate would duplicate an Issue, re-adopt a PullRequest, or delete a DeployKey/RepoDeployment on GitHub.
+
+[full note](notes/github-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/openstack-ironic-operator-kog 0.3.15](https://github.com/krateo-blueprints/openstack-ironic-operator-kog/releases/tag/0.3.15) — 2026-12-07
 
 **baremetal-host** — `spec.undeploy: true` on a node whose provisioned state cannot be read (empty lookup) now emits an `undeploy-blocked` ConfigMap marker instead of silently dropping the instruction. Without this, an `active` node with an empty-state lookup stayed powered and provisioned with no record of the skipped instruction. The marker disappears on the next reconcile once the state is readable; it drives no transition.

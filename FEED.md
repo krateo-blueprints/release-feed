@@ -1,3 +1,13 @@
+### [krateo-blueprints/charts 1.15.2](https://github.com/krateo-blueprints/charts/releases/tag/1.15.2) — 2026-12-07
+
+- **release-notes workflow**: bumped from 2.2.0 to 3.8.1. Failures in the announce step were previously swallowed silently; they now surface. The caller was also aligned to pass the new `announce` input and updated fallback wording introduced in 3.8.1.
+- **index-gate action**: pinned to latest commit (`6c341b8`).
+- **security workflow**: bumped `krateo-platformops/.github` security.yml from 2.2.0 to 3.8.0 (semver-major dependency update).
+
+[full note](notes/charts.md)
+
+---
+
 ### [krateo-blueprints/azuredevops-provider-kog 0.25.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.25.0) — 2026-12-07
 
 Pins oasgen-provider to 1.8.2 (chart 0.25.0). The lint workflow image (`OASGEN_IMAGE`) is updated from 1.8.1 to 1.8.2. Documentation, examples, and `Chart.yaml` are updated to reference 1.8.2 throughout; `docs/log.md` gains the 1.8.2 changelog section and `docs/overview.md` / `docs/usage.md` carry the corresponding notes.

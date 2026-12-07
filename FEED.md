@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-blueprint 0.4.3](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.4.3) — 2026-12-07
+
+- **Replaced `release-tag.yaml` with the shared `release-oci` workflow** (repository standard R5). The new `release.yaml` calls `release-oci` 3.6.0 with `index_channel: auto`, publishes both the `keycloak` and `keycloak-operator` charts, and runs the lint preflight and exact-packages check as caller jobs.
+- The `CompositionDefinition` manifest was moved from the repo root into `helm/keycloak/` — `release-oci` looks for it in the chart directory or its parent, not the root. The release asset retains the name `compositiondefinition.yaml`.
+- Deleted `hack/check-chart-push.py` and its associated lint step; that check is now covered by the shared workflow.
+
+[full note](notes/krateo-keycloak-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-realm 0.7.4](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.7.4) — 2026-12-07
 
 **`identityLifecycle.agentClientRequests.enabled`** — a new opt-in flag (default `false`) that renders a `KeycloakClientEnablementConfiguration` for the identity-lifecycle agent client. When set to `true` it behaves exactly like the other `KeycloakClientEnablementConfiguration` resources produced by this chart. Two preconditions are enforced: `identityLifecycle` must be enabled, and the `KeycloakClientEnablementConfiguration` kind must be served in the cluster; the render fails fast if either condition is not met.

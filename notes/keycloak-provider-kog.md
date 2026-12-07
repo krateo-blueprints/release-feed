@@ -1,3 +1,19 @@
+## 0.17.1 — 2026-12-07
+
+## 0.17.1
+
+### Bug fixes
+
+**Four `findBy` query parameters were not mapped in the generated API, causing unfiltered lookups.** `KeycloakClientEnablement` (`clientId`), `KeycloakClientRegistrationPolicy` (`name`), `KeycloakDefaultClientRegistrationPolicy` (`name`), and `KeycloakUser` (`username`) all had their query fields missing from the ResourceDefinition templates. This affected any controller that relied on those verbs to locate an existing resource before reconciling it. The Helm templates for all four resource types now include the explicit `inQuery` mappings that oasgen 1.9.0 requires.
+
+A new lint script (`hack/check-findby-query-mapped.py`) is added to the CI workflow so this class of regression cannot recur silently.
+
+### CI
+
+- Release-notes workflow: `workflow_dispatch` now accepts an `announce` input, so a failed first generation can be re-run and announced without a tag re-push.
+- CI workflow pins bumped: `krateo-blueprints/charts` 1.13.2 → 1.15.0, `krateo-platformops/.github` lint-docs 1.0.0 → 3.6.0, security 2.2.0 → 3.6.0.
+
+
 ## 0.17.0 — 2026-12-07
 
 ## 0.17.0

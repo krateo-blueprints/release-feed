@@ -1,3 +1,13 @@
+### [krateo-blueprints/keycloak-provider-kog 0.17.1](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.17.1) — 2026-12-07
+
+**Four `findBy` query parameters were not mapped in the generated API, causing unfiltered lookups.** `KeycloakClientEnablement` (`clientId`), `KeycloakClientRegistrationPolicy` (`name`), `KeycloakDefaultClientRegistrationPolicy` (`name`), and `KeycloakUser` (`username`) all had their query fields missing from the ResourceDefinition templates. This affected any controller that relied on those verbs to locate an existing resource before reconciling it. The Helm templates for all four resource types now include the explicit `inQuery` mappings that oasgen 1.9.0 requires.
+A new lint script (`hack/check-findby-query-mapped.py`) is added to the CI workflow so this class of regression cannot recur silently.
+- Release-notes workflow: `workflow_dispatch` now accepts an `announce` input, so a failed first generation can be re-run and announced without a tag re-push.
+
+[full note](notes/keycloak-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/keycloak-provider-kog 0.17.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.17.0) — 2026-12-07
 
 A new `KeycloakClientEnablement` CR lets a decider flip the `enabled` flag on an existing Keycloak client without needing `view-clients` or `manage-clients` permission (which would expose every confidential client's secret). The intended use case is approving anonymously self-registered MCP clients that the realm chart's `agentRegistration` policies create in a disabled state.

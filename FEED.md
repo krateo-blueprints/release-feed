@@ -1,3 +1,11 @@
+### [krateo-blueprints/keycloak-provider-kog 0.17.2](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.17.2) — 2026-12-07
+
+**keycloak-config-kog:** `KeycloakUser` resources could report `Ready` while `firstName`, `lastName`, or `email` had never been written to Keycloak. Keycloak omits these fields from `GET /users/{id}` when they are unset, so `rest-dynamic-controller` saw no key to reconcile and silently skipped them. Adding `requirePresentFields` entries for the three paths causes their absence to be treated as drift, so the controller now keeps reconciling until all three values are confirmed present. Measured against Keycloak 26.6.3.
+
+[full note](notes/keycloak-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/keycloak-provider-kog 0.17.1](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.17.1) — 2026-12-07
 
 **Four `findBy` query parameters were not mapped in the generated API, causing unfiltered lookups.** `KeycloakClientEnablement` (`clientId`), `KeycloakClientRegistrationPolicy` (`name`), `KeycloakDefaultClientRegistrationPolicy` (`name`), and `KeycloakUser` (`username`) all had their query fields missing from the ResourceDefinition templates. This affected any controller that relied on those verbs to locate an existing resource before reconciling it. The Helm templates for all four resource types now include the explicit `inQuery` mappings that oasgen 1.9.0 requires.

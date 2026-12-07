@@ -1,3 +1,12 @@
+## 0.17.2 — 2026-12-07
+
+## 0.17.2
+
+### Bug fixes
+
+**keycloak-config-kog:** `KeycloakUser` resources could report `Ready` while `firstName`, `lastName`, or `email` had never been written to Keycloak. Keycloak omits these fields from `GET /users/{id}` when they are unset, so `rest-dynamic-controller` saw no key to reconcile and silently skipped them. Adding `requirePresentFields` entries for the three paths causes their absence to be treated as drift, so the controller now keeps reconciling until all three values are confirmed present. Measured against Keycloak 26.6.3.
+
+
 ## 0.17.1 — 2026-12-07
 
 ## 0.17.1

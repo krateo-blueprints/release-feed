@@ -1,3 +1,28 @@
+## 0.23.0 — 2026-12-08
+
+## 0.23.0
+
+### New kind: RepoCustomPropertyValue
+
+Adds kind **RepoCustomPropertyValue** (kind count 32 → 33). It manages the value of a single organisation custom property on a single repository — one CR per property per repository.
+
+- Create and update send a PATCH to `/repos/{owner}/{repo}/properties/values`; a `requestTransform` wraps the flat spec into the array GitHub expects.
+- Delete unsets the value by sending `null`.
+- Observe uses a `findby` over the unpaged GET array, matched by `property_name` (case-insensitive), with a `responseTransform` for array items.
+- GitHub's string-or-array value is split into `value` (string) and `values` (array, `uniqueItems`); a CEL rule enforces that exactly one is populated.
+- `absenceIsAuthoritative` is declared; in the released oasgen-provider it affects create recovery only (delete verification behaviour is tracked upstream).
+
+New chart assets, ResourceDefinition, ConfigMap, sample CR, and CEL examples are included.
+
+### Documentation
+
+- **Repository `custom_properties`**: documented as create-only, with behaviour measured against oasgen-provider 1.11.0 and a held-reasons table entry added.
+- **PullRequest `sort=long-running`**: documented as filtering (not sorting) based on vendor text; measured against current oasgen-provider.
+- **Create status-write loss** (oasgen-provider 1.10.0 warning `ObserveAddressedByCreatePopulatedStatus`): a per-kind table in the usage guide now explains what happens for each of the 15 affected kinds when the status write after create is lost.
+- **Release announcements**: clarified as feed-only; both placeholder spellings documented. A missing fallback that caused the release-notes run to exit red from 0.21.0 is fixed.
+- Minor updates across `docs/api.md`, `docs/configuration.md`, `docs/examples.md`, `docs/index.md`, `docs/overview.md`, `docs/upgrading.md`, `docs/llms.txt`, and `docs/log.md`.
+
+
 ## 0.22.1 — 2026-12-07
 
 ## 0.22.1

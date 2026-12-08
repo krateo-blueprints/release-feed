@@ -1,3 +1,13 @@
+### [krateo-blueprints/github-provider-kog 0.23.0](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.23.0) — 2026-12-08
+
+Adds kind **RepoCustomPropertyValue** (kind count 32 → 33). It manages the value of a single organisation custom property on a single repository — one CR per property per repository.
+- Create and update send a PATCH to `/repos/{owner}/{repo}/properties/values`; a `requestTransform` wraps the flat spec into the array GitHub expects.
+- Delete unsets the value by sending `null`.
+
+[full note](notes/github-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/keycloak-provider-kog 0.18.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.18.0) — 2026-12-08
 
 **oasgen-provider >= 1.11.0 is now required.** The chart raises its minimum from the previous floor. Clusters running oasgen-provider below 1.11.0 must upgrade it before or alongside this chart; on older versions the admission rules added in this release are silently dropped and the immutability guarantees do not take effect.

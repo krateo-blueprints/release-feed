@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-nova-provider-kog 0.1.15](https://github.com/krateo-blueprints/openstack-nova-provider-kog/releases/tag/0.1.15) — 2026-12-08
+
+- **Microversion screen regex** (`a96a710`): the screen accepted only double-quoted annotation values; every asset uses single quotes, so the screen was effectively blind. Now accepts single, double, or bare values with matched closing quotes.
+- **Dry-run gate comparison** (`c3247fa`): the screen passed any step containing the string prefix `if [ "${DRY_RUN}"`, so a comparison against `"never"` or `"TRUE"` satisfied it. The gate now requires a comparison against exactly `"true"`.
+- **Chart icon pinned to immutable ref** (`ef9b7b6`, `747bd24`): `Chart.yaml` was pointing the icon at a `/main/` raw URL — a mutable ref. An org rule requires immutable refs for chart icons, and the self-hosted existence check was testing `os.path.exists` at HEAD rather than at the published ref, so a later rename or deletion would silently break every already-published Marketplace card. The icon is now pinned to commit sha `747bd24bc459e2afd36cc57245df2734a14530b7` and the validator refuses any ref that is not 40 hex characters.
+
+[full note](notes/openstack-nova-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.100](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.100) — 2026-12-08
 
 `record.enabled` (default `true`) has been added to `blueprint-contract`. When set to `false`, the registration policy skips the record lookup and all record-side checks (missing record, URL, version), still evaluates the descriptor, and grants no read on the record namespace. This supports clusters whose records live in a different cluster.

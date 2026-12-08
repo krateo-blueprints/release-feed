@@ -1,3 +1,31 @@
+## 0.7.5 — 2026-12-08
+
+## 0.7.5
+
+### realm.attributes: extra realm attributes on KeycloakRealm
+
+`spec.attributes` now accepts a free-form `realm.attributes` string-to-string map that is merged into the realm's attribute set alongside the existing `adminEventsExpiration`-derived `events.expiration` key.
+
+Previously, setting `adminEventsExpiration` caused the render to emit `realm.events.expiration` instead of the correct `events.expiration`, failing the attribute. That naming bug is fixed.
+
+An empty `realm.attributes` map renders nothing, so existing installs produce byte-identical output.
+
+Example use — step-up authentication LoA mapping:
+
+```yaml
+realm.attributes:
+  acr.loa.map: '{"silver":1,"gold":2}'
+```
+
+`hack/check-realm-attributes.py` is added and wired into the lint workflow to validate attribute keys.
+
+**Files changed:** `helm/krateo-keycloak-realm/templates/realm.yaml`, `_helpers.tpl`, `values.yaml`, `values.schema.json`, `docs/configuration.md`, `.github/workflows/lint.yaml`, `hack/check-realm-attributes.py`.
+
+### CI
+
+The release-notes workflow gains an `announce` dispatch input so that releases whose notes previously fell back can be re-run by hand with announcement enabled.
+
+
 ## 0.7.4 — 2026-12-07
 
 ## 0.7.4

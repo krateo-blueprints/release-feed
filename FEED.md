@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.7.5](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.7.5) — 2026-12-08
+
+`spec.attributes` now accepts a free-form `realm.attributes` string-to-string map that is merged into the realm's attribute set alongside the existing `adminEventsExpiration`-derived `events.expiration` key.
+Previously, setting `adminEventsExpiration` caused the render to emit `realm.events.expiration` instead of the correct `events.expiration`, failing the attribute. That naming bug is fixed.
+An empty `realm.attributes` map renders nothing, so existing installs produce byte-identical output.
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/github-provider-kog 0.23.0](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.23.0) — 2026-12-08
 
 Adds kind **RepoCustomPropertyValue** (kind count 32 → 33). It manages the value of a single organisation custom property on a single repository — one CR per property per repository.

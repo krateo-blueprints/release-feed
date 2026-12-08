@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-ironic-operator-kog 0.3.16](https://github.com/krateo-blueprints/openstack-ironic-operator-kog/releases/tag/0.3.16) — 2026-12-08
+
+**baremetal-host** is bumped to **0.8.2** and **kubernetes-cluster** to **0.17.5**.
+Any manifest or compositiondefinition that pins `lifecycleApiVersion: v0-8-1` should be
+updated to `v0-8-2`.
+
+[full note](notes/openstack-ironic-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-openstack-blueprint 0.3.75](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.75) — 2026-12-08
 
 - **Zaqar (GHSA-323x-mwjm-3gg8):** Zaqar requests were sent unauthenticated; they are now signed. All deployments should upgrade.

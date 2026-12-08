@@ -1,3 +1,13 @@
+### [krateo-blueprints/github-provider-kog 0.24.0](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.24.0) — 2026-12-08
+
+**oasgen-provider ≥ 1.14.0 is now required.** The chart floor has been raised. Deployments running an older oasgen-provider must upgrade it before or alongside this release.
+`Collaborator`, `PullRequest`, and `UserRepository` findbys previously relied on a short-page (fewer results than the page size) to signal the end of a paginated walk. oasgen-provider is removing that rule ([oasgen-provider#1242](https://github.com/krateo-platformops/oasgen-provider/issues/1242)).
+The resource definitions for those three kinds now declare the HTTP `Link` response header with `rel="next"` as the end-of-list signal (`absentMeans: lastPage`). No changes are needed to existing CR manifests; the behaviour change is in how the controller decides when to stop fetching pages.
+
+[full note](notes/github-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/openstack-nova-provider-kog 0.1.15](https://github.com/krateo-blueprints/openstack-nova-provider-kog/releases/tag/0.1.15) — 2026-12-08
 
 - **Microversion screen regex** (`a96a710`): the screen accepted only double-quoted annotation values; every asset uses single quotes, so the screen was effectively blind. Now accepts single, double, or bare values with matched closing quotes.

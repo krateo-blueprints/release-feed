@@ -1,3 +1,32 @@
+## 0.24.0 — 2026-12-08
+
+## 0.24.0
+
+### Breaking
+
+**oasgen-provider ≥ 1.14.0 is now required.** The chart floor has been raised. Deployments running an older oasgen-provider must upgrade it before or alongside this release.
+
+### Pagination end-of-list signal changed
+
+`Collaborator`, `PullRequest`, and `UserRepository` findbys previously relied on a short-page (fewer results than the page size) to signal the end of a paginated walk. oasgen-provider is removing that rule ([oasgen-provider#1242](https://github.com/krateo-platformops/oasgen-provider/issues/1242)).
+
+The resource definitions for those three kinds now declare the HTTP `Link` response header with `rel="next"` as the end-of-list signal (`absentMeans: lastPage`). No changes are needed to existing CR manifests; the behaviour change is in how the controller decides when to stop fetching pages.
+
+### CI: oasgen-validate harnesses in GitHub Actions
+
+A new `.github/workflows/oasgen-validate.yaml` workflow runs four oasgen-provider validation harnesses (`f901`, `unans1019`, `rcverbs`, `ifv`) plus the new `pagelink` harness against a fake GitHub server inside a kind cluster. Pull requests that touch the harnesses under `hack/oasgen-validate/` run them automatically at oasgen-provider 1.11.0; `workflow_dispatch` accepts an `oasgen_version` input.
+
+### Fixes
+
+- `oasgen-validate` harness: `schemaWarnings` items are strings; the harness now correctly parses the leading `[Code]` token and fails on a parse error instead of silently discarding it.
+- `oasgen-validate` harness: end-of-list signal is now tested where it is actually evaluated (a page with no match), not on the present-target single-page short-circuit.
+
+### Dependency updates
+
+- `krateo-blueprints/charts` workflows bumped from 1.14.1 → 1.15.0.
+- `krateo-platformops/.github` workflows bumped from 2.3.2 → 3.8.0.
+
+
 ## 0.23.0 — 2026-12-08
 
 ## 0.23.0

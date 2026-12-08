@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-openstack-blueprint 0.3.75](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.75) — 2026-12-08
+
+- **Zaqar (GHSA-323x-mwjm-3gg8):** Zaqar requests were sent unauthenticated; they are now signed. All deployments should upgrade.
+- **Services called public endpoints when `publicEndpoints` was off.** trove returned 500 to every instance-list call on 0.3.74; masakari, magnum, designate, octavia, and mistral had the same default. All six now use internal endpoints for inter-service calls, and octavia/trove wait for the services they call before starting.
+- **masakari and cloudkitty upstream images lack the `cryptography` package.** With `ENCRYPT` token-cache enabled, every authenticated request failed. Both services now run images built here that include the package.
+
+[full note](notes/krateo-openstack-blueprint.md)
+
+---
+
 ### [krateo-blueprints/github-provider-kog 0.22.1](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.22.1) — 2026-12-07
 
 The `PullRequest` ResourceDescriptor now carries an explicit `findby` mapping for the `sort` and `direction` list parameters. This is required for compatibility with oasgen-provider 1.9.0, which changed how those fields are resolved during list-based adoption. No change to spec fields; no migration step needed.

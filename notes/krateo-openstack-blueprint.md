@@ -1,0 +1,48 @@
+## 0.3.75 — 2026-12-08
+
+## 0.3.75
+
+### Security
+
+- **Zaqar (GHSA-323x-mwjm-3gg8):** Zaqar requests were sent unauthenticated; they are now signed. All deployments should upgrade.
+
+### Bug fixes
+
+- **Services called public endpoints when `publicEndpoints` was off.** trove returned 500 to every instance-list call on 0.3.74; masakari, magnum, designate, octavia, and mistral had the same default. All six now use internal endpoints for inter-service calls, and octavia/trove wait for the services they call before starting.
+
+- **masakari and cloudkitty upstream images lack the `cryptography` package.** With `ENCRYPT` token-cache enabled, every authenticated request failed. Both services now run images built here that include the package.
+
+- **gnocchi's resources-cleaner CronJob had never succeeded.** Its rendered script had no `#!` line; the kernel refused it on every run. Fixed.
+
+- **cloudkitty-processor was OOM-killed on 16-CPU nodes** because worker counts were derived from the node's CPU count instead of a fixed value. watcher-api and skyline would have failed on 32-CPU nodes. Worker counts are now fixed values.
+
+- **Heat's CloudFormation signature check was always 403.** Keystone's `/v3/ec2tokens` requires an authenticated caller; heat now uses its own service credentials for that call.
+
+- **mariadb and rabbitmq restarted on any Secret change**, not only when credential data changed. They now restart only when the credential hash changes.
+
+- **credential-roots gate** compared items incorrectly and failed when no tag was present; CI now fetches tags before running it. The gate also logs which tag it compared, so CI runs show it ran.
+
+- **Gates pinned-download step** failed entire unrelated pull-request jobs on a single 503 from raw.githubusercontent.com. Downloads are now retried on 429, 5xx, and network errors.
+
+- **powerdns smoke test** did not restart an exited server during recovery, unlike the kubelet. Fixed.
+
+### High-availability and resource sizing
+
+Every serving Deployment now runs ≥ 2 replicas and rolls with `maxUnavailable 0`. Eight upstream PodDisruptionBudgets that selected no pods (designate, cloudkitty, masakari) are fixed. Every container, including init containers and hook-cleanup Jobs, now requests CPU and memory and has a memory limit; CPU limits are absent by default to avoid throttling. glance and tacker remain at one pod (ReadWriteOnce mounts); openstack-exporter and openstack-mysqld-exporter are documented single-replica exceptions. Full request totals: 9.8 CPU / 14.6 GiB for the control plane, plus 1.3 CPU / 1.9 GiB per node.
+
+### Images
+
+- barbican and gnocchi rebuilt without `linux-libc-dev`, removing 75 CVE allowlist entries.
+- redis 7.2.17 mirrored at the digest the tag now serves.
+
+### Gates added
+
+`validate-api-availability`, `validate-pod-resources`, `validate-catalog-endpoints`, `validate-credential-hash`, `validate-credential-roots`, `validate-heat-ec2`, `validate-hooks-rerunnable`, `validate-internal-clients`, `validate-worker-counts`, `validate-zaqar-auth`, and an updated `smoke-api` gate.
+
+### Maintenance
+
+- CODEOWNERS replaced three individual logins with the `maintainers` team.
+- dependabot now moves all workflow pins to one source together to prevent mismatched pin versions from blocking the pre-release gate.
+- `krateo-platformops/.github` actions bumped to 2.2.0; `krateo-blueprints/charts` workflows to 1.4.4; `actions/create-github-app-token` to 3.4.0.
+
+

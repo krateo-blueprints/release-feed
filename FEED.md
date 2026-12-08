@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.101](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.101) — 2026-12-08
+
+**`user-layouts` and `tenant-onboarding`: `enabled: false` now fails the render.**
+Both charts previously defaulted `enabled` to `false` and rendered zero objects with exit 0. The default is now `true`. Passing `enabled: false` fails the render with an explicit error message directing you to disable the feature at the installer level instead. If you were relying on the silent-no-op behaviour, switch to the installer's feature flag before upgrading.
+`SelfserviceKrateo` was going Ready as soon as the vcluster control plane came up — minutes before the child portal actually served requests. `selfservice-status` gains two new stages that locate the vcluster by composition ID and then check whether its synced frontend, authn, and snowplow pods are all Ready. The composition stays at `Creating` until they are.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/github-provider-kog 0.24.0](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.24.0) — 2026-12-08
 
 **oasgen-provider ≥ 1.14.0 is now required.** The chart floor has been raised. Deployments running an older oasgen-provider must upgrade it before or alongside this release.

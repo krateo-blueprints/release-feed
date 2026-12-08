@@ -1,3 +1,38 @@
+## 0.2.101 — 2026-12-08
+
+## 0.2.101
+
+### Breaking
+
+**`user-layouts` and `tenant-onboarding`: `enabled: false` now fails the render.**
+Both charts previously defaulted `enabled` to `false` and rendered zero objects with exit 0. The default is now `true`. Passing `enabled: false` fails the render with an explicit error message directing you to disable the feature at the installer level instead. If you were relying on the silent-no-op behaviour, switch to the installer's feature flag before upgrading.
+
+### Child portal readiness (`selfservice-status`)
+
+`SelfserviceKrateo` was going Ready as soon as the vcluster control plane came up — minutes before the child portal actually served requests. `selfservice-status` gains two new stages that locate the vcluster by composition ID and then check whether its synced frontend, authn, and snowplow pods are all Ready. The composition stays at `Creating` until they are.
+
+This is opt-in: nothing changes until you add the `statusDataTemplate` entry documented in `docs/child-readiness.md`. RBAC grants are scoped to the composition's namespace (Role + RoleBinding, not cluster-wide).
+
+### Blueprint sandbox: verdict Job fails fast on a missing Secret
+
+Previously an adapter-metered verdict Job would stall in `ContainerCreating` / `FailedMount` when its endpoint Secret was absent. The Secret is now mounted as an optional volume; the verdict binary checks for the credential files first and exits 1 immediately if they are missing, logging `credential missing: <secret>/<namespace>`. The Job reaches `Failed` in seconds and write-back records `verdict-unavailable`.
+
+Host-metered verdict Jobs no longer mount the Secret at all.
+
+The verdict Job's hard deadline is now derived from the observation window, runner budgets, and verdict calls rather than the runner deadline plus a grace period.
+
+### Blueprint contract: tested-contract key semantics tightened
+
+- **Unstamped runs remove the key.** Write-back now issues a JSON-patch `remove` for `<bp>.tested-contract` when the run namespace is not contract-stamped (idempotent; only issued when the key is present). Key semantics are now: absent = last run was unstamped; empty string = last stamped run failed; `v2` = last stamped run passed.
+- **Registration policy checks the record only.** The registration policy no longer reads `tested-contract` or the rollout ConfigMap. The contract proof is enforced at approval time only, so a `contract.version` opt-in added after approval does not require re-approval to remain editable.
+- **Migration runbook step 3 classifies non-human tenants.** `verify-identity-keys` previously failed on service-account and system-identity Secrets. It now classifies them as `UNPROVABLE` or `SKIP` and does not count them as failures; only in-group tenants with missing or mismatched keys still fail.
+- **`install:contract:unknown` wording.** The message no longer references logs that approvers cannot read.
+
+### Live kind-l3 test suite
+
+The CI matrix now includes a full live run (`kind-l3`) against the real runner image (built from `blueprint-sandbox-runner/Dockerfile`, loaded into kind, never pushed). It covers host-metered pass, adapter-metered pass, never-Ready failure, preflight refusal, missing-Secret verdict failure, and the blueprint contract cases (refused descriptor, conforming, missing). Each case is torn down and asserted clean.
+
+
 ## 0.2.100 — 2026-12-08
 
 ## 0.2.100

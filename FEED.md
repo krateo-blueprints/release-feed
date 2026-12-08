@@ -1,3 +1,13 @@
+### [krateo-blueprints/keycloak-provider-kog 0.18.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.18.0) — 2026-12-08
+
+**oasgen-provider >= 1.11.0 is now required.** The chart raises its minimum from the previous floor. Clusters running oasgen-provider below 1.11.0 must upgrade it before or alongside this chart; on older versions the admission rules added in this release are silently dropped and the immutability guarantees do not take effect.
+**Five resource fields are now immutable after creation.** Kubernetes admission validation (`x-kubernetes-validations`) is applied to the following identifier fields:
+| Resource | Field |
+
+[full note](notes/keycloak-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/openstack-ironic-operator-kog 0.3.16](https://github.com/krateo-blueprints/openstack-ironic-operator-kog/releases/tag/0.3.16) — 2026-12-08
 
 **baremetal-host** is bumped to **0.8.2** and **kubernetes-cluster** to **0.17.5**.

@@ -1,3 +1,30 @@
+## 0.18.0 — 2026-12-08
+
+## 0.18.0
+
+### Breaking
+
+**oasgen-provider >= 1.11.0 is now required.** The chart raises its minimum from the previous floor. Clusters running oasgen-provider below 1.11.0 must upgrade it before or alongside this chart; on older versions the admission rules added in this release are silently dropped and the immutability guarantees do not take effect.
+
+**Five resource fields are now immutable after creation.** Kubernetes admission validation (`x-kubernetes-validations`) is applied to the following identifier fields:
+
+| Resource | Field |
+|---|---|
+| KeycloakRealm | `realm` |
+| KeycloakIdentityProvider | `alias` |
+| KeycloakRequiredAction | `alias` |
+| KeycloakProtocolMapper | `name` |
+| KeycloakClientScopeProtocolMapper | `name` |
+
+Attempts to change these fields on existing resources will be rejected at admission. This matches Keycloak's own behaviour: editing a path-addressed identifier creates an orphaned duplicate; editing a protocol mapper name is silently ignored by Keycloak and causes the reconciler to loop.
+
+### Changes
+
+- **Chart**: oasgen-provider dependency is now capped below 2.0.0 in addition to the new 1.11.0 floor. The tested version is recorded as 1.11.0.
+
+- **Hack script**: `hack/check-version-move.sh` is a new read-only diagnostic for verifying a keycloak-config-kog version upgrade on a live cluster. It checks the Helm release version, controller deployments and images, RestDefinition and findby-kind custom resource readiness (two separated reads), and findby events since an edit, with positive controls. It never reads a Secret. Run with `--snapshot` before the upgrade and `--verify` after; exit codes 0/1/2/3 distinguish pass, failure, error, and NOT-EXERCISED so a code path that was not reached cannot silently read as a pass.
+
+
 ## 0.17.2 — 2026-12-07
 
 ## 0.17.2

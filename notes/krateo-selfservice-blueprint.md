@@ -1,3 +1,39 @@
+## 0.2.99 — 2026-12-08
+
+## 0.2.99
+
+### New chart: blueprint-contract
+
+A new `blueprint-contract` platform chart ships two Kyverno `ValidatingPolicy` resources in Audit mode:
+
+- **`krateo-blueprint-descriptor`** — validates any ConfigMap labelled `krateo.io/blueprint-descriptor=true` whose `blueprintContract.yaml` key holds the blueprint contract (one contract key and version, all required sections, role mappings onto known roles, a ticket queue, and well-formed usage metrics).
+- **`krateo-blueprint-contract-registration`** — validates `CompositionDefinition` resources labelled `krateo.io/blueprint-contract=true` by locating the `<name>-blueprint-descriptor` ConfigMap, applying the descriptor rules, and verifying that `spec.chart` matches the blueprint record's `chart.url`/`chart.version`.
+
+Both policies use `objectSelector` and `namespaceSelector` on their webhooks so Kyverno is not called for unrelated ConfigMaps or CompositionDefinitions. The chart includes aggregated read-only `ClusterRole`s for Kyverno's admission and reports controllers (opt out with `rbac.aggregateToKyverno: false`) and ships with 49 Kyverno CLI cases and helm unittest coverage. The `descriptorNamespaces` value scopes RBAC and webhook matching to specific namespaces.
+
+### Webhook blast-radius fix: blueprint-sandbox and blueprint-rollout
+
+Both guards are `failurePolicy: Fail`. Their generated webhooks previously matched far more than intended — every Namespace write in the cluster (sandbox guard) and any ConfigMap named `blueprint-rollout` in any namespace (rollout guard). When Kyverno was unavailable, this refused unrelated operations including tenant onboarding and the trial reaper.
+
+Webhooks are now scoped:
+- `blueprint-sandbox`: a `matchCondition` that mirrors the protected-namespace predicate exactly, covering look-alikes by label/annotation and stamp removals.
+- `blueprint-rollout`: a `namespaceSelector` on `config.namespace` and a `matchCondition` on the ConfigMap name.
+
+`blueprint-rollout` also creates the guarded ConfigMap on install (`createConfig: true` by default, retained on uninstall). A live CI job (`blueprint-rollout/hack/kind-scope.sh`) now asserts that out-of-scope writes succeed during a simulated Kyverno outage.
+
+### Security fix: blueprint-sandbox-runner
+
+`LoadCreds` now opens the Secret mount with `os.OpenRoot` and reads each key through the root handle, preventing key reads from escaping the mounted directory. `helm.sh/helm/v3` is bumped to v3.22.2, which replaces the unmaintained `golang.org/x/crypto/openpgp` with `ProtonMail/go-crypto`.
+
+### Tenant-onboarding
+
+Kind-based end-to-end test added for the runbook that covers hand-over from `tenant-namespace-on-login`. No chart changes.
+
+### Docs
+
+Clarified that `chart.usage` comes from `blueprintContract.usage.metrics[]` in the chart's default values (not a `Chart.yaml` annotation), and that `chart.metering` records written before the field exists bill as `host` until the blueprint is resubmitted.
+
+
 ## 0.2.44 — 2026-10-21
 
 ## 0.2.44

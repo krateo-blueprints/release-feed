@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.99](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.99) — 2026-12-08
+
+A new `blueprint-contract` platform chart ships two Kyverno `ValidatingPolicy` resources in Audit mode:
+- **`krateo-blueprint-descriptor`** — validates any ConfigMap labelled `krateo.io/blueprint-descriptor=true` whose `blueprintContract.yaml` key holds the blueprint contract (one contract key and version, all required sections, role mappings onto known roles, a ticket queue, and well-formed usage metrics).
+- **`krateo-blueprint-contract-registration`** — validates `CompositionDefinition` resources labelled `krateo.io/blueprint-contract=true` by locating the `<name>-blueprint-descriptor` ConfigMap, applying the descriptor rules, and verifying that `spec.chart` matches the blueprint record's `chart.url`/`chart.version`.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-realm 0.7.5](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.7.5) — 2026-12-08
 
 `spec.attributes` now accepts a free-form `realm.attributes` string-to-string map that is merged into the realm's attribute set alongside the existing `adminEventsExpiration`-derived `events.expiration` key.

@@ -1,3 +1,20 @@
+## 0.2.100 — 2026-12-08
+
+## 0.2.100
+
+### blueprint-contract: `record.enabled` toggle
+
+`record.enabled` (default `true`) has been added to `blueprint-contract`. When set to `false`, the registration policy skips the record lookup and all record-side checks (missing record, URL, version), still evaluates the descriptor, and grants no read on the record namespace. This supports clusters whose records live in a different cluster.
+
+### blueprint-rollout: `contract.version` opt-in on records
+
+The record guard now accepts a `contract.version` field on CREATE and on later UPDATE. The only legal values are absent or `"v2"` (rule 26); any other value is refused. Setting or clearing `contract.version` does not count as a submission or approval and does not invalidate an existing one. Test cases covering `contract.version` being set and removed on an already-approved record are included.
+
+### Child installer pin bumped to 0.3.754; values validated against schema
+
+The previously shipped pin (0.3.738) was below the 0.3.751 minimum required by `childKrateo.blueprintRollout`, so enabling the rollout switch with shipped defaults caused a render failure. Rollout tests override the version, so none caught this. The pin is now 0.3.754. A new CI step validates rendered child installer values for six render shapes against the pinned chart's `values.schema.json`. Note: `childKrateo.telemetryGateway` sets a key not declared by any released installer version; this is documented as a known limit and is off by default.
+
+
 ## 0.2.99 — 2026-12-08
 
 ## 0.2.99

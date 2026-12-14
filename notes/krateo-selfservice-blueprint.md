@@ -1,3 +1,23 @@
+## 0.2.140 — 2026-12-14
+
+## 0.2.140
+
+### New tenant children require etcd datastore
+
+New child platform profiles must now specify `datastore: etcd`. A CEL validation rule enforces this on create but not on update, so existing sqlite-backed children remain valid and continue to render unchanged. The portal form defaults to etcd; the CRD carries no built-in default. The `crdgen-live.sh` script verifies both create and update paths against a real API server.
+
+### Child installer bumped to 0.3.822
+
+Child installer updated from 0.3.806 to 0.3.822 (aligning with the parent installer tag). This picks up:
+
+- **core-provider 2.13.172 → 2.13.173**: fixes a CPU growth issue in CDC workers that worsened over uptime (core-provider#900).
+- **AccessRequestsPage removed from children**: the page is gated on `identityLifecycle`, which children do not run. It is now explicitly excluded from child renders.
+
+### CDC pool sizing now keyed by pool name
+
+`cdcPool` in child templates is now a map keyed by pool name rather than a single entry. This allows CDC pool sizes to be configured independently per named pool.
+
+
 ## 0.2.139 — 2026-12-14
 
 ## 0.2.139

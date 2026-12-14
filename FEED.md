@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.140](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.140) — 2026-12-14
+
+New child platform profiles must now specify `datastore: etcd`. A CEL validation rule enforces this on create but not on update, so existing sqlite-backed children remain valid and continue to render unchanged. The portal form defaults to etcd; the CRD carries no built-in default. The `crdgen-live.sh` script verifies both create and update paths against a real API server.
+Child installer updated from 0.3.806 to 0.3.822 (aligning with the parent installer tag). This picks up:
+- **core-provider 2.13.172 → 2.13.173**: fixes a CPU growth issue in CDC workers that worsened over uptime (core-provider#900).
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/app-with-repo-blueprint 0.1.0](https://github.com/krateo-blueprints/app-with-repo-blueprint/releases/tag/0.1.0) — 2026-12-14
 
 This release ships the `app-with-repo` Krateo blueprint (`Kind: AppWithRepo`).

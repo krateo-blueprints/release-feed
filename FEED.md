@@ -1,3 +1,13 @@
+### [krateo-blueprints/keycloak-provider-kog 0.21.1](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.21.1) — 2026-12-14
+
+The `<ns>-<release>-userrealmrolemapping-get-self` ClusterRole and ClusterRoleBinding are no longer created by the chart. The observe RESTAction already receives the full spec in its request extras, so it now reads the declared roles directly from `.spec.roles` there instead of fetching the CR back through the Kubernetes API.
+**If you are upgrading from 0.21.0**, the existing get-self ClusterRole and ClusterRoleBinding will be left behind in your cluster. The rehearsal upgrade test confirms they can be deleted safely after the upgrade — the mapping continues to work without them.
+- The e2e suite drops the RBAC control that verified the self-read grant and retains the stability, positive, and spec-edit scenarios.
+
+[full note](notes/keycloak-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.139](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.139) — 2026-12-14
 
 - `entryValidationActions` is removed from the child platform profile's `gatedActions` schema. Any profile that sets this field must be updated to use the per-entry `actions[].validationActions` field instead.

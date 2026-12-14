@@ -1,3 +1,24 @@
+## 0.21.1 — 2026-12-14
+
+## 0.21.1
+
+### KeycloakUserRealmRoleMapping: self-read grant removed
+
+The `<ns>-<release>-userrealmrolemapping-get-self` ClusterRole and ClusterRoleBinding are no longer created by the chart. The observe RESTAction already receives the full spec in its request extras, so it now reads the declared roles directly from `.spec.roles` there instead of fetching the CR back through the Kubernetes API.
+
+**If you are upgrading from 0.21.0**, the existing get-self ClusterRole and ClusterRoleBinding will be left behind in your cluster. The rehearsal upgrade test confirms they can be deleted safely after the upgrade — the mapping continues to work without them.
+
+### Test improvements
+
+- The e2e suite drops the RBAC control that verified the self-read grant and retains the stability, positive, and spec-edit scenarios.
+- A new rehearsal upgrade arm (`ci/realmroles-upgrade.sh`) asserts the grant exists on 0.21.0 and is absent after upgrading to 0.21.1, and that a mapping referencing a missing role still reports the expected reason and recovers.
+- Both test harnesses now classify `Ready` samples that carry a non-empty `status.reason`: a `Ready=True` with reason `Available` within 15 s of an "update of external resource" log line is recorded as a known-fail window (oasgen#1282); anything else is a hard failure.
+
+### Docs
+
+The Helm chart description no longer lists individual resource kinds (which had gone stale). It now describes coverage generically and points readers at `values.yaml` `restDefinitions` for the authoritative list.
+
+
 ## 0.18.0 — 2026-12-08
 
 ## 0.18.0

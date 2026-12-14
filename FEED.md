@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.139](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.139) — 2026-12-14
+
+- `entryValidationActions` is removed from the child platform profile's `gatedActions` schema. Any profile that sets this field must be updated to use the per-entry `actions[].validationActions` field instead.
+- `childKrateo.gatedActions.enabled` now defaults to `true`. Previously the field had no explicit default, meaning an omitted key would leave an existing child cluster in whatever state it was already in. Setting it to `false` now explicitly writes `gatedActions: {enabled: false}` into the child installer's `componentValues` (via merge-patch), so the gated-actions template renders nothing and the child cluster has no gated-actions policy applied.
+- The child platform profile's `gatedActions` block now carries both a global `validationActions` (set to `[Deny]`) and per-entry `actions[].validationActions`. All 13 of 15 entries inherit `[Deny]`; `admission.vap.write` and `admission.vapbindings.write` remain `[Audit, Warn]` because the API server does not evaluate admission policies against admission-policy objects themselves.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.101](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.101) — 2026-12-08
 
 **`user-layouts` and `tenant-onboarding`: `enabled: false` now fails the render.**

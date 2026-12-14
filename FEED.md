@@ -1,3 +1,13 @@
+### [krateo-blueprints/app-with-repo-blueprint 0.1.0](https://github.com/krateo-blueprints/app-with-repo-blueprint/releases/tag/0.1.0) — 2026-12-14
+
+This release ships the `app-with-repo` Krateo blueprint (`Kind: AppWithRepo`).
+**Composition resources created per claim:**
+- `Deployment` — resource requests and limits derived from a `size` field
+
+[full note](notes/app-with-repo-blueprint.md)
+
+---
+
 ### [krateo-blueprints/keycloak-provider-kog 0.21.1](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.21.1) — 2026-12-14
 
 The `<ns>-<release>-userrealmrolemapping-get-self` ClusterRole and ClusterRoleBinding are no longer created by the chart. The observe RESTAction already receives the full spec in its request extras, so it now reads the declared roles directly from `.spec.roles` there instead of fetching the CR back through the Kubernetes API.

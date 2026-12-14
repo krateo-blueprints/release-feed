@@ -1,3 +1,13 @@
+### [krateo-blueprints/app-with-repo-blueprint 0.1.1](https://github.com/krateo-blueprints/app-with-repo-blueprint/releases/tag/0.1.1) — 2026-12-14
+
+- **Fix: chart failed to render with its own values** — tag 0.1.0 failed the `release-oci` verify-images gate because `repository.org` and `repository.name` are required fields but had no defaults. A `chart/ci/default-values.yaml` with example values is now included so the gate can render the chart successfully. The schema is unchanged.
+- `chart/ci/` is excluded from the packaged chart via `.helmignore`.
+- The `chart-images` shared workflow now also runs on pull requests (via `lint.yaml`), so this class of failure is caught before merge rather than at release time.
+
+[full note](notes/app-with-repo-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.140](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.140) — 2026-12-14
 
 New child platform profiles must now specify `datastore: etcd`. A CEL validation rule enforces this on create but not on update, so existing sqlite-backed children remain valid and continue to render unchanged. The portal form defaults to etcd; the CRD carries no built-in default. The `crdgen-live.sh` script verifies both create and update paths against a real API server.

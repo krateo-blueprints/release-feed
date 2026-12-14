@@ -1,3 +1,15 @@
+## 0.1.1 — 2026-12-14
+
+### Bug fixes
+
+- **Fix: chart failed to render with its own values** — tag 0.1.0 failed the `release-oci` verify-images gate because `repository.org` and `repository.name` are required fields but had no defaults. A `chart/ci/default-values.yaml` with example values is now included so the gate can render the chart successfully. The schema is unchanged.
+
+### CI
+
+- `chart/ci/` is excluded from the packaged chart via `.helmignore`.
+- The `chart-images` shared workflow now also runs on pull requests (via `lint.yaml`), so this class of failure is caught before merge rather than at release time.
+
+
 ## 0.1.0 — 2026-12-14
 
 ## 0.1.0 — first release

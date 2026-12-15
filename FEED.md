@@ -1,3 +1,12 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.142](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.142) — 2026-12-15
+
+The `llm-budget-<tenant>` and `llm-unpriced-<tenant>` alert resources now carry an explicit `spec.severity` field. Daily budget alerts are set to **Medium**; unpriced-call alerts are set to **Low**. The values are templated into the existing `llm-budget-alert.yaml` — no CRD or schema change is required, and no existing alert is removed or renamed.
+A new helm-unittest suite (`chart/tests/llm_budget_alert_severity_test.yaml`) pins both documents and their severities to prevent regression.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.141](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.141) — 2026-12-15
 
 `child-platform-profile` now **requires** `cdcPool.pages` in values. The field was previously optional but silently fell back to an undersized default (660 Mi/1 Gi, fit for 10 idle members), causing the pages CDC pool to be undersized on most deployments. The CRD now carries `required: [pages]`; deployments that omit this field will fail schema validation. Add an explicit `cdcPool.pages` sizing block to any existing `ChildPlatformProfile` values before upgrading.

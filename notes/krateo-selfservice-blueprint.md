@@ -1,3 +1,14 @@
+## 0.2.142 — 2026-12-15
+
+## 0.2.142
+
+### Alerts
+
+The `llm-budget-<tenant>` and `llm-unpriced-<tenant>` alert resources now carry an explicit `spec.severity` field. Daily budget alerts are set to **Medium**; unpriced-call alerts are set to **Low**. The values are templated into the existing `llm-budget-alert.yaml` — no CRD or schema change is required, and no existing alert is removed or renamed.
+
+A new helm-unittest suite (`chart/tests/llm_budget_alert_severity_test.yaml`) pins both documents and their severities to prevent regression.
+
+
 ## 0.2.141 — 2026-12-15
 
 ## 0.2.141

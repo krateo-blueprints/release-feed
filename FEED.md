@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.141](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.141) — 2026-12-15
+
+`child-platform-profile` now **requires** `cdcPool.pages` in values. The field was previously optional but silently fell back to an undersized default (660 Mi/1 Gi, fit for 10 idle members), causing the pages CDC pool to be undersized on most deployments. The CRD now carries `required: [pages]`; deployments that omit this field will fail schema validation. Add an explicit `cdcPool.pages` sizing block to any existing `ChildPlatformProfile` values before upgrading.
+---
+Blueprint rollout and sandbox now accept non-OCI Helm-repository charts pinned by their `.tgz` archive digest (`sha256:<64 hex chars>` in `chart.archiveDigest`), in addition to the existing OCI manifest-digest pin (`chart.digest`). The two pin shapes are mutually exclusive — a record mixing them is refused at admission.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/app-with-repo-blueprint 0.1.1](https://github.com/krateo-blueprints/app-with-repo-blueprint/releases/tag/0.1.1) — 2026-12-14
 
 - **Fix: chart failed to render with its own values** — tag 0.1.0 failed the `release-oci` verify-images gate because `repository.org` and `repository.name` are required fields but had no defaults. A `chart/ci/default-values.yaml` with example values is now included so the gate can render the chart successfully. The schema is unchanged.

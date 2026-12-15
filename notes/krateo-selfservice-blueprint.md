@@ -1,3 +1,29 @@
+## 0.2.141 — 2026-12-15
+
+## 0.2.141
+
+### Breaking
+
+`child-platform-profile` now **requires** `cdcPool.pages` in values. The field was previously optional but silently fell back to an undersized default (660 Mi/1 Gi, fit for 10 idle members), causing the pages CDC pool to be undersized on most deployments. The CRD now carries `required: [pages]`; deployments that omit this field will fail schema validation. Add an explicit `cdcPool.pages` sizing block to any existing `ChildPlatformProfile` values before upgrading.
+
+---
+
+### Helm-repository chart pinning (blueprint onboarding)
+
+Blueprint rollout and sandbox now accept non-OCI Helm-repository charts pinned by their `.tgz` archive digest (`sha256:<64 hex chars>` in `chart.archiveDigest`), in addition to the existing OCI manifest-digest pin (`chart.digest`). The two pin shapes are mutually exclusive — a record mixing them is refused at admission.
+
+- **Guard rules 27–29** (rollout admission) validate the URL scheme (`https://` only, never `http://`), enforce one pin shape, and check strict SHA-256 format on CREATE and on any pin change.
+- **Sandbox request policy** stamps the pin digest of either shape and refuses mixed records.
+- **Runner `RepoFetcher`** reads `index.yaml`, confirms the entry digest matches the pin, downloads the `.tgz`, and verifies its SHA-256 before unpacking — the archive is never used if the digest does not match.
+
+### Tenant credit state pushed to child clusters
+
+Each tenant's LLM credit state is now available inside its vcluster as a ConfigMap.
+
+- A new Kyverno `GeneratingPolicy` (`trial-reaper-credit-sync`) maintains a `tenant-credit` ConfigMap in each tenant's host namespace, containing only that tenant's entry from `llm-credit-state`.
+- A static `sync.fromHost.configMaps` mapping in the vcluster config (`/tenant-credit → krateo-system/tenant-credit`) syncs that ConfigMap into the child cluster without coupling the vcluster configuration to live credit data.
+
+
 ## 0.2.140 — 2026-12-14
 
 ## 0.2.140

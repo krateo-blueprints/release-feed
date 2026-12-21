@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-keystone-operator-kog 0.5.0](https://github.com/krateo-blueprints/openstack-keystone-operator-kog/releases/tag/0.5.0) — 2026-12-21
+
+- **`authBridge.osInterface` is now required.** The previous default was `internal`, which silently failed on clusters where OpenStack internal endpoints are not reachable — the proxy found no endpoint, and the error only surfaced at request time. The chart now refuses to render if `authBridge.osInterface` is unset (unless the proxy is disabled).
+  **Migration:** any Helm install that did not previously set this value must add `--set authBridge.osInterface=internal` (or the equivalent in `values.yaml`) to preserve the former behaviour.
+- **`authBridge.osInterface` is now validated against an enum.** Only `public`, `internal`, or `admin` are accepted. Previously, any value would render and fail later when the proxy found no matching endpoint; the JSON schema now rejects invalid values at render time.
+
+[full note](notes/openstack-keystone-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/openstack-neutron-operator-kog 0.4.1](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.4.1) — 2026-12-21
 
 The 0.4.0 chart was never published because the release check rejected it: the example `Composition` still referenced `composition.krateo.io/v0-3-0` instead of the current API version. 0.4.1 carries the identical code change as 0.4.0 with the example and documentation corrected.

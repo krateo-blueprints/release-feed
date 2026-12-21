@@ -1,0 +1,21 @@
+## 0.5.0 — 2026-12-21
+
+## 0.5.0
+
+### Breaking
+
+- **`authBridge.osInterface` is now required.** The previous default was `internal`, which silently failed on clusters where OpenStack internal endpoints are not reachable — the proxy found no endpoint, and the error only surfaced at request time. The chart now refuses to render if `authBridge.osInterface` is unset (unless the proxy is disabled).
+
+  **Migration:** any Helm install that did not previously set this value must add `--set authBridge.osInterface=internal` (or the equivalent in `values.yaml`) to preserve the former behaviour.
+
+### New features
+
+- **`authBridge.osInterface` is now validated against an enum.** Only `public`, `internal`, or `admin` are accepted. Previously, any value would render and fail later when the proxy found no matching endpoint; the JSON schema now rejects invalid values at render time.
+
+- **Application credentials can now source their secret from a Kubernetes Secret.** Keystone returns the generated application-credential secret only in the create response and never again on `get`. Without a caller-supplied secret a credential was live but permanently unusable — no component held the value. The new `spec.application_credential.secret_ref` field resolves the secret from a Kubernetes Secret in the resource's own namespace via oasgen-provider's `secretRef` resolver. The pointer is stripped from the request body before it reaches Keystone. The existing plaintext `spec.application_credential.secret` field is unaffected.
+
+### Tooling
+
+- `hack/check-resolver-shape.py` added: screens every `RestDefinition` resolver in the chart for three structural constraints required by the `secretRef` resolver pattern, with self-tests and mutation-tested predicates.
+
+

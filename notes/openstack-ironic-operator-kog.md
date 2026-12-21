@@ -1,3 +1,16 @@
+## 0.3.18 — 2026-12-21
+
+## 0.3.18
+
+### kagent example: provider-neutral model config
+
+The `ironic-kog-expert` Agent example previously referenced a `vertex-gemini` ModelConfig that required a GCP project to follow the quickstart. That ModelConfig file also contained a real GCP project ID.
+
+The Agent now references `default-model-config`, which the kagent chart creates for whichever provider is chosen at install time. The Vertex AI ModelConfig file is removed. The README and quickstart docs are updated to show how to point the agent at an LLM gateway or any OpenAI-compatible endpoint instead.
+
+No chart or operator changes in this release.
+
+
 ## 0.3.17 — 2026-12-21
 
 ## 0.3.17

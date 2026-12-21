@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-blueprint 0.12.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.12.0) — 2026-12-21
+
+**`google.gkeEnvironment: true` is now refused** on `backup.objectStore` and `recovery.source.store`. The chart no longer uses a cloud metadata server or node identity for object-store access. If your values file explicitly set `gkeEnvironment: true`, replace it with explicit credentials — either an S3-compatible key pair or `google.applicationCredentials` via a Secret reference. Setting `gkeEnvironment: false` (the previous default) continues to work without change, so upgrades that simply carry forward old defaults are unaffected.
+- **Backups: ambient credentials removed.** The object-store configuration now requires explicit credentials in both the backup and recovery-source paths. The validation error message names the two accepted alternatives (`s3` credentials or `google.applicationCredentials`).
+- **QUICKSTART: `groups` claim clarification.** Added a note explaining what `full.path` controls on the inline groups mapper, that a Krateo platform install sets `groupsFullPath` for every client via the realm chart, and that all consumers of the groups claim must use the same form. No example values were changed.
+
+[full note](notes/krateo-keycloak-blueprint.md)
+
+---
+
 ### [krateo-blueprints/child-sso-federation 0.2.0](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.2.0) — 2026-12-21
 
 `openstack.osInterface` and `openstack.underlayMTU` are now required fields with no default values.

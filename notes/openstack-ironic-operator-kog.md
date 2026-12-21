@@ -1,3 +1,51 @@
+## 0.3.17 — 2026-12-21
+
+## 0.3.17
+
+### Bug fixes
+
+**Worker drain was broken in kubernetes-cluster 0.17.6.** The drain Job referenced
+`bitnami/kubectl:1.31`, a tag that no longer exists on Docker Hub. The Job could never
+start, and `workers.removed[]` waits for it, so removing a worker could never complete.
+The image is now `registry.k8s.io/kubectl` at the cluster's own `k8sVersion`, which
+upstream publishes for every release. A new `workers.drainImage` value overrides it if
+needed.
+
+**`make check` was falsely red on working copies with agent worktrees.** The
+retired-key-instructions screen walked into `.claude/worktrees/agent-*/` — six extra
+copies of this repo — and reported 204 spurious failures. The walk now prunes any
+directory that contains its own `.git` (worktrees, vendored clones, submodules) and
+names every pruned path in its output.
+
+**Chartrepo readiness probe was stale.** `local/chartrepo.yaml` named
+`baremetal-host-0.6.4.tgz` while the live chart had moved to 0.8.2. Because the
+ConfigMap merges rather than prunes, the probe stayed green while pointing at an artefact
+nothing uses. The probe path is now updated to `baremetal-host-0.8.2`.
+
+### New CI checks
+
+- `check-reusable-pin-agreement.py` — requires that every sha-pinned call to a shared
+  reusable workflow uses a single commit across all callers. Catches split-sha and
+  version-skew problems that previously had no enforcement.
+- `check-absolute-home-paths.py` — rejects macOS home paths and Linux checkout paths
+  baked into tracked files. Six files previously carried one workstation's absolute
+  path; all are now derived at runtime.
+- `check-lab-cd-versions.py` now also verifies that the chartrepo readiness probe names
+  a `.tgz` whose version matches the current `Chart.yaml`.
+
+### Other changes
+
+- Probe scripts (`lab-probe-receiver-questions.sh`, `probe-adoption-pending.sh`) now
+  accept a single `CLUSTER_NAME` override; derived values (container name, kubeconfig,
+  context) follow from it. Previously the scripts were hard-coded to one cluster.
+- Docs and example manifests renamed the worked example from `ettore` to `sample` across
+  14 files (38 occurrences). No functional change.
+- `hack/preflight-refs.py` now scans this repo's own charts (previously skipped all
+  `charts/` directories) and handles bare Docker Hub image names.
+- `krateo-platformops/.github` reusable workflows bumped 3.8.1 → 3.10.2.
+- `krateo-blueprints/charts` pinned-uses workflow bumped 1.15.0 → 1.15.2.
+
+
 ## 0.3.16 — 2026-12-08
 
 ## 0.3.16

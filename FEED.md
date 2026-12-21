@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-ironic-operator-kog 0.3.17](https://github.com/krateo-blueprints/openstack-ironic-operator-kog/releases/tag/0.3.17) — 2026-12-21
+
+**Worker drain was broken in kubernetes-cluster 0.17.6.** The drain Job referenced
+`bitnami/kubectl:1.31`, a tag that no longer exists on Docker Hub. The Job could never
+start, and `workers.removed[]` waits for it, so removing a worker could never complete.
+
+[full note](notes/openstack-ironic-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.142](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.142) — 2026-12-15
 
 The `llm-budget-<tenant>` and `llm-unpriced-<tenant>` alert resources now carry an explicit `spec.severity` field. Daily budget alerts are set to **Medium**; unpriced-call alerts are set to **Low**. The values are templated into the existing `llm-budget-alert.yaml` — no CRD or schema change is required, and no existing alert is removed or renamed.

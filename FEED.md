@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-neutron-operator-kog 0.4.0](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.4.0) — 2026-12-21
+
+**`authBridge.osInterface` is now required** — the previous default of `internal` only worked where OpenStack internal endpoints are reachable; on any other network, installs appeared to succeed but every API request failed silently. The chart now fails to render when this key is unset, naming it and its allowed values (`internal`, `public`, `admin`). Existing installs that set `internal` explicitly continue to render identically.
+Required action: add `authBridge.osInterface` to your values before upgrading.
+- Removed `trivy.yaml` from the chart; Trivy was rejecting the chart's `CHART_VERSION` placeholder before reaching the values scan, so the file had no effect. The underlying gap is tracked in the shared security workflow.
+
+[full note](notes/openstack-neutron-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.164](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.164) — 2026-12-21
 
 - **`os-interface` and `underlay-mtu` are now required keys** in the `selfservice-platform` ConfigMap when SSO federation is on. There are no defaults. Before upgrading, add `os-interface: internal` and `underlay-mtu: "1460"` to keep the previous behaviour. A missing or invalid key fails the render with a message naming the ConfigMap, the key, and an example.

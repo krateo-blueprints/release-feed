@@ -1,3 +1,21 @@
+## 0.4.0 — 2026-12-21
+
+## 0.4.0
+
+### Breaking
+
+**`authBridge.osInterface` is now required** — the previous default of `internal` only worked where OpenStack internal endpoints are reachable; on any other network, installs appeared to succeed but every API request failed silently. The chart now fails to render when this key is unset, naming it and its allowed values (`internal`, `public`, `admin`). Existing installs that set `internal` explicitly continue to render identically.
+
+Required action: add `authBridge.osInterface` to your values before upgrading.
+
+### Changes
+
+- Removed `trivy.yaml` from the chart; Trivy was rejecting the chart's `CHART_VERSION` placeholder before reaching the values scan, so the file had no effect. The underlying gap is tracked in the shared security workflow.
+- Added `chart/ci/render-values.yaml` so the shared release gate can render the chart for linting and misconfiguration scanning.
+- Lint now verifies the `osInterface` requirement: unset and unknown values fail; each allowed value renders correctly.
+- Updated docs (`configuration.md`, `quickstart.md`, `usage.md`) and example composition to reflect the required field.
+
+
 ## 0.3.0 — 2026-12-21
 
 ## 0.3.0

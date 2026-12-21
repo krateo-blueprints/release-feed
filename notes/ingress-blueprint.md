@@ -1,3 +1,37 @@
+## 0.20.0 — 2026-12-21
+
+## 0.20.0
+
+### Breaking
+
+**external-dns: `policy` now defaults to `upsert-only`**
+Previously `values.yaml` set `policy: sync` (which also deletes DNS records), contradicting the schema's documented default of `upsert-only`. The default is now `upsert-only`. Set `policy: sync` explicitly to keep the old behaviour. The platform installer passes its own policy value and is unaffected.
+
+**external-dns: `provider.name` is required, no default**
+A claim that omits `provider.name` is now refused at admission instead of silently using the upstream chart's default provider. `domainFilters` also has no schema default; a claim that omits it is likewise refused at admission.
+
+**cert-manager-issuers: `acmeDns01.cloudflare` removed; use `acmeDns01.solver`**
+The DNS-01 issuer now accepts cert-manager's own solver object under `acmeDns01.solver`, passed through unchanged. This allows any DNS provider cert-manager supports. Claims that still set `acmeDns01.cloudflare` are refused with the new expected shape in the error message.
+
+### Changes
+
+**external-dns: any upstream provider is now supported**
+`provider.name` accepts any provider the upstream chart supports, including the webhook provider. Extra arguments can be passed through as well.
+
+**external-dns / internal-ca-bundle: required keys absent from `values.yaml`**
+Required values (`txtOwnerId`, `env`, `domainFilters` for external-dns; `target.namespaces` for internal-ca-bundle) are no longer present as empty placeholders in `values.yaml`. This means a claim that omits them is rejected by the generated definition at admission time, not only at render time.
+
+**agentgateway: `gateway.infrastructure.annotations` and `.labels`**
+New fields on the agentgateway chart render as `spec.infrastructure` on the Gateway API object, allowing any load-balancer controller to be configured via annotations and labels. The default render is unchanged. At agentgateway v1.8.1 these values reach object metadata and the pod template only, not Deployment or Service selectors, so changing them on an existing Gateway is safe.
+
+### CI
+
+- `helm-unittest` now runs for every chart that has a `tests/` directory, with pinned Helm, plugin, and action versions.
+- CI fails when a schema default differs from the corresponding `values.yaml` value.
+- CI verifies that required keys carry no placeholder in `values.yaml`.
+- CI checks that `provider.name` refusals work under both Helm v3.20.2 and v4.3.3.
+
+
 ## 0.14.0 — 2026-10-20
 
 ## 0.14.0

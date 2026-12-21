@@ -1,3 +1,13 @@
+### [krateo-blueprints/ingress-blueprint 0.20.0](https://github.com/krateo-blueprints/ingress-blueprint/releases/tag/0.20.0) — 2026-12-21
+
+**external-dns: `policy` now defaults to `upsert-only`**
+Previously `values.yaml` set `policy: sync` (which also deletes DNS records), contradicting the schema's documented default of `upsert-only`. The default is now `upsert-only`. Set `policy: sync` explicitly to keep the old behaviour. The platform installer passes its own policy value and is unaffected.
+**external-dns: `provider.name` is required, no default**
+
+[full note](notes/ingress-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-blueprint 0.12.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.12.0) — 2026-12-21
 
 **`google.gkeEnvironment: true` is now refused** on `backup.objectStore` and `recovery.source.store`. The chart no longer uses a cloud metadata server or node identity for object-store access. If your values file explicitly set `gkeEnvironment: true`, replace it with explicit credentials — either an S3-compatible key pair or `google.applicationCredentials` via a Secret reference. Setting `gkeEnvironment: false` (the previous default) continues to work without change, so upgrades that simply carry forward old defaults are unaffected.

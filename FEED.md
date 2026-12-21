@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.164](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.164) — 2026-12-21
+
+- **`os-interface` and `underlay-mtu` are now required keys** in the `selfservice-platform` ConfigMap when SSO federation is on. There are no defaults. Before upgrading, add `os-interface: internal` and `underlay-mtu: "1460"` to keep the previous behaviour. A missing or invalid key fails the render with a message naming the ConfigMap, the key, and an example.
+- **`sets.keycloak.objectStore.endpointURL` is now required** when restore-check is enabled. An empty value no longer implies AWS S3.
+- **`childKrateo.serviceDesk.platform.baseUrl` is now required** when a tenant enables the service desk. There is no default Zendesk URL.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-realm 0.22.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.22.0) — 2026-12-21
 
 **`realm.smtp.token.scope` is now empty by default and required when `authType` is `token`.**

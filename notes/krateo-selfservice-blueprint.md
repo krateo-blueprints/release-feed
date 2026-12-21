@@ -1,3 +1,41 @@
+## 0.2.164 — 2026-12-21
+
+## 0.2.164
+
+### Breaking
+
+- **`os-interface` and `underlay-mtu` are now required keys** in the `selfservice-platform` ConfigMap when SSO federation is on. There are no defaults. Before upgrading, add `os-interface: internal` and `underlay-mtu: "1460"` to keep the previous behaviour. A missing or invalid key fails the render with a message naming the ConfigMap, the key, and an example.
+- **`sets.keycloak.objectStore.endpointURL` is now required** when restore-check is enabled. An empty value no longer implies AWS S3.
+- **`childKrateo.serviceDesk.platform.baseUrl` is now required** when a tenant enables the service desk. There is no default Zendesk URL.
+- **child-sso-federation 0.2.0 is now the minimum required version.** The profile pins it and the render refuses a federation chart below that version.
+
+### Bug fixes
+
+- **break-glass**: the RBAC binding is now created before the phase is written as `Active`. Previously a consumer could read the `Active` phase and find the binding absent.
+- **SSO group sign-in**: when the parent-SSO client's mapper emitted group paths (`groups-full-path: true`), every consumer compared against the bare name and refused child sign-in. All consumers now use a single derived value so the path form is accepted.
+
+### New: backup-copy locked-versions layout
+
+The `locked-versions` layout copies every version of an Object Lock bucket to a write-once destination:
+
+- Each version lands under `objects/<key>/<version id>`, SHA-256 verified on read-back.
+- One write-once manifest is written per run; manifests are checkpointed in parts so a stopped run loses nothing it already copied.
+- A Kubernetes `coordination.k8s.io` Lease serialises concurrent runs of the same job — a second concurrent run exits with status `concurrent` and writes nothing.
+- A `restore` subcommand rebuilds a fresh Object Lock bucket from the manifests, re-applying each version's lock mode, retain-until date, and legal hold. Resumable via `RESTORE_RESUME=true`; partial restores supported with `RESTORE_UNCOVERED=skip`.
+- GCS is supported as a destination using `destination.conditionalWrite: gcsGeneration`.
+
+### ExternalSecret `remote.property`
+
+`backup-copy`, `restore-check`, and `git-provider-token` ExternalSecrets now accept an optional `remote.property` field. When set, the template picks that one field from a store entry that holds a JSON object. Unset or empty renders no property (no change to existing behaviour).
+
+### Component pins
+
+- child-sso-federation → 0.2.0
+- child installer → 0.3.937
+- Collector: explicit empty `tolerations` list
+- Tenant portal `KeycloakClient`: registers `post.logout.redirect.uris`
+
+
 ## 0.2.142 — 2026-12-15
 
 ## 0.2.142

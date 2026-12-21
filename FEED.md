@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-neutron-operator-kog 0.4.1](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.4.1) — 2026-12-21
+
+The 0.4.0 chart was never published because the release check rejected it: the example `Composition` still referenced `composition.krateo.io/v0-3-0` instead of the current API version. 0.4.1 carries the identical code change as 0.4.0 with the example and documentation corrected.
+**Files updated:** `docs/api.md`, `docs/log.md`, `docs/usage.md`, `examples/neutron-operator/README.md`, `examples/neutron-operator/composition.yaml`.
+No code changes from 0.4.0.
+
+[full note](notes/openstack-neutron-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/openstack-neutron-operator-kog 0.4.0](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.4.0) — 2026-12-21
 
 **`authBridge.osInterface` is now required** — the previous default of `internal` only worked where OpenStack internal endpoints are reachable; on any other network, installs appeared to succeed but every API request failed silently. The chart now fails to render when this key is unset, naming it and its allowed values (`internal`, `public`, `admin`). Existing installs that set `internal` explicitly continue to render identically.

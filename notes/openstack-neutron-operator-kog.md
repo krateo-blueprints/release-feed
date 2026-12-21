@@ -1,3 +1,16 @@
+## 0.4.1 — 2026-12-21
+
+## 0.4.1
+
+### Documentation fix
+
+The 0.4.0 chart was never published because the release check rejected it: the example `Composition` still referenced `composition.krateo.io/v0-3-0` instead of the current API version. 0.4.1 carries the identical code change as 0.4.0 with the example and documentation corrected.
+
+**Files updated:** `docs/api.md`, `docs/log.md`, `docs/usage.md`, `examples/neutron-operator/README.md`, `examples/neutron-operator/composition.yaml`.
+
+No code changes from 0.4.0.
+
+
 ## 0.4.0 — 2026-12-21
 
 ## 0.4.0

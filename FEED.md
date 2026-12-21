@@ -1,3 +1,13 @@
+### [krateo-blueprints/child-sso-federation 0.2.0](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.2.0) — 2026-12-21
+
+`openstack.osInterface` and `openstack.underlayMTU` are now required fields with no default values.
+**Before upgrading**, add both fields to your values explicitly:
+```yaml
+
+[full note](notes/child-sso-federation.md)
+
+---
+
 ### [krateo-blueprints/openstack-ironic-operator-kog 0.3.17](https://github.com/krateo-blueprints/openstack-ironic-operator-kog/releases/tag/0.3.17) — 2026-12-21
 
 **Worker drain was broken in kubernetes-cluster 0.17.6.** The drain Job referenced

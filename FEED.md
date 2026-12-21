@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-neutron-operator-kog 0.3.0](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.3.0) — 2026-12-21
+
+- **auth-bridge readiness probe moved from `/` to `/_bridge/ready`.**  The old `/` endpoint now proxies upstream; `/_bridge/ready` answers independently of whether Keystone accepts the credentials. Update any out-of-band health checks that targeted `/`.
+- **oasgen-provider >= 0.62.0 required** when deploying the new tag kinds. The README minimum is updated. Existing kinds are unaffected.
+- **ValidatingAdmissionPolicy requires Kubernetes >= 1.30** (see tag-uniqueness section). Set `tagUniquenessPolicy.enabled=false` on older clusters.
+
+[full note](notes/openstack-neutron-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/openstack-ironic-operator-kog 0.3.18](https://github.com/krateo-blueprints/openstack-ironic-operator-kog/releases/tag/0.3.18) — 2026-12-21
 
 The `ironic-kog-expert` Agent example previously referenced a `vertex-gemini` ModelConfig that required a GCP project to follow the quickstart. That ModelConfig file also contained a real GCP project ID.

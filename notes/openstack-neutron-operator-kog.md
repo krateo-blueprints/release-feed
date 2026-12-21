@@ -1,0 +1,46 @@
+## 0.3.0 — 2026-12-21
+
+## 0.3.0
+
+### Breaking
+
+- **auth-bridge readiness probe moved from `/` to `/_bridge/ready`.**  The old `/` endpoint now proxies upstream; `/_bridge/ready` answers independently of whether Keystone accepts the credentials. Update any out-of-band health checks that targeted `/`.
+- **oasgen-provider >= 0.62.0 required** when deploying the new tag kinds. The README minimum is updated. Existing kinds are unaffected.
+- **ValidatingAdmissionPolicy requires Kubernetes >= 1.30** (see tag-uniqueness section). Set `tagUniquenessPolicy.enabled=false` on older clusters.
+
+### New kinds: NeutronNetworkTags, NeutronSubnetTags, NeutronRouterTags
+
+Three new kinds manage the complete tag set of a Neutron network, subnet, or router via `PUT /v2.0/<resource>/{id}/tags`, restoring it on drift. Tags are compared as a set (order-independent), so Neutron's unordered response does not trigger spurious reconciliation. `notFoundBody` is set on the GET verb because `GET .../tags` returns `200` with an empty set rather than `404`.
+
+Neutron's tagging extension does not allow tags on the resource's own POST or PUT; the sub-resource endpoint is the only supported path, which is why separate kinds are needed.
+
+### One-owner enforcement per tag set
+
+Two `NeutronNetworkTags` CRs for the same network silently overwrite each other's tags on every resync, and deleting either clears all tags. The chart now ships a `ValidatingAdmissionPolicy` and `Deny` binding per tag kind that:
+
+- Requires `metadata.name == spec.<resource>_id` on CREATE and UPDATE, so a second CR for the same resource is an `AlreadyExists`.
+- Makes the resource ID immutable, preventing a CR from being re-pointed to a different resource.
+
+`tagUniquenessPolicy.namespace` further restricts tag CRs to a single namespace, closing the cross-namespace gap.
+
+### auth-bridge: openrc Secret support
+
+New value `authBridge.openrcSecret` names a Secret of `OS_*` environment variables (e.g. an OpenStack-Helm `keystone-keystone-admin`). When set, the auth-bridge mounts that Secret and authenticates through openstacksdk's `envvars` cloud — no `clouds.yaml` required. The existing `cloudsSecret` path is unchanged and remains the default when `openrcSecret` is unset.
+
+The proxy script is now aligned with openstack-keystone-operator-kog's and gains:
+
+- Credential re-read while running — a rotated password takes effect without a pod restart.
+- New `credentialRetrySeconds` (default `300`): after Keystone rejects credentials, further calls are suppressed until credentials change or the interval elapses, preventing account lockout from a stale password.
+- `/_bridge/ready` and `/_bridge/auth` endpoints (readiness no longer depends on Keystone accepting credentials).
+
+### CI
+
+- Pre-release channel (`prerelease.yaml`, workflow_dispatch): publishes a chart to `oci://ghcr.io/krateo-blueprints/charts` at `X.Y.Z-main.g<sha7>` before any tag, with the stamped CompositionDefinition and examples as a run artifact.
+- `hack/test-auth-bridge.py` runs as a lint gate with openstacksdk pinned to the version the auth-bridge image ships.
+- `hack/validate-tag-kinds.py` enforces policy/binding presence, group, plural and version rules in CI.
+
+### Dependency updates
+
+`azure/setup-helm` 4→5, `actions/setup-python` 5→7, `actions/checkout` 4→7, `krateo-platformops/.github` lint-docs 1.0.0→2.2.0. CI secret `CHARTS_PUBLISH_TOKEN` renamed to `PACKAGES_TOKEN` (the old secret still exists; no action needed before merging).
+
+

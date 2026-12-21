@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.22.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.22.0) — 2026-12-21
+
+**`realm.smtp.token.scope` is now empty by default and required when `authType` is `token`.**
+The previous default was Microsoft's OAuth scope, so installs using another provider's token login were silently sending the wrong scope. The chart now refuses to render if the key is missing when `authType: token`, and names the missing key in the error. Existing values files that already set a scope continue to work unchanged. If you upgrade from an earlier release and use `authType: token` without an explicit scope, add `realm.smtp.token.scope` before upgrading.
+The `microsoft-365` example has been updated to set the scope explicitly.
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/openstack-neutron-operator-kog 0.3.0](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.3.0) — 2026-12-21
 
 - **auth-bridge readiness probe moved from `/` to `/_bridge/ready`.**  The old `/` endpoint now proxies upstream; `/_bridge/ready` answers independently of whether Keystone accepts the credentials. Update any out-of-band health checks that targeted `/`.

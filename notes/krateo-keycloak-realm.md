@@ -1,3 +1,31 @@
+## 0.22.0 — 2026-12-21
+
+## 0.22.0
+
+### Breaking
+
+**`realm.smtp.token.scope` is now empty by default and required when `authType` is `token`.**
+The previous default was Microsoft's OAuth scope, so installs using another provider's token login were silently sending the wrong scope. The chart now refuses to render if the key is missing when `authType: token`, and names the missing key in the error. Existing values files that already set a scope continue to work unchanged. If you upgrade from an earlier release and use `authType: token` without an explicit scope, add `realm.smtp.token.scope` before upgrading.
+
+The `microsoft-365` example has been updated to set the scope explicitly.
+
+### New features
+
+**`realm.smtp.credentialsSecret.externalSecret` — produce the SMTP credentials Secret from an external store.**
+Previously the SMTP credentials Secret had to be created by hand before the first install. The new option (disabled by default) renders an ExternalSecret of the same name with `creationPolicy: Owner`, holding only the fields the active `authType` needs. Missing required settings are caught at render time. A Secret that already exists under that name is adopted in place. The Secret is retained on uninstall because `identity-lifecycle` reads it.
+
+### Tests
+
+- E2E suite updated to keycloak and keycloak-operator charts 0.12.0.
+- Fresh-install full-path test proves a first administrator who has no password can sign in via "Forgot password?": a sign-in fails, one mail is sent, the emailed link sets a password without an Admin API call, and the resulting token carries exactly `["/admins"]`.
+- Sign-in failures now name the page where Keycloak stopped; missing-token errors are reported cleanly.
+- Compiled Python bytecode files are excluded from the repository.
+
+### Fixes
+
+- Corrected a stale comment that said nothing in the chart creates subgroups; `groups[].children` does (since 0.20.0).
+
+
 ## 0.7.5 — 2026-12-08
 
 ## 0.7.5

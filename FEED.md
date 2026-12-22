@@ -1,3 +1,13 @@
+### [krateo-blueprints/app-with-repo-blueprint 0.1.4](https://github.com/krateo-blueprints/app-with-repo-blueprint/releases/tag/0.1.4) — 2026-12-22
+
+- Composition tags are now set as GitHub custom properties on the repository. Values are sourced from the `cmp-tag-properties` ConfigMap.
+- Tag property keys that normalise to the same prefix now generate distinct object names to prevent collisions.
+- Tag properties ConfigMap reads are restricted to the `krateo-system` namespace or the composition's own release namespace.
+
+[full note](notes/app-with-repo-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.168](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.168) — 2026-12-22
 
 - Child control planes now run on the open-source `vcluster-oss` image (pinned to `0.37.9` by digest). The chart rejects configuration values supported only by the pro image.

@@ -1,3 +1,17 @@
+## 0.1.4 — 2026-12-22
+
+## Features
+
+- Composition tags are now set as GitHub custom properties on the repository. Values are sourced from the `cmp-tag-properties` ConfigMap.
+- Tag property keys that normalise to the same prefix now generate distinct object names to prevent collisions.
+
+## Changes
+
+- Tag properties ConfigMap reads are restricted to the `krateo-system` namespace or the composition's own release namespace.
+- Updated `nginx-unprivileged` digest to the 1.30.9 build.
+- Updated `krateo-platformops` CI workflow dependencies to version 3.10.8.
+
+
 ## 0.1.1 — 2026-12-14
 
 ### Bug fixes

@@ -1,3 +1,13 @@
+## 0.25.0 — 2026-12-22
+
+### Features
+
+*   Introduced `stepUpLadder.realmFlow` to record levels in the realm sign-in flow. This feature is off by default.
+*   When enabled, Keycloak requires the existing factor before adding or removing one, regardless of the client used.
+*   Enabling this flow requires a `keycloak-config-kog` that serves `spec.waitFor` on both flow bindings.
+*   Added documentation (`docs/realm-flow.md`) and end-to-end tests for realm flow validation.
+
+
 ## 0.24.0 — 2026-12-22
 
 ### Features

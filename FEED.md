@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.25.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.25.0) — 2026-12-22
+
+*   Introduced `stepUpLadder.realmFlow` to record levels in the realm sign-in flow. This feature is off by default.
+*   When enabled, Keycloak requires the existing factor before adding or removing one, regardless of the client used.
+*   Enabling this flow requires a `keycloak-config-kog` that serves `spec.waitFor` on both flow bindings.
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/azuredevops-provider-kog 0.31.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.31.0) — 2026-12-22
 
 - `rdc.endpointAllowlist` entries containing credentials (e.g., `https://user:password@host`) are now rejected. Previously accepted silently on `oasgen-provider` 1.18.0, the controller now refuses writes until the entry is corrected.

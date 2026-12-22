@@ -1,3 +1,18 @@
+## 0.2.168 — 2026-12-22
+
+### Breaking
+
+- Child control planes now run on the open-source `vcluster-oss` image (pinned to `0.37.9` by digest). The chart rejects configuration values supported only by the pro image.
+
+### Changes
+
+- CRD generation pins `core-provider` to `2.13.183`, matching the version pinned by the platform installer.
+- `crdcheck` image is pinned by its new index digest.
+- Test pods now run `busybox httpd` with readiness probes instead of `netcat`, ensuring only ready endpoints are counted.
+- Readiness checks no longer read the repository name from the container status.
+- Added tests for pro-only keys and telemetry states.
+
+
 ## 0.2.167 — 2026-12-22
 
 ### Breaking

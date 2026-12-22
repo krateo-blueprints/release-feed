@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.168](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.168) — 2026-12-22
+
+- Child control planes now run on the open-source `vcluster-oss` image (pinned to `0.37.9` by digest). The chart rejects configuration values supported only by the pro image.
+- CRD generation pins `core-provider` to `2.13.183`, matching the version pinned by the platform installer.
+- `crdcheck` image is pinned by its new index digest.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-blueprint 0.13.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.13.0) — 2026-12-22
 
 New optional `keycloak.networkPolicy.http`, `.https`, and `.management` fields accept standard NetworkPolicy peer lists and are passed through to `spec.networkPolicy` on the Keycloak resource. This lets you restrict which pods may open connections to Keycloak inside the cluster.

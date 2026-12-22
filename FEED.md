@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-theme 0.2.1](https://github.com/krateo-blueprints/krateo-keycloak-theme/releases/tag/0.2.1) — 2026-12-22
+
+- Fixed setup emails to correctly address invited users.
+- Added authenticator app name to setup emails.
+- Updated `README.md`, `overview.md`, `usage.md`, `image.md`, and `log.md`.
+
+[full note](notes/krateo-keycloak-theme.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-realm 0.26.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.26.0) — 2026-12-22
 
 *   **Generated Passwords for Service Accounts:** Added `users[].generatedPassword` configuration. When enabled, passwords for programmatic accounts are generated within the cluster via the External Secrets Operator and set by `keycloak-config-kog`. Plaintext passwords are not exposed, and credentials can be renewed at intervals. This option is disabled by default.

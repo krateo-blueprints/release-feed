@@ -1,3 +1,18 @@
+## 0.2.1 — 2026-12-22
+
+# 0.2.1
+
+## Email Templates
+- Fixed setup emails to correctly address invited users.
+- Added authenticator app name to setup emails.
+
+## Documentation
+- Updated `README.md`, `overview.md`, `usage.md`, `image.md`, and `log.md`.
+
+## Dependencies
+- Updated `package.json` and `package-lock.json`.
+
+
 ## 0.2.0 — 2026-12-22
 
 ## Account Console and Theme Expansion

@@ -1,3 +1,13 @@
+### [krateo-blueprints/team-environment-blueprint 0.1.0](https://github.com/krateo-blueprints/team-environment-blueprint/releases/tag/0.1.0) — 2026-12-22
+
+Initial release of the Team Environment Blueprint.
+- Creates a single namespace with ResourceQuota, LimitRange, and default-deny NetworkPolicy.
+- Defines namespaced admin, editor, and viewer Roles for specified groups.
+
+[full note](notes/team-environment-blueprint.md)
+
+---
+
 ### [krateo-blueprints/app-with-repo-blueprint 0.1.4](https://github.com/krateo-blueprints/app-with-repo-blueprint/releases/tag/0.1.4) — 2026-12-22
 
 - Composition tags are now set as GitHub custom properties on the repository. Values are sourced from the `cmp-tag-properties` ConfigMap.

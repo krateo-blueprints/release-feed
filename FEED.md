@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.24.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.24.0) — 2026-12-22
+
+- **Password Reset Flow:** Added configuration for the "Forgot password?" flow. Two settings are available, both disabled by default: `disableOtpReset` (mailed link sets a new password only) and `forceLogin` (users must sign in after following the link).
+- **Event Logging:** `realm.events.types` now records `REMOVE_CREDENTIAL` and `REMOVE_CREDENTIAL_ERROR`.
+- **Testing:** Added end-to-end tests and validation scripts for reset password workflows.
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/team-environment-blueprint 0.1.0](https://github.com/krateo-blueprints/team-environment-blueprint/releases/tag/0.1.0) — 2026-12-22
 
 Initial release of the Team Environment Blueprint.

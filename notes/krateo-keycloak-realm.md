@@ -1,3 +1,20 @@
+## 0.24.0 — 2026-12-22
+
+### Features
+
+- **Password Reset Flow:** Added configuration for the "Forgot password?" flow. Two settings are available, both disabled by default: `disableOtpReset` (mailed link sets a new password only) and `forceLogin` (users must sign in after following the link).
+- **Event Logging:** `realm.events.types` now records `REMOVE_CREDENTIAL` and `REMOVE_CREDENTIAL_ERROR`.
+- **Testing:** Added end-to-end tests and validation scripts for reset password workflows.
+
+### Infrastructure
+
+- **CI:** Release notes workflow updated to use OVHcloud AI Endpoints (shared CI 3.11.0).
+
+### Documentation
+
+- Configuration, log, and usage docs updated to reflect reset credential options.
+
+
 ## 0.23.0 — 2026-12-22
 
 ## 0.23.0

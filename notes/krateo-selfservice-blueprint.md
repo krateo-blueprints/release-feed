@@ -1,3 +1,29 @@
+## 0.2.170 — 2026-12-22
+
+### Breaking
+
+- **trial-reaper**: Fresh platforms require `trial.defaultPlan` and `trial.durationHours` in the `krateo-system/tenant-onboarding` ConfigMap. Without these, new tenants become trials without an end time.
+- **child control plane**: Memory request increased from 256Mi to 3Gi; CPU request increased from 2 to 750m. Cluster capacity planning may need adjustment.
+- **audit trail**: Setting the audit switch to `false` now explicitly disables telemetry. Previously, omitting the key kept the existing value.
+
+### Changes and Fixes
+
+- **Tenant Status**: Child installer failure reasons now appear in the tenant status. `childPlatform` readiness no longer reports ready if expected pods are missing.
+- **Trial Reaper**:
+  - Administrators with groups containing leading slashes (e.g., `/admins`) are no longer incorrectly deleted or forced to re-login.
+  - Deletes only specific Session Secrets in the gateway namespace via admission policy.
+  - Reads only Secret metadata (uid, annotations) during teardown, not content.
+  - Teardown continues even if admission policy refuses a delete.
+- **Telemetry**: Child platform components (snowplow, authn, sse-proxy, REST controllers) send traces to the child's collector Service instead of the node address.
+- **Blueprints**: Record guard now validates critical actions (rules 30–39). Gate labels refuse DEL, U+2028, and U+2029 characters.
+- **Tenancy**: UI text updated to say "organization" where customers are organizations. `krateo.io/display-name` annotation validation enforced on tenant Namespaces.
+- **Git Provider**: Parent-only tokens no longer have default permissions; null values handled correctly.
+
+### Dependencies
+
+- Pin core-provider 2.13.184.
+
+
 ## 0.2.169 — 2026-12-22
 
 ### Breaking

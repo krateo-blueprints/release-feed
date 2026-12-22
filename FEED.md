@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.170](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.170) — 2026-12-22
+
+- **trial-reaper**: Fresh platforms require `trial.defaultPlan` and `trial.durationHours` in the `krateo-system/tenant-onboarding` ConfigMap. Without these, new tenants become trials without an end time.
+- **child control plane**: Memory request increased from 256Mi to 3Gi; CPU request increased from 2 to 750m. Cluster capacity planning may need adjustment.
+- **audit trail**: Setting the audit switch to `false` now explicitly disables telemetry. Previously, omitting the key kept the existing value.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/keycloak-provider-kog 0.29.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.29.0) — 2026-12-22
 
 *   `KeycloakUserGroupMembership` resources now support an optional `expectedUserId` field. This ensures membership is tied to a specific account; if the user name matches a different account ID, the operation fails with a status reason instead of adding the membership.

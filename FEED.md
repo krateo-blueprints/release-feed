@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-blueprint 0.13.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.13.0) — 2026-12-22
+
+New optional `keycloak.networkPolicy.http`, `.https`, and `.management` fields accept standard NetworkPolicy peer lists and are passed through to `spec.networkPolicy` on the Keycloak resource. This lets you restrict which pods may open connections to Keycloak inside the cluster.
+**Default behaviour is unchanged** — when these fields are omitted, nothing is rendered and the operator's existing open policy remains in effect.
+**Background:** Keycloak trusts the forwarded headers of any client that can reach it. Because Kubernetes NetworkPolicies are additive, a second policy alongside the operator's own would not narrow access; the only effective approach is to constrain the operator's policy directly, which is what this feature enables.
+
+[full note](notes/krateo-keycloak-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.167](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.167) — 2026-12-22
 
 *   OpenStack SSO settings are now immutable after tenant creation. `childKrateo.openstackSso.enabled` cannot be toggled on existing instances, and the OpenStack project cannot change while sign-in is enabled.

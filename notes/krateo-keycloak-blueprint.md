@@ -1,3 +1,20 @@
+## 0.13.0 — 2026-12-22
+
+## 0.13.0
+
+### Keycloak network policy (`keycloak.networkPolicy`)
+
+New optional `keycloak.networkPolicy.http`, `.https`, and `.management` fields accept standard NetworkPolicy peer lists and are passed through to `spec.networkPolicy` on the Keycloak resource. This lets you restrict which pods may open connections to Keycloak inside the cluster.
+
+**Default behaviour is unchanged** — when these fields are omitted, nothing is rendered and the operator's existing open policy remains in effect.
+
+**Background:** Keycloak trusts the forwarded headers of any client that can reach it. Because Kubernetes NetworkPolicies are additive, a second policy alongside the operator's own would not narrow access; the only effective approach is to constrain the operator's policy directly, which is what this feature enables.
+
+Validation rejects an empty peer combined with an `ipBlock` and a pod selector in the same rule. The feature was tested on kind with live traffic: listed callers connect successfully, unlisted pods in the same namespace and in others are blocked, the database remains reachable, and behaviour is correct after restart, with two Keycloak instances, and after the peer list is cleared.
+
+**Files changed:** Helm values schema, `_helpers.tpl`, `keycloak.yaml` template, `values.yaml`, documentation (`docs/configuration.md`, `docs/api.md`), and new end-to-end workflow and helper scripts.
+
+
 ## 0.12.0 — 2026-12-21
 
 ## 0.12.0

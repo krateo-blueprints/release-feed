@@ -1,3 +1,12 @@
+## 0.29.0 — 2026-12-22
+
+### Changes
+
+*   `KeycloakUserGroupMembership` resources now support an optional `expectedUserId` field. This ensures membership is tied to a specific account; if the user name matches a different account ID, the operation fails with a status reason instead of adding the membership.
+*   Preflight checks now use the shared reference check workflow (3.13.0) instead of the local `hack/preflight-refs.py` script. This improves detection of images specified as split keys, bare Docker Hub names, or digests.
+*   Bump `ci: release-oci` to 3.12.1.
+
+
 ## 0.28.0 — 2026-12-22
 
 ### New Resources and Fields

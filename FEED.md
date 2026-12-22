@@ -1,3 +1,13 @@
+### [krateo-blueprints/keycloak-provider-kog 0.29.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.29.0) — 2026-12-22
+
+*   `KeycloakUserGroupMembership` resources now support an optional `expectedUserId` field. This ensures membership is tied to a specific account; if the user name matches a different account ID, the operation fails with a status reason instead of adding the membership.
+*   Preflight checks now use the shared reference check workflow (3.13.0) instead of the local `hack/preflight-refs.py` script. This improves detection of images specified as split keys, bare Docker Hub names, or digests.
+*   Bump `ci: release-oci` to 3.12.1.
+
+[full note](notes/keycloak-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-blueprint 0.15.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.15.0) — 2026-12-22
 
 *   **Keycloak Image:** Updated to `26.8.3-0.2.1` (theme `0.2.1`). The set-up email text has changed. Applying this upgrade triggers one Keycloak restart.

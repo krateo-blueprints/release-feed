@@ -1,3 +1,23 @@
+## 0.28.0 — 2026-12-22
+
+### New Resources and Fields
+
+- **KeycloakRealmFlowBinding**: A new kind binds authentication flows (browser, directGrant, resetCredentials) to a realm by alias. It handles drift and rebinds the built-in flow upon deletion.
+- **KeycloakRealm.accountTheme**: The `spec.accountTheme` field is now available, mirroring `loginTheme` and `emailTheme`. Omitting it leaves Keycloak's value unchanged.
+- **KeycloakIdentityProvider**: Added `postBrokerLoginFlowAlias` support.
+
+### Documentation and Clarifications
+
+- **Groups Claim**: Samples and quickstarts now explain the `full.path` setting and the platform's `groupsFullPath` mapping.
+- **Session Limits**: Documentation clarified regarding Keycloak idle session limits. The previously documented 120 s window does not exist in Keycloak 26.6.3 or 26.8.3; sessions end at the 60 s limit.
+- **Flow Bindings**: Added documentation on known limits of flow bindings in this version, including behavior during realm deletion.
+
+### CI and Tests
+
+- Moved security, lint-docs, and release-notes workflows to shared CI 3.12.1.
+- Expanded test coverage for sign-in scenarios around flow switches, waitFor gates, and subgroup convergence (Ready state reliability on oasgen 1.16.0+).
+
+
 ## 0.21.1 — 2026-12-14
 
 ## 0.21.1

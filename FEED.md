@@ -1,3 +1,13 @@
+### [krateo-blueprints/keycloak-provider-kog 0.28.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.28.0) — 2026-12-22
+
+- **KeycloakRealmFlowBinding**: A new kind binds authentication flows (browser, directGrant, resetCredentials) to a realm by alias. It handles drift and rebinds the built-in flow upon deletion.
+- **KeycloakRealm.accountTheme**: The `spec.accountTheme` field is now available, mirroring `loginTheme` and `emailTheme`. Omitting it leaves Keycloak's value unchanged.
+- **KeycloakIdentityProvider**: Added `postBrokerLoginFlowAlias` support.
+
+[full note](notes/keycloak-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-realm 0.25.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.25.0) — 2026-12-22
 
 *   Introduced `stepUpLadder.realmFlow` to record levels in the realm sign-in flow. This feature is off by default.

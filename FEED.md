@@ -1,3 +1,12 @@
+### [krateo-blueprints/keycloak-provider-kog 0.30.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.30.0) — 2026-12-22
+
+- Added support for the `editUsernameAllowed` realm setting. This optional configuration controls whether users are permitted to change their own usernames. When managed by the blueprint, manual changes made in the console are reverted to match the declared state.
+- Updated API and log documentation, Helm realm assets, and test scripts to support the new property.
+
+[full note](notes/keycloak-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-openstack-blueprint 0.3.79](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.79) — 2026-12-22
 
 *   Automation that sets the `openstack.krateo.io/compute-approved` annotation now requires the `approve-compute-tier` capability (#554). This capability is granted to org-admin. Previously, modifying the OpenStack object was sufficient to set this annotation. Now, the `approve` verb is required.

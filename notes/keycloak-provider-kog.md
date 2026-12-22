@@ -1,3 +1,14 @@
+## 0.30.0 — 2026-12-22
+
+### Features
+
+- Added support for the `editUsernameAllowed` realm setting. This optional configuration controls whether users are permitted to change their own usernames. When managed by the blueprint, manual changes made in the console are reverted to match the declared state.
+
+### Documentation and Tests
+
+- Updated API and log documentation, Helm realm assets, and test scripts to support the new property.
+
+
 ## 0.29.0 — 2026-12-22
 
 ### Changes

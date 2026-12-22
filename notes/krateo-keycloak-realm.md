@@ -1,3 +1,22 @@
+## 0.23.0 — 2026-12-22
+
+## 0.23.0
+
+### New features
+
+**`groupsClient` — Keycloak client for identity-lifecycle's groups service**
+
+A new optional Keycloak client for identity-lifecycle's groups service (`groupsClient`). It is off by default; enabling it follows the same pattern as `identityLifecycle`'s client: one chart helper, a generated Secret, and exactly the roles `manage-users` and `view-identity-providers`, with `kc-admin-api` as default scope. When left disabled the chart renders identically to 0.22.0.
+
+**Documentation correction: missing-group mapper behaviour**
+
+A mapper whose target group does not exist does not break sign-ins. Keycloak skips the mapper with a warning and the user is authenticated without the group claim. The docs previously implied sign-ins would fail; they now reflect actual behaviour.
+
+### Tests
+
+The `e2e-fresh-full-path` workflow now runs every sign-in and the first administrator's password reset in headless Chromium via Playwright, through a TLS proxy in front of Keycloak for the public host and a local callback listener for the portal. Additional assertions: the realm stores the configured login theme, its pages load only that theme, and the upstream realm without a custom theme loads Keycloak's default (control check). `hack/e2e/first-admin-reset.py` was removed and replaced by the consolidated `hack/e2e/browser-signin.py`.
+
+
 ## 0.22.0 — 2026-12-21
 
 ## 0.22.0

@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.23.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.23.0) — 2026-12-22
+
+**`groupsClient` — Keycloak client for identity-lifecycle's groups service**
+A new optional Keycloak client for identity-lifecycle's groups service (`groupsClient`). It is off by default; enabling it follows the same pattern as `identityLifecycle`'s client: one chart helper, a generated Secret, and exactly the roles `manage-users` and `view-identity-providers`, with `kc-admin-api` as default scope. When left disabled the chart renders identically to 0.22.0.
+**Documentation correction: missing-group mapper behaviour**
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.166](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.166) — 2026-12-22
 
 - vcluster syncer usage telemetry is now disabled for all children. Existing children will restart their control plane once to apply `vcluster.telemetry.enabled: false`.

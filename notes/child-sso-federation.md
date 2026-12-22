@@ -1,3 +1,15 @@
+## 0.4.1 — 2026-12-22
+
+### Breaking
+
+- The `preflight.coreProviderImage` value has been removed.
+- The Preflight Job no longer holds permissions to patch Deployments or read Pods.
+
+### Fixes
+
+- The Preflight Job no longer replaces the child's `core-provider` Deployment with an older image during setup. The installer now retains ownership of this component without interference.
+
+
 ## 0.4.0 — 2026-12-22
 
 ### Breaking

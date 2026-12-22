@@ -1,3 +1,13 @@
+### [krateo-blueprints/child-sso-federation 0.4.1](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.4.1) — 2026-12-22
+
+- The `preflight.coreProviderImage` value has been removed.
+- The Preflight Job no longer holds permissions to patch Deployments or read Pods.
+- The Preflight Job no longer replaces the child's `core-provider` Deployment with an older image during setup. The installer now retains ownership of this component without interference.
+
+[full note](notes/child-sso-federation.md)
+
+---
+
 ### [krateo-blueprints/child-sso-federation 0.4.0](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.4.0) — 2026-12-22
 
 - **Role Map Schema**: Role map configuration now follows schema 3.0. Existing custom role mappings may require updates to support member and reader rules.

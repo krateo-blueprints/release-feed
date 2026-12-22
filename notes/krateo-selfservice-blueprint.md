@@ -1,3 +1,18 @@
+## 0.2.169 — 2026-12-22
+
+### Breaking
+
+- **trial-reaper**: Two new required values, `trial.defaultPlan` and `trial.durationHours`, must be set to create the `tenant-onboarding` ConfigMap. Previously, fresh platforms created tenants without a trial end time.
+- **break-glass**: The default `view` scope now binds a chart-specific ClusterRole instead of the cluster aggregated `view` role. Scopes that access Secrets must declare `readsSecrets: true`; the render guard refuses aggregated `view`, `edit`, or `admin` roles otherwise.
+
+### Changes
+
+- **blueprint-sandbox**: Approvers can optionally test blueprints with typed values when `valuesGuard.enabled` is set. Values are stored in a ConfigMap per blueprint, guarded by policy, and stamped into test runs.
+- **child-platform-profile**: Snowplow and authn services now send telemetry to the child's own collector Service instead of the node address. The CRD declares `otlpEndpoint`.
+- **announcements**: The tenant namespace is required without a preset when scope is One tenant. Start and end times are no longer preset. All visible text uses translation keys.
+- **ci**: Security workflow updated to 3.12.1.
+
+
 ## 0.2.168 — 2026-12-22
 
 ### Breaking

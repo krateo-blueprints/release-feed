@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.169](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.169) — 2026-12-22
+
+- **trial-reaper**: Two new required values, `trial.defaultPlan` and `trial.durationHours`, must be set to create the `tenant-onboarding` ConfigMap. Previously, fresh platforms created tenants without a trial end time.
+- **break-glass**: The default `view` scope now binds a chart-specific ClusterRole instead of the cluster aggregated `view` role. Scopes that access Secrets must declare `readsSecrets: true`; the render guard refuses aggregated `view`, `edit`, or `admin` roles otherwise.
+- **blueprint-sandbox**: Approvers can optionally test blueprints with typed values when `valuesGuard.enabled` is set. Values are stored in a ConfigMap per blueprint, guarded by policy, and stamped into test runs.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/team-environment-blueprint 0.1.2](https://github.com/krateo-blueprints/team-environment-blueprint/releases/tag/0.1.2) — 2026-12-22
 
 Fixed chart annotations that prevented the Marketplace from listing this blueprint. The previous `kind` and `category` values were not in the closed vocabulary.

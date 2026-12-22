@@ -1,3 +1,15 @@
+## 0.31.0 — 2026-12-22
+
+## Breaking
+
+- `rdc.endpointAllowlist` entries containing credentials (e.g., `https://user:password@host`) are now rejected. Previously accepted silently on `oasgen-provider` 1.18.0, the controller now refuses writes until the entry is corrected.
+
+## Changes
+
+- Pin `oasgen-provider` to 1.19.0.
+- Documentation updated to reflect audit-message fixes and usage clarifications.
+
+
 ## 0.30.0 — 2026-12-22
 
 - Pins `oasgen-provider` to 1.18.0 (Chart 0.30.0). No RestDefinition changes; floor remains >= 1.16.0.

@@ -1,3 +1,13 @@
+### [krateo-blueprints/azuredevops-provider-kog 0.31.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.31.0) — 2026-12-22
+
+- `rdc.endpointAllowlist` entries containing credentials (e.g., `https://user:password@host`) are now rejected. Previously accepted silently on `oasgen-provider` 1.18.0, the controller now refuses writes until the entry is corrected.
+- Pin `oasgen-provider` to 1.19.0.
+- Documentation updated to reflect audit-message fixes and usage clarifications.
+
+[full note](notes/azuredevops-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-blueprint 0.14.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.14.0) — 2026-12-22
 
 - Updated Keycloak image to `26.8.3-0.2.0` with theme version `0.2.0`.

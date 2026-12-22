@@ -1,3 +1,13 @@
+## 0.14.0 — 2026-12-22
+
+## Changes
+
+- Updated Keycloak image to `26.8.3-0.2.0` with theme version `0.2.0`.
+- Revised documentation in `docs/configuration.md` and `docs/log.md`.
+- Configured release notes workflow to use OVHcloud AI Endpoints.
+- Updated helper scripts `hack/check-image.py` and `hack/e2e/image.sh`.
+
+
 ## 0.13.0 — 2026-12-22
 
 ## 0.13.0

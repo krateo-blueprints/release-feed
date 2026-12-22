@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-blueprint 0.14.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.14.0) — 2026-12-22
+
+- Updated Keycloak image to `26.8.3-0.2.0` with theme version `0.2.0`.
+- Revised documentation in `docs/configuration.md` and `docs/log.md`.
+- Configured release notes workflow to use OVHcloud AI Endpoints.
+
+[full note](notes/krateo-keycloak-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.169](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.169) — 2026-12-22
 
 - **trial-reaper**: Two new required values, `trial.defaultPlan` and `trial.durationHours`, must be set to create the `tenant-onboarding` ConfigMap. Previously, fresh platforms created tenants without a trial end time.

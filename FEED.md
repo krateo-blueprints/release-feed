@@ -1,3 +1,12 @@
+### [krateo-blueprints/krateo-openstack-blueprint 0.3.79](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.79) — 2026-12-22
+
+*   Automation that sets the `openstack.krateo.io/compute-approved` annotation now requires the `approve-compute-tier` capability (#554). This capability is granted to org-admin. Previously, modifying the OpenStack object was sufficient to set this annotation. Now, the `approve` verb is required.
+*   Documentation logs are now rendered from `docs/log.d` (#553).
+
+[full note](notes/krateo-openstack-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.170](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.170) — 2026-12-22
 
 - **trial-reaper**: Fresh platforms require `trial.defaultPlan` and `trial.durationHours` in the `krateo-system/tenant-onboarding` ConfigMap. Without these, new tenants become trials without an end time.

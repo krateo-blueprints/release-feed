@@ -1,3 +1,14 @@
+## 0.3.79 — 2026-12-22
+
+## Breaking
+
+*   Automation that sets the `openstack.krateo.io/compute-approved` annotation now requires the `approve-compute-tier` capability (#554). This capability is granted to org-admin. Previously, modifying the OpenStack object was sufficient to set this annotation. Now, the `approve` verb is required.
+
+## Changes
+
+*   Documentation logs are now rendered from `docs/log.d` (#553).
+
+
 ## 0.3.78 — 2026-12-22
 
 ## Breaking

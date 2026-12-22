@@ -1,3 +1,13 @@
+### [krateo-blueprints/azuredevops-provider-kog 0.32.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.32.0) — 2026-12-22
+
+- Helm now refuses `rdc.endpointAllowlist` entries containing "@" at install or upgrade. Previously, version 1.19.0 refused these at runtime.
+- Pins `oasgen-provider` to 1.20.0 (chart 0.32.0).
+- Generated controllers roll once due to new pod labels; the Deployment selector is unchanged.
+
+[full note](notes/azuredevops-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/keycloak-provider-kog 0.30.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.30.0) — 2026-12-22
 
 - Added support for the `editUsernameAllowed` realm setting. This optional configuration controls whether users are permitted to change their own usernames. When managed by the blueprint, manual changes made in the console are reverted to match the declared state.

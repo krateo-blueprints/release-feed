@@ -1,3 +1,16 @@
+## 0.32.0 — 2026-12-22
+
+## Breaking
+
+- Helm now refuses `rdc.endpointAllowlist` entries containing "@" at install or upgrade. Previously, version 1.19.0 refused these at runtime.
+
+## Changes
+
+- Pins `oasgen-provider` to 1.20.0 (chart 0.32.0).
+- Generated controllers roll once due to new pod labels; the Deployment selector is unchanged.
+- RestDefinition CRD gains an optional field.
+
+
 ## 0.31.0 — 2026-12-22
 
 ## Breaking

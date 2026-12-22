@@ -1,3 +1,19 @@
+## 0.1.2 — 2026-12-22
+
+### Marketplace Listing
+Fixed chart annotations that prevented the Marketplace from listing this blueprint. The previous `kind` and `category` values were not in the closed vocabulary.
+
+*   Changed `kind` to `outcome`.
+*   Changed `category` to `environment`.
+*   Added `runs-on` annotation set to `any-cluster`.
+
+### CI Validation
+Added `hack/check_marketplace.py` and updated the lint workflow to validate annotations against the vocabulary file during CI.
+
+### Documentation
+Updated README to note that NetworkPolicy resources require a plugin that enforces them.
+
+
 ## 0.1.1 — 2026-12-22
 
 ## 0.1.1

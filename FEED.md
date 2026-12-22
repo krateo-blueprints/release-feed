@@ -1,3 +1,13 @@
+### [krateo-blueprints/team-environment-blueprint 0.1.2](https://github.com/krateo-blueprints/team-environment-blueprint/releases/tag/0.1.2) — 2026-12-22
+
+Fixed chart annotations that prevented the Marketplace from listing this blueprint. The previous `kind` and `category` values were not in the closed vocabulary.
+*   Changed `kind` to `outcome`.
+*   Changed `category` to `environment`.
+
+[full note](notes/team-environment-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-theme 0.2.0](https://github.com/krateo-blueprints/krateo-keycloak-theme/releases/tag/0.2.0) — 2026-12-22
 
 The Keycloak account console now uses Krateo's theme styling. Security notices, expired pages, profile forms, and pages for external sign-in systems are rendered with theme components.

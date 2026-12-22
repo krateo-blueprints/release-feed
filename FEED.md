@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-theme 0.2.0](https://github.com/krateo-blueprints/krateo-keycloak-theme/releases/tag/0.2.0) — 2026-12-22
+
+The Keycloak account console now uses Krateo's theme styling. Security notices, expired pages, profile forms, and pages for external sign-in systems are rendered with theme components.
+*   **One-time codes:** Refused codes now explain that each code works only once. Locked account messages match wrong code messages to prevent enumeration.
+*   **Emails:** Account lines added to all mail templates. Subject lines updated for account requests.
+
+[full note](notes/krateo-keycloak-theme.md)
+
+---
+
 ### [krateo-blueprints/github-provider-kog 0.27.0](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.27.0) — 2026-12-22
 
 *   **Existing custom properties may be rejected:** The API server now enforces GitHub's storage limits on `RepoCustomPropertyValue` names and values at admission time. Resources that exceed these limits were previously admitted but failed to sync (`Ready=False`). You must fix or delete any existing resources violating these limits before upgrading.

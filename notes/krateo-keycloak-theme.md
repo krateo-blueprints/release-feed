@@ -1,0 +1,24 @@
+## 0.2.0 — 2026-12-22
+
+## Account Console and Theme Expansion
+
+The Keycloak account console now uses Krateo's theme styling. Security notices, expired pages, profile forms, and pages for external sign-in systems are rendered with theme components.
+
+## Messaging and Usability
+
+*   **One-time codes:** Refused codes now explain that each code works only once. Locked account messages match wrong code messages to prevent enumeration.
+*   **Emails:** Account lines added to all mail templates. Subject lines updated for account requests.
+*   **UI:** The username line reads "Signing in as <name>. Not you?". Setup page banners are informational. Links have visible keyboard focus.
+
+## Fixes
+
+*   Fixed overlapping lines in the security key list.
+*   Security key list handles absent transports correctly.
+
+## Technical
+
+*   CI updated to write release notes with OVHcloud AI Endpoints (shared CI 3.11.0).
+*   End-to-end tests run in a real browser with virtual security keys.
+*   Various TypeScript and CSS updates to support new pages and layouts.
+
+

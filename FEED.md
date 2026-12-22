@@ -1,3 +1,13 @@
+### [krateo-blueprints/zendesk-provider-kog 0.5.1](https://github.com/krateo-blueprints/zendesk-provider-kog/releases/tag/0.5.1) — 2026-12-22
+
+The chart now declares a minimum `oasgen-provider` version of **1.17.0** via a Helm annotation. Previously, no machine-readable constraint existed — only prose in the docs — and `usage.md` still said TODO. This makes the requirement visible to anything that installs or validates the chart.
+No rendered Kubernetes objects change; this is annotations and documentation only.
+Two test isolation bugs were resolved:
+
+[full note](notes/zendesk-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/child-sso-federation 0.3.0](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.3.0) — 2026-12-22
 
 *   **External Identity Provider Mode:** Added `identityProvider.mode: external`. Keystone and Horizon now trust the platform's OIDC issuer directly using a public PKCE client. This removes the need for Keycloak, databases, operators, basic-auth bridges, or step-up bootstrap within the child cluster. The default `own` mode renders as before.

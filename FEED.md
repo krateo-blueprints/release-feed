@@ -1,3 +1,13 @@
+### [krateo-blueprints/github-provider-kog 0.27.0](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.27.0) — 2026-12-22
+
+*   **Existing custom properties may be rejected:** The API server now enforces GitHub's storage limits on `RepoCustomPropertyValue` names and values at admission time. Resources that exceed these limits were previously admitted but failed to sync (`Ready=False`). You must fix or delete any existing resources violating these limits before upgrading.
+*   **Custom property limits:** `RepoCustomPropertyValue` now includes pattern and maxLength constraints for `property_name`, `value`, and list items. Empty values are still admitted.
+*   **Tag verification tool:** Added `hack/tag-check.py` to verify repository custom properties against an expected JSON file. This tool runs read-only checks in CI and supports documentation on tags as custom properties.
+
+[full note](notes/github-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/team-environment-blueprint 0.1.1](https://github.com/krateo-blueprints/team-environment-blueprint/releases/tag/0.1.1) — 2026-12-22
 
 *   Corrected the resource creation declaration format in `Chart.yaml`. The portal previously displayed 'unknown' for created kinds because it only parses `<count> <group>/<Kind>`.

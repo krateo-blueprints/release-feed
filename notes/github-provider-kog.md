@@ -1,3 +1,21 @@
+## 0.27.0 — 2026-12-22
+
+### Breaking
+
+*   **Existing custom properties may be rejected:** The API server now enforces GitHub's storage limits on `RepoCustomPropertyValue` names and values at admission time. Resources that exceed these limits were previously admitted but failed to sync (`Ready=False`). You must fix or delete any existing resources violating these limits before upgrading.
+
+### Features
+
+*   **Custom property limits:** `RepoCustomPropertyValue` now includes pattern and maxLength constraints for `property_name`, `value`, and list items. Empty values are still admitted.
+*   **Tag verification tool:** Added `hack/tag-check.py` to verify repository custom properties against an expected JSON file. This tool runs read-only checks in CI and supports documentation on tags as custom properties.
+
+### CI and Documentation
+
+*   Preflight checks now use the shared reusable workflow (3.11.0), covering charts and images written as split keys or bare Docker Hub names.
+*   Documentation describes clusters by shape (compositions and custom resources) instead of internal names.
+*   Release notes generation switched to OVHcloud AI Endpoints via shared CI.
+
+
 ## 0.24.0 — 2026-12-08
 
 ## 0.24.0

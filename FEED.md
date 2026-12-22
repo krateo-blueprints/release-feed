@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-nova-provider-kog 0.1.16](https://github.com/krateo-blueprints/openstack-nova-provider-kog/releases/tag/0.1.16) — 2026-12-22
+
+The local `hack/preflight-refs.py` script has been replaced by the shared `preflight-refs` reusable workflow (3.13.0). The shared workflow correctly processes image references written as split keys, bare Docker Hub names, or digests, which the local script missed or interpreted differently.
+Release note generation now uses OVHcloud AI Endpoints via shared CI 3.11.0.
+*   Validation documentation references the `preflight-refs` workflow instead of the retired script.
+
+[full note](notes/openstack-nova-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-aws-blueprint 0.4.0](https://github.com/krateo-blueprints/krateo-aws-blueprint/releases/tag/0.4.0) — 2026-12-22
 
 - ACK operator blueprints now require separate `-crds` charts installed before the operator. Operators refuse to run if definitions are missing or outdated.

@@ -1,3 +1,23 @@
+## 0.1.16 — 2026-12-22
+
+### CI and Validation
+
+The local `hack/preflight-refs.py` script has been replaced by the shared `preflight-refs` reusable workflow (3.13.0). The shared workflow correctly processes image references written as split keys, bare Docker Hub names, or digests, which the local script missed or interpreted differently.
+
+Release note generation now uses OVHcloud AI Endpoints via shared CI 3.11.0.
+
+### Documentation
+
+*   Validation documentation references the `preflight-refs` workflow instead of the retired script.
+*   Test cluster descriptions no longer expose internal names.
+*   Installation commands updated to reference chart 0.1.15.
+
+### Cleanup
+
+*   Removed `hack/gke-run.sh` as GCP is no longer used for CI runners.
+*   Deleted stray debug files (`gate.out`, `val.out`, `helm.err`, `typo.yaml`, `ns-rendered.yaml`).
+
+
 ## 0.1.15 — 2026-12-08
 
 ## 0.1.15

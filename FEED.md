@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-aws-blueprint 0.4.0](https://github.com/krateo-blueprints/krateo-aws-blueprint/releases/tag/0.4.0) — 2026-12-22
+
+- ACK operator blueprints now require separate `-crds` charts installed before the operator. Operators refuse to run if definitions are missing or outdated.
+- `deletionPolicy` is now explicit in operator values. The upstream default (`delete`) destroys AWS resources when Kubernetes resources are removed.
+- Ships 67 ACK service controllers as generated operator blueprints (`operator/krateo-aws-ack-<service>`). Controllers are no longer BYO (bring-your-own) from public.ecr.aws.
+
+[full note](notes/krateo-aws-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-realm 0.27.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.27.0) — 2026-12-22
 
 *   `realm.editUsernameAllowed`: Declares whether users may change their own username. Unset by default. Requires `keycloak-config-kog` 0.30.0 or later; rendering fails if the installed CRD lacks this field.

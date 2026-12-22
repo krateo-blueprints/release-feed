@@ -1,3 +1,28 @@
+## 0.4.0 — 2026-12-22
+
+### Breaking
+
+- ACK operator blueprints now require separate `-crds` charts installed before the operator. Operators refuse to run if definitions are missing or outdated.
+- `deletionPolicy` is now explicit in operator values. The upstream default (`delete`) destroys AWS resources when Kubernetes resources are removed.
+
+### Features
+
+- Ships 67 ACK service controllers as generated operator blueprints (`operator/krateo-aws-ack-<service>`). Controllers are no longer BYO (bring-your-own) from public.ecr.aws.
+- Adds `AWS virtual machine` outcome blueprint. Creates a Linux machine with public address, encrypted disk, and SSH access restricted to a named range.
+
+### Fixes
+
+- `AwsKmsAlias` and `AwsLambdaAlias` blueprints now point to the correct Composition plurals. Previously these forms 404ed in the portal.
+- Virtual machine blueprint refuses edits that cannot be carried out (region, OS, size, disk, SSH key) or would drop the firewall.
+- Virtual machine blueprint refuses installation if the ACK EC2 controller version is too old to support security group refs.
+- Release pipeline now fetches upstream operator charts before publishing to prevent partial releases due to registry rate limits.
+
+### Infrastructure
+
+- CI reusable workflows and chart dependencies pinned to specific commits for integrity.
+- Release preflight checks enforce semantic versioning before push.
+
+
 ## 0.3.3 — 2026-10-08
 
 ## 0.3.3

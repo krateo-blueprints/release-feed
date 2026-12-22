@@ -1,3 +1,12 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.26.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.26.0) — 2026-12-22
+
+*   **Generated Passwords for Service Accounts:** Added `users[].generatedPassword` configuration. When enabled, passwords for programmatic accounts are generated within the cluster via the External Secrets Operator and set by `keycloak-config-kog`. Plaintext passwords are not exposed, and credentials can be renewed at intervals. This option is disabled by default.
+*   **Documentation and Testing:** Added configuration and logging documentation for generated passwords. Included end-to-end tests and validation scripts for the new workflow.
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/keycloak-provider-kog 0.28.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.28.0) — 2026-12-22
 
 - **KeycloakRealmFlowBinding**: A new kind binds authentication flows (browser, directGrant, resetCredentials) to a realm by alias. It handles drift and rebinds the built-in flow upon deletion.

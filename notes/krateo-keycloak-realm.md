@@ -1,3 +1,11 @@
+## 0.26.0 — 2026-12-22
+
+### New Features
+
+*   **Generated Passwords for Service Accounts:** Added `users[].generatedPassword` configuration. When enabled, passwords for programmatic accounts are generated within the cluster via the External Secrets Operator and set by `keycloak-config-kog`. Plaintext passwords are not exposed, and credentials can be renewed at intervals. This option is disabled by default.
+*   **Documentation and Testing:** Added configuration and logging documentation for generated passwords. Included end-to-end tests and validation scripts for the new workflow.
+
+
 ## 0.25.0 — 2026-12-22
 
 ### Features

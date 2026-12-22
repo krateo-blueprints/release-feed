@@ -1,3 +1,12 @@
+## 0.30.0 — 2026-12-22
+
+- Pins `oasgen-provider` to 1.18.0 (Chart 0.30.0). No RestDefinition changes; floor remains >= 1.16.0.
+- Documents known issue where TeamProject updates trigger a same-name rename notice email to project members.
+- Clarifies support for Azure DevOps Services only in installation documentation.
+- Updates `index.md`, `llms.txt`, and `usage.md` to reflect current provider pin and controller redaction behavior.
+- CI pipeline updated to generate release notes using OVHcloud AI Endpoints.
+
+
 ## 0.25.0 — 2026-12-07
 
 ## 0.25.0

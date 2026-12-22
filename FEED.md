@@ -1,3 +1,13 @@
+### [krateo-blueprints/azuredevops-provider-kog 0.30.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.30.0) — 2026-12-22
+
+- Pins `oasgen-provider` to 1.18.0 (Chart 0.30.0). No RestDefinition changes; floor remains >= 1.16.0.
+- Documents known issue where TeamProject updates trigger a same-name rename notice email to project members.
+- Clarifies support for Azure DevOps Services only in installation documentation.
+
+[full note](notes/azuredevops-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/zendesk-provider-kog 0.5.1](https://github.com/krateo-blueprints/zendesk-provider-kog/releases/tag/0.5.1) — 2026-12-22
 
 The chart now declares a minimum `oasgen-provider` version of **1.17.0** via a Helm annotation. Previously, no machine-readable constraint existed — only prose in the docs — and `usage.md` still said TODO. This makes the requirement visible to anything that installs or validates the chart.

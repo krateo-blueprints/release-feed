@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.166](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.166) — 2026-12-22
+
+- vcluster syncer usage telemetry is now disabled for all children. Existing children will restart their control plane once to apply `vcluster.telemetry.enabled: false`.
+- The Keystone image for tenants now defaults to the pinned federation chart (0.3.0) rather than the profile image. Federation tenants may restart to adopt the new image. Existing tenants are unchanged.
+- OpenStack sign-in via the platform Keycloak is now available for listed tenants. Configure `openstack-sso-tenants` to restrict access.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/azuredevops-provider-kog 0.30.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.30.0) — 2026-12-22
 
 - Pins `oasgen-provider` to 1.18.0 (Chart 0.30.0). No RestDefinition changes; floor remains >= 1.16.0.

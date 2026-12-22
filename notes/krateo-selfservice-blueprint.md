@@ -1,3 +1,28 @@
+## 0.2.166 — 2026-12-22
+
+### Breaking
+
+- vcluster syncer usage telemetry is now disabled for all children. Existing children will restart their control plane once to apply `vcluster.telemetry.enabled: false`.
+- The Keystone image for tenants now defaults to the pinned federation chart (0.3.0) rather than the profile image. Federation tenants may restart to adopt the new image. Existing tenants are unchanged.
+
+### Features
+
+- OpenStack sign-in via the platform Keycloak is now available for listed tenants. Configure `openstack-sso-tenants` to restrict access.
+- The assistant agents are now limited to listed tenants via `agents-tenants`. An empty list disables the assistant for all tenants; an absent key changes nothing.
+- A weekly restore test for audit and billing ClickHouse backups is available via `restore-check`. It validates backup integrity in a throwaway pod and is off by default.
+- NetworkPolicy rules now support `egress.publicInternet` for public stores without published address ranges, excluding private and link-local IPs.
+
+### Fixes
+
+- LLM key upgrade tests now retry connection errors instead of reporting them as key mismatches.
+- CI now validates CompositionDefinition charts using the official core-provider `crdcheck`.
+
+### Dependencies
+
+- Pinned `child-sso-federation` to 0.3.0.
+- Tests run core-provider version 2.13.182.
+
+
 ## 0.2.165 — 2026-12-22
 
 ### Network policy: host API server egress by port alone

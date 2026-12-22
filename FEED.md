@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.167](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.167) — 2026-12-22
+
+*   OpenStack SSO settings are now immutable after tenant creation. `childKrateo.openstackSso.enabled` cannot be toggled on existing instances, and the OpenStack project cannot change while sign-in is enabled.
+*   Tenant admission policies now refuse Services with `externalIPs` or `LoadBalancer` type (when an ingress domain is configured).
+*   Edge Services now require a namespace; components without one stop the render.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-realm 0.23.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.23.0) — 2026-12-22
 
 **`groupsClient` — Keycloak client for identity-lifecycle's groups service**

@@ -1,3 +1,20 @@
+## 0.2.167 — 2026-12-22
+
+### Breaking
+
+*   OpenStack SSO settings are now immutable after tenant creation. `childKrateo.openstackSso.enabled` cannot be toggled on existing instances, and the OpenStack project cannot change while sign-in is enabled.
+*   Tenant admission policies now refuse Services with `externalIPs` or `LoadBalancer` type (when an ingress domain is configured).
+*   Edge Services now require a namespace; components without one stop the render.
+
+### Changes
+
+*   Edge Services, telemetry collectors, and log shippers now select `vcluster.loft.sh/namespace` to prevent pods from other namespaces in the child cluster from being served as endpoints.
+*   The `SelfserviceKrateo` component entry is consolidated into a single tested file attached as a release asset.
+*   Restore checks now include a daily light check for ClickHouse backup sets and a "cluster gone" restoration proof where a deleted cluster is restored from MinIO.
+*   Component entry status fields are now asserted in the CRD and ready phase during `kind-live` tests.
+*   Shared helpers for restore checks and kind tests have been moved to `hack/lib.sh`.
+
+
 ## 0.2.166 — 2026-12-22
 
 ### Breaking

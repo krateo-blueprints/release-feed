@@ -1,3 +1,22 @@
+## 0.3.78 — 2026-12-22
+
+## Breaking
+
+*   **Swift and Ironic Charts:** Cluster-specific defaults for StorageClass names and DNS addresses have been removed. Installations running Swift or Ironic must set these values explicitly before upgrading. MariaDB and Cinder backup claims now use the cluster's default StorageClass unless named.
+*   **Kagent OpenStack Agent:** The agent now uses the `default-model-config` created by the kagent chart based on the provider chosen at install time. The specific `modelconfig-vertex-gemini.yaml` file has been removed. If you previously applied this object manually, set `spec.declarative.modelConfig` to `vertex-gemini` to continue using it.
+
+## Fixes
+
+*   **Gnocchi API:** Prevented OOM kills when the container runtime sets no limit on open files (`LimitNOFILE=infinity`). The API now limits open files to 65536.
+*   **Agent Hostnames:** Fixed agents crash-looping in virtual clusters (vcluster) where `hostname --fqdn` returned empty. The host now defaults to the Kubernetes node name if the FQDN is unavailable.
+*   **RPC Probes:** Health and readiness probes now target the host the agent actually registered under, preventing mismatches when the node name fallback is used.
+
+## Changes
+
+*   **Neutron and Keystone KOG:** `authBridge.osInterface` is now explicitly set to `internal` in documentation and values, aligning with upcoming chart requirements.
+*   **Documentation:** Log rendering now sources from `docs/log.d`.
+
+
 ## 0.3.75 — 2026-12-08
 
 ## 0.3.75

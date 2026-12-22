@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-openstack-blueprint 0.3.78](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.78) — 2026-12-22
+
+*   **Swift and Ironic Charts:** Cluster-specific defaults for StorageClass names and DNS addresses have been removed. Installations running Swift or Ironic must set these values explicitly before upgrading. MariaDB and Cinder backup claims now use the cluster's default StorageClass unless named.
+*   **Kagent OpenStack Agent:** The agent now uses the `default-model-config` created by the kagent chart based on the provider chosen at install time. The specific `modelconfig-vertex-gemini.yaml` file has been removed. If you previously applied this object manually, set `spec.declarative.modelConfig` to `vertex-gemini` to continue using it.
+*   **Gnocchi API:** Prevented OOM kills when the container runtime sets no limit on open files (`LimitNOFILE=infinity`). The API now limits open files to 65536.
+
+[full note](notes/krateo-openstack-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-theme 0.2.1](https://github.com/krateo-blueprints/krateo-keycloak-theme/releases/tag/0.2.1) — 2026-12-22
 
 - Fixed setup emails to correctly address invited users.

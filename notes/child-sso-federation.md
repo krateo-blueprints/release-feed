@@ -1,3 +1,20 @@
+## 0.3.0 — 2026-12-22
+
+### New Features
+
+*   **External Identity Provider Mode:** Added `identityProvider.mode: external`. Keystone and Horizon now trust the platform's OIDC issuer directly using a public PKCE client. This removes the need for Keycloak, databases, operators, basic-auth bridges, or step-up bootstrap within the child cluster. The default `own` mode renders as before.
+*   **Configuration:** Added optional `identityProvider.external.jwksUri`. Issuer and JWKS URI inputs are validated to contain only URL characters.
+
+### Changes
+
+*   **Session Security:** The Apache module session is now bounded by `moduleSessionSeconds` (default 60s). `OIDCSessionMaxDuration` no longer follows `sessionSeconds` exactly; this prevents removed users from fetching new tokens in an existing browser session after admin logout.
+*   **Dependencies and Images:** Pinned keystone operator to 0.5.0, neutron operator to 0.4.1, and bootstrap Job images (`images.tools`, `images.python`) by digest.
+
+### CI and Testing
+
+*   Added extensive protocol proofs for OpenStack sign-in through an external OIDC issuer. Tests cover PKCE, back-channel logout, group removal, session lifetime, application credentials, and token validation against real Keycloak and Horizon instances.
+
+
 ## 0.2.0 — 2026-12-21
 
 ## 0.2.0

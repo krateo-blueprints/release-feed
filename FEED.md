@@ -1,3 +1,13 @@
+### [krateo-blueprints/child-sso-federation 0.3.0](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.3.0) — 2026-12-22
+
+*   **External Identity Provider Mode:** Added `identityProvider.mode: external`. Keystone and Horizon now trust the platform's OIDC issuer directly using a public PKCE client. This removes the need for Keycloak, databases, operators, basic-auth bridges, or step-up bootstrap within the child cluster. The default `own` mode renders as before.
+*   **Configuration:** Added optional `identityProvider.external.jwksUri`. Issuer and JWKS URI inputs are validated to contain only URL characters.
+*   **Session Security:** The Apache module session is now bounded by `moduleSessionSeconds` (default 60s). `OIDCSessionMaxDuration` no longer follows `sessionSeconds` exactly; this prevents removed users from fetching new tokens in an existing browser session after admin logout.
+
+[full note](notes/child-sso-federation.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.165](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.165) — 2026-12-22
 
 The blueprint-sandbox, backup-copy, and tenant-isolation network policies now

@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-blueprint 0.15.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.15.0) — 2026-12-22
+
+*   **Keycloak Image:** Updated to `26.8.3-0.2.1` (theme `0.2.1`). The set-up email text has changed. Applying this upgrade triggers one Keycloak restart.
+*   **Database WAL Storage:** Introduced optional separate volume configuration for the CloudNativePG write-ahead log (`db.cloudnativepg.walStorage`). This feature is off by default.
+*   **Documentation:** Added guidance on database volume sizing to the README and updated configuration documentation.
+
+[full note](notes/krateo-keycloak-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-openstack-blueprint 0.3.78](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.78) — 2026-12-22
 
 *   **Swift and Ironic Charts:** Cluster-specific defaults for StorageClass names and DNS addresses have been removed. Installations running Swift or Ironic must set these values explicitly before upgrading. MariaDB and Cinder backup claims now use the cluster's default StorageClass unless named.

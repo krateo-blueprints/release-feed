@@ -1,3 +1,12 @@
+## 0.15.0 — 2026-12-22
+
+### Changes
+
+*   **Keycloak Image:** Updated to `26.8.3-0.2.1` (theme `0.2.1`). The set-up email text has changed. Applying this upgrade triggers one Keycloak restart.
+*   **Database WAL Storage:** Introduced optional separate volume configuration for the CloudNativePG write-ahead log (`db.cloudnativepg.walStorage`). This feature is off by default.
+*   **Documentation:** Added guidance on database volume sizing to the README and updated configuration documentation.
+
+
 ## 0.14.0 — 2026-12-22
 
 ## Changes

@@ -1,3 +1,13 @@
+### [krateo-blueprints/child-sso-federation 0.3.1](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.3.1) — 2026-12-22
+
+*   Fixed bootstrap job failures caused by Keystone operator objects declaring keys (`identity_provider`, `mapping`, `federation_protocol`, `group_role_assignment`) not recognized by the pinned operator chart (0.5.0). The API server previously refused these objects. The operator now names only keys it declares.
+*   Horizon now authenticates against Keystone using the configured address instead of the HTTP Referer header.
+*   Added `hack/validate-operator-objects.py` to verify operator objects against pinned chart schemas during CI.
+
+[full note](notes/child-sso-federation.md)
+
+---
+
 ### [krateo-blueprints/azuredevops-provider-kog 0.32.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.32.0) — 2026-12-22
 
 - Helm now refuses `rdc.endpointAllowlist` entries containing "@" at install or upgrade. Previously, version 1.19.0 refused these at runtime.

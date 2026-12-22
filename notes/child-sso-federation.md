@@ -1,3 +1,17 @@
+## 0.3.1 — 2026-12-22
+
+### Fixes
+
+*   Fixed bootstrap job failures caused by Keystone operator objects declaring keys (`identity_provider`, `mapping`, `federation_protocol`, `group_role_assignment`) not recognized by the pinned operator chart (0.5.0). The API server previously refused these objects. The operator now names only keys it declares.
+*   Horizon now authenticates against Keystone using the configured address instead of the HTTP Referer header.
+
+### CI and Validation
+
+*   Added `hack/validate-operator-objects.py` to verify operator objects against pinned chart schemas during CI.
+*   The sign-in proof now runs using the chart's default Keystone image.
+*   Drift check self-tests plant differences derived from the image in files.
+
+
 ## 0.3.0 — 2026-12-22
 
 ### New Features

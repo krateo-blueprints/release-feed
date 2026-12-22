@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.165](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.165) — 2026-12-22
+
+The blueprint-sandbox, backup-copy, and tenant-isolation network policies now
+match host API server egress by port only, in cases where no stable IP address
+can name the endpoint. Previously these policies required an explicit address,
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/openstack-keystone-operator-kog 0.5.0](https://github.com/krateo-blueprints/openstack-keystone-operator-kog/releases/tag/0.5.0) — 2026-12-21
 
 - **`authBridge.osInterface` is now required.** The previous default was `internal`, which silently failed on clusters where OpenStack internal endpoints are not reachable — the proxy found no endpoint, and the error only surfaced at request time. The chart now refuses to render if `authBridge.osInterface` is unset (unless the proxy is disabled).

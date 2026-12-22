@@ -1,3 +1,49 @@
+## 0.2.165 — 2026-12-22
+
+### Network policy: host API server egress by port alone
+
+The blueprint-sandbox, backup-copy, and tenant-isolation network policies now
+match host API server egress by port only, in cases where no stable IP address
+can name the endpoint. Previously these policies required an explicit address,
+which caused them to fail in environments where the API server address is not
+statically known. A dedicated policy rule is used for the tenant-isolation case;
+visitor traffic is still restricted to the edge gateway.
+
+New tests cover both standalone and platform-class configurations
+(`api_server_egress_test.yaml`, `api_server_egress_platform_test.yaml`).
+
+### LLM client key: one Secret, one key for the life of the composition
+
+The host Secret `<cluster>-llm-client` is now rendered with the key it already
+holds, and survives toggling the agents off. Previously, switching agents off
+deleted or emptied the Secret, forcing a new key to be generated on the next
+enable. The gateway hash Secrets still follow agent lifecycle as before. Key
+rotation is unchanged.
+
+Snapshots and kind scripts are updated to match.
+
+### Fix: announcements scoped to one blueprint's page
+
+Announcements are now filtered to the blueprint they belong to when displayed on
+a blueprint page. Added the `announcements-blueprint` RESTAction and an optional
+`spec.blueprintNamespace` field (applied by both the RESTAction and the
+`announcements-service`). `blueprintNamespace` without `blueprint` is refused.
+
+### Test tooling: unit tests refuse empty or missing snapshots
+
+The snapshot test runner now fails explicitly when a snapshot file is empty or
+absent, rather than silently passing. A standalone `check-snapshots.py` script
+and `test-check-snapshots.sh` are added to `hack/` for use in CI.
+
+### Kind rehearsal: child vcluster roll (Manual handover and Automatic control)
+
+A new `hack/kind-vcluster-handover-rehearsal.sh` script exercises the
+vcluster 0.36.0 → 0.37.9 child upgrade path on a local kind cluster, covering
+both the Manual-policy sequence (definition pause, selfservice-krateo and
+profile, unpause) and an Automatic-control negative control. Documentation for
+the child substrate upgrade path is extended in `docs/child-substrate-upgrade.md`.
+
+
 ## 0.2.164 — 2026-12-21
 
 ## 0.2.164

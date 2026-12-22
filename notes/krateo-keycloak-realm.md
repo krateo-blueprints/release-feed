@@ -1,3 +1,21 @@
+## 0.27.0 — 2026-12-22
+
+## New Configuration Options
+
+*   `realm.editUsernameAllowed`: Declares whether users may change their own username. Unset by default. Requires `keycloak-config-kog` 0.30.0 or later; rendering fails if the installed CRD lacks this field.
+*   `realm.accountTheme`: Sets the theme for Keycloak's account console. Off by default. Requires `keycloak-config-kog` 0.28.0 or later.
+
+## Documentation and Behavior
+
+*   **User Lifecycle:** An account disabled by identity-lifecycle is enabled again when its `UserLifecycle` is set to state `Active`.
+*   **Email Verification:** Documentation updated regarding when to set `emailVerified` and the consequences of leaving it unset.
+
+## Tests and CI
+
+*   End-to-end tests now cover password reset flows, code app setup, and administrator lifecycle chains on hardened realms.
+*   CI preflight checks now use the shared reference check workflow (3.13.0).
+
+
 ## 0.26.0 — 2026-12-22
 
 ### New Features

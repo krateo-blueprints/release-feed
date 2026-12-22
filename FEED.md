@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.27.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.27.0) — 2026-12-22
+
+*   `realm.editUsernameAllowed`: Declares whether users may change their own username. Unset by default. Requires `keycloak-config-kog` 0.30.0 or later; rendering fails if the installed CRD lacks this field.
+*   `realm.accountTheme`: Sets the theme for Keycloak's account console. Off by default. Requires `keycloak-config-kog` 0.28.0 or later.
+*   **User Lifecycle:** An account disabled by identity-lifecycle is enabled again when its `UserLifecycle` is set to state `Active`.
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/child-sso-federation 0.4.1](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.4.1) — 2026-12-22
 
 - The `preflight.coreProviderImage` value has been removed.

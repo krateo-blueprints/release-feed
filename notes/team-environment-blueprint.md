@@ -1,3 +1,19 @@
+## 0.1.1 — 2026-12-22
+
+## 0.1.1
+
+### Fixes
+
+*   Corrected the resource creation declaration format in `Chart.yaml`. The portal previously displayed 'unknown' for created kinds because it only parses `<count> <group>/<Kind>`.
+
+### Changes
+
+*   `Chart.yaml` now explicitly declares the six resource kinds created during installation.
+*   Added `sandbox-values.yaml` to support sandbox installations with a neutral namespace.
+*   Introduced `hack/check_creates.py` to enforce creation count grammar and sort order during linting.
+*   Added tests to verify namespace lifecycle and composition during installation.
+
+
 ## 0.1.0 — 2026-12-22
 
 ## 0.1.0

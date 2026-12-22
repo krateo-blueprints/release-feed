@@ -1,3 +1,13 @@
+### [krateo-blueprints/child-sso-federation 0.4.0](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.4.0) — 2026-12-22
+
+- **Role Map Schema**: Role map configuration now follows schema 3.0. Existing custom role mappings may require updates to support member and reader rules.
+- **Keystone Operator Objects**: Objects now only include keys declared by the pinned operator chart (0.5.0). Undeclared keys (identity_provider, mapping, federation_protocol, group_role_assignment) are removed to prevent API server refusal.
+- **Bootstrap Job**: Resolved a failure where the bootstrap job stopped because the API server refused Keystone operator objects containing undeclared keys.
+
+[full note](notes/child-sso-federation.md)
+
+---
+
 ### [krateo-blueprints/child-sso-federation 0.3.1](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.3.1) — 2026-12-22
 
 *   Fixed bootstrap job failures caused by Keystone operator objects declaring keys (`identity_provider`, `mapping`, `federation_protocol`, `group_role_assignment`) not recognized by the pinned operator chart (0.5.0). The API server previously refused these objects. The operator now names only keys it declares.

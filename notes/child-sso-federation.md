@@ -1,3 +1,23 @@
+## 0.4.0 — 2026-12-22
+
+### Breaking
+
+- **Role Map Schema**: Role map configuration now follows schema 3.0. Existing custom role mappings may require updates to support member and reader rules.
+- **Keystone Operator Objects**: Objects now only include keys declared by the pinned operator chart (0.5.0). Undeclared keys (identity_provider, mapping, federation_protocol, group_role_assignment) are removed to prevent API server refusal.
+
+### Fixes
+
+- **Bootstrap Job**: Resolved a failure where the bootstrap job stopped because the API server refused Keystone operator objects containing undeclared keys.
+- **Horizon WEBSSO**: Horizon now asks Keystone at its configured address instead of using the HTTP Referer (`WEBSSO_USE_HTTP_REFERER 0`).
+
+### Features
+
+- **Own-Mode Groups**: Implements own-mode groups with refusal logic for missing member groups and tested mapping patterns.
+- **Audit Notifications**: Adds `openstack.auditNotifications.enabled` (default false) to enable CADF notifications in Keystone logs.
+- **Console Access**: Adds a console button to the interface.
+- **Validation**: Adds `hack/validate-operator-objects.py` to verify operator objects against pinned schemas during CI.
+
+
 ## 0.3.1 — 2026-12-22
 
 ### Fixes

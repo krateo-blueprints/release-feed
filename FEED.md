@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-network-blueprint 0.1.1](https://github.com/krateo-blueprints/openstack-network-blueprint/releases/tag/0.1.1) — 2026-12-23
+
+- The Marketplace title is now configured using the `krateo.io/display-name` annotation in `Chart.yaml`.
+- Error messages have been reworded for clarity.
+- The cluster validation check no longer performs a Namespace lookup.
+
+[full note](notes/openstack-network-blueprint.md)
+
+---
+
 ### [krateo-blueprints/team-environment-blueprint 0.1.3](https://github.com/krateo-blueprints/team-environment-blueprint/releases/tag/0.1.3) — 2026-12-23
 
 *   Added `krateo.io/display-name` annotation to `Chart.yaml` to define the title shown in the Marketplace.

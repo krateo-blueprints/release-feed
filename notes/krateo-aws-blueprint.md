@@ -1,3 +1,18 @@
+## 0.6.0 — 2026-12-23
+
+## New Features
+
+*   Added a private PostgreSQL database blueprint for AWS virtual machines.
+
+## Bug Fixes
+
+*   Fixed database machine lookup to use the typed name label. Krateo assigns longer names to composition objects, causing previous lookups by object name to fail.
+
+## Documentation
+
+*   Marked the PostgreSQL blueprint as beta following validation on real AWS infrastructure.
+
+
 ## 0.5.2 — 2026-12-23
 
 ## 0.5.2

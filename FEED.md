@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-aws-blueprint 0.6.0](https://github.com/krateo-blueprints/krateo-aws-blueprint/releases/tag/0.6.0) — 2026-12-23
+
+*   Added a private PostgreSQL database blueprint for AWS virtual machines.
+*   Fixed database machine lookup to use the typed name label. Krateo assigns longer names to composition objects, causing previous lookups by object name to fail.
+*   Marked the PostgreSQL blueprint as beta following validation on real AWS infrastructure.
+
+[full note](notes/krateo-aws-blueprint.md)
+
+---
+
 ### [krateo-blueprints/rook-ceph-blueprint 0.1.1](https://github.com/krateo-blueprints/rook-ceph-blueprint/releases/tag/0.1.1) — 2026-12-23
 
 Error messages in chart templates have been reworded for clarity.

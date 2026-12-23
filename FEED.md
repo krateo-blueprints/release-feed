@@ -1,3 +1,13 @@
+### [krateo-blueprints/web-app-blueprint 0.1.1](https://github.com/krateo-blueprints/web-app-blueprint/releases/tag/0.1.1) — 2026-12-23
+
+*   The web app is now listed in the Marketplace.
+*   Pod templates include the `krateo.io/composition-id` label, enabling the platform to list composition pods and record running images.
+*   CI preflight checks now use the shared reference check workflow (3.13.0). This resolves issues reading image references written as split keys, bare Docker Hub names, or digests.
+
+[full note](notes/web-app-blueprint.md)
+
+---
+
 ### [krateo-blueprints/openstack-network-blueprint 0.1.1](https://github.com/krateo-blueprints/openstack-network-blueprint/releases/tag/0.1.1) — 2026-12-23
 
 - The Marketplace title is now configured using the `krateo.io/display-name` annotation in `Chart.yaml`.

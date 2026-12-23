@@ -1,3 +1,12 @@
+## 0.1.3 — 2026-12-23
+
+### Changes
+
+*   Added `krateo.io/display-name` annotation to `Chart.yaml` to define the title shown in the Marketplace.
+*   Validation error messages no longer expose submitted values. Refusal texts now state the field name and reason instead of echoing the input.
+*   Added `hack/check-refusal-text.sh` and integrated it into the lint workflow to enforce refusal text standards.
+
+
 ## 0.1.2 — 2026-12-22
 
 ### Marketplace Listing

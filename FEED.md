@@ -1,3 +1,13 @@
+### [krateo-blueprints/rook-ceph-blueprint 0.1.1](https://github.com/krateo-blueprints/rook-ceph-blueprint/releases/tag/0.1.1) — 2026-12-23
+
+Error messages in chart templates have been reworded for clarity.
+*   The local `hack/preflight-refs.py` script was removed; preflight checks now use the shared reference check workflow (v3.16.0).
+*   Release notes generation updated to use shared CI workflow (v3.11.0).
+
+[full note](notes/rook-ceph-blueprint.md)
+
+---
+
 ### [krateo-blueprints/marketplace 0.2.0](https://github.com/krateo-blueprints/marketplace/releases/tag/0.2.0) — 2026-12-23
 
 - The catalogue now holds the newest version of every chart, excluding retired ones and the platform's own definitions.

@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-ironic-operator-kog 0.3.19](https://github.com/krateo-blueprints/openstack-ironic-operator-kog/releases/tag/0.3.19) — 2026-12-23
+
+*   Existing clusters require a one-time manual patch to the drain ClusterRole to allow draining workers running DaemonSet pods. See the troubleshooting documentation for instructions.
+*   **Drain credential publishing:** Adds bounded retries and extended waits for the token controller. Previously, drain operations failed silently if credentials were not published in time.
+*   **Drain permissions:** Grants the drain ServiceAccount permission to GET DaemonSets. Previously, draining workers hosting DaemonSet pods failed with forbidden errors.
+
+[full note](notes/openstack-ironic-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/openstack-neutron-operator-kog 0.5.0](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.5.0) — 2026-12-23
 
 - The chart schema now validates `authBridge` strictly and refuses unknown keys. Existing values containing unsupported fields under this section will fail Helm validation.

@@ -1,3 +1,23 @@
+## 0.3.19 — 2026-12-23
+
+### Breaking
+
+*   Existing clusters require a one-time manual patch to the drain ClusterRole to allow draining workers running DaemonSet pods. See the troubleshooting documentation for instructions.
+
+### Fixes
+
+*   **Drain credential publishing:** Adds bounded retries and extended waits for the token controller. Previously, drain operations failed silently if credentials were not published in time.
+*   **Drain permissions:** Grants the drain ServiceAccount permission to GET DaemonSets. Previously, draining workers hosting DaemonSet pods failed with forbidden errors.
+*   **Bootstrap failure reporting:** `cp-init.sh` now reports the specific stage and exit code on failure. Previously, failures after initialization left stale markers and hung without logs.
+*   **Node locking:** Controller now retries node transitions when Ironic returns a `NodeLocked` 409 error. Previously, these operations parked unresolved indefinitely.
+*   **Worker undeploy:** Draining workers retain their `BaremetalHost` resource until the drain Job succeeds. Previously, hosts could be deleted mid-drain during upgrades.
+*   **Scripts:** Fixes Python `SyntaxWarning` in screen flags checks caused by unescaped regex in docstrings.
+
+### Dependencies
+
+*   Pin `oasgen-provider` and `rest-dynamic-controller` to 1.20.0. Bump GitHub Actions workflows to 3.10.6.
+
+
 ## 0.3.18 — 2026-12-21
 
 ## 0.3.18

@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.30.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.30.0) — 2026-12-23
+
+*   **Second Factor Authentication:** Added `spec.secondFactor` to `OIDCConfig`. When enabled for specific groups, members must provide a code or security key at every sign-in. This feature is off by default and renders unchanged unless configured.
+*   **Realm Flow Levels:** The realm sign-in flow now records authentication levels. Level 1 covers password authentication; Level 2 covers code or security key verification. This applies to the browser flow, portal step-up flow, post broker login flow, and direct grant flow.
+*   **Portal Navigation:** `parentClient.baseUrl` provides a link back to the portal from Keycloak pages.
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/krateo-aws-blueprint 0.5.2](https://github.com/krateo-blueprints/krateo-aws-blueprint/releases/tag/0.5.2) — 2026-12-23
 
 *   EKS, ALB, and Autoscaling stacks no longer supply invented subnet, VPC, role, and image IDs as defaults. Deployments leaving these fields empty will now fail validation instead of sending invalid IDs to AWS.

@@ -1,3 +1,23 @@
+## 0.30.0 — 2026-12-23
+
+## New Features
+
+*   **Second Factor Authentication:** Added `spec.secondFactor` to `OIDCConfig`. When enabled for specific groups, members must provide a code or security key at every sign-in. This feature is off by default and renders unchanged unless configured.
+*   **Realm Flow Levels:** The realm sign-in flow now records authentication levels. Level 1 covers password authentication; Level 2 covers code or security key verification. This applies to the browser flow, portal step-up flow, post broker login flow, and direct grant flow.
+*   **Portal Navigation:** `parentClient.baseUrl` provides a link back to the portal from Keycloak pages.
+
+## Documentation and Tooling
+
+*   Added documentation regarding security key usage and procedures for lost keys.
+*   Added `hack/admin-roles.sql` to count users holding administration rights in a realm (read-only).
+*   Expanded end-to-end tests to cover security key registration, usage, loss, and administrator removal scenarios.
+
+## Notes
+
+*   A changed mail Secret is now detected since `oasgen-provider 0.65.0`.
+*   End-to-end validation runs against `keycloak-config-kog 0.30.0` and `authn 0.88.0`.
+
+
 ## 0.29.0 — 2026-12-23
 
 ## Fixed

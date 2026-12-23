@@ -1,3 +1,11 @@
+## 0.5.1 — 2026-12-23
+
+## Fixes
+
+*   Updated the shared publisher dependency from 1.4.3 to 1.15.2. This resolves an issue in version 0.5.0 where blueprints were refused during publication because the owner was recorded as a web address rather than a repository short name. Blueprints such as `aws-virtual-machine` are now published correctly.
+*   Added pre-release validation to CI workflows. All charts are now packaged and checked against publisher rules before tagging to prevent partial release failures.
+
+
 ## 0.5.0 — 2026-12-23
 
 ## Breaking

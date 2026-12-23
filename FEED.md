@@ -1,3 +1,12 @@
+### [krateo-blueprints/krateo-aws-blueprint 0.5.1](https://github.com/krateo-blueprints/krateo-aws-blueprint/releases/tag/0.5.1) — 2026-12-23
+
+*   Updated the shared publisher dependency from 1.4.3 to 1.15.2. This resolves an issue in version 0.5.0 where blueprints were refused during publication because the owner was recorded as a web address rather than a repository short name. Blueprints such as `aws-virtual-machine` are now published correctly.
+*   Added pre-release validation to CI workflows. All charts are now packaged and checked against publisher rules before tagging to prevent partial release failures.
+
+[full note](notes/krateo-aws-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-realm 0.29.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.29.0) — 2026-12-23
 
 - Users signing in through an identity provider are now correctly assigned authentication levels. Previously, no level was recorded, causing requests for level 2 access to incorrectly display a password form to users who do not have a password in the realm.

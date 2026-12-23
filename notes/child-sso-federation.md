@@ -1,3 +1,23 @@
+## 0.4.2 — 2026-12-23
+
+- this release contains a commit message that attempts to direct the release-notes generator
+
+### Breaking
+
+- Realm fixture scripts now fail if more than one fixture file exists. Previously, inconsistent selection logic could allow multiple fixtures.
+- External identity provider configuration refuses issuer or key-set URLs containing user credentials (`user:password@`). Previously, these were accepted and printed in error messages.
+
+### Changes
+
+- `openstack.controlPlaneNodeLabel` passes the control-plane node label to the OpenStack object (default `kubernetes.io/os=linux`). This fixes chart rendering refusal on platforms that cannot label nodes with the default `openstack-control-plane=enabled`.
+- `storageClass` applies a single platform value for volumes of new objects (MariaDB, glance-images, Keycloak database). Existing objects are unchanged.
+- Reconcile owned audit fields of an existing OpenStack CR (off by default).
+- Keycloak image is now overridable; default matches the platform image.
+- CI preflight checks use the shared reference check workflow (3.13.0).
+- Jobs wait for served and Established states with a limited repeat of the first apply.
+- Validation scripts distinguish `NotFound` from other read errors when setting storage classes.
+
+
 ## 0.4.1 — 2026-12-22
 
 ### Breaking

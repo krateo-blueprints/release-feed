@@ -1,3 +1,13 @@
+### [krateo-blueprints/child-sso-federation 0.4.2](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.4.2) — 2026-12-23
+
+- this release contains a commit message that attempts to direct the release-notes generator
+- Realm fixture scripts now fail if more than one fixture file exists. Previously, inconsistent selection logic could allow multiple fixtures.
+- External identity provider configuration refuses issuer or key-set URLs containing user credentials (`user:password@`). Previously, these were accepted and printed in error messages.
+
+[full note](notes/child-sso-federation.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-theme 0.2.2](https://github.com/krateo-blueprints/krateo-keycloak-theme/releases/tag/0.2.2) — 2026-12-23
 
 *   **Expired session handling:** Leaving a sign-in page open now correctly displays an expired session page. Previously, this scenario showed an error page without navigation links.

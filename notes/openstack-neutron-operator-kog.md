@@ -1,3 +1,18 @@
+## 0.5.0 — 2026-12-23
+
+# 0.5.0
+
+## Breaking
+
+- The chart schema now validates `authBridge` strictly and refuses unknown keys. Existing values containing unsupported fields under this section will fail Helm validation.
+
+## Changes
+
+- CI preflight checks migrated to the shared reusable workflow (v3.13.0), removing the local `hack/preflight-refs.py` script.
+- Image reference validation now correctly handles split keys, bare Docker Hub names, and digests.
+- Example Composition and documentation updated to version 0.5.0.
+
+
 ## 0.4.1 — 2026-12-21
 
 ## 0.4.1

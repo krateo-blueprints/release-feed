@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-neutron-operator-kog 0.5.0](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.5.0) — 2026-12-23
+
+- The chart schema now validates `authBridge` strictly and refuses unknown keys. Existing values containing unsupported fields under this section will fail Helm validation.
+- CI preflight checks migrated to the shared reusable workflow (v3.13.0), removing the local `hack/preflight-refs.py` script.
+- Image reference validation now correctly handles split keys, bare Docker Hub names, and digests.
+
+[full note](notes/openstack-neutron-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-blueprint 0.16.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.16.0) — 2026-12-23
 
 - Updated Keycloak image to 26.8.3-0.2.2 (theme 0.2.2).

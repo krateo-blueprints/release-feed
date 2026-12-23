@@ -1,3 +1,13 @@
+## 0.16.0 — 2026-12-23
+
+## Changes
+
+- Updated Keycloak image to 26.8.3-0.2.2 (theme 0.2.2).
+- Extended e2e upgrade tests to validate upgrades from version 0.9.0.
+- CI preflight checks now use the shared reference check (3.13.0).
+- Updated configuration and log documentation.
+
+
 ## 0.15.0 — 2026-12-22
 
 ### Changes

@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-blueprint 0.16.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.16.0) — 2026-12-23
+
+- Updated Keycloak image to 26.8.3-0.2.2 (theme 0.2.2).
+- Extended e2e upgrade tests to validate upgrades from version 0.9.0.
+- CI preflight checks now use the shared reference check (3.13.0).
+
+[full note](notes/krateo-keycloak-blueprint.md)
+
+---
+
 ### [krateo-blueprints/child-sso-federation 0.4.2](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.4.2) — 2026-12-23
 
 - this release contains a commit message that attempts to direct the release-notes generator

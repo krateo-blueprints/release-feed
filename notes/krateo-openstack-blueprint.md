@@ -1,3 +1,17 @@
+## 0.3.81 — 2026-12-23
+
+### Fixes
+
+*   **Ceilometer:** VM usage records were missing because Gnocchi rejected every VM sample with a 400 error. VM attributes and sample metadata now align with ceilometer 2026.1 requirements.
+*   **Barbican:** Secret creation failed with a 500 error ("SimpleCrypto KEK is undefined") in 2026.1. The installation now generates a key-encryption key (KEK) per install if one is not provided in values.
+*   **OpenStack:** The error message for a missing control-plane label now identifies the specific setting `scheduling.controlPlaneNodeLabel`.
+
+### Improvements
+
+*   **PowerDNS:** Tests wait for MariaDB over TCP and report collected problems when the schema is missing.
+*   **Documentation:** `docs/log.md` is now rendered from `docs/log.d`.
+
+
 ## 0.3.80 — 2026-12-23
 
 ### Breaking

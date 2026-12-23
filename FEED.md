@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-openstack-blueprint 0.3.81](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.81) — 2026-12-23
+
+*   **Ceilometer:** VM usage records were missing because Gnocchi rejected every VM sample with a 400 error. VM attributes and sample metadata now align with ceilometer 2026.1 requirements.
+*   **Barbican:** Secret creation failed with a 500 error ("SimpleCrypto KEK is undefined") in 2026.1. The installation now generates a key-encryption key (KEK) per install if one is not provided in values.
+*   **OpenStack:** The error message for a missing control-plane label now identifies the specific setting `scheduling.controlPlaneNodeLabel`.
+
+[full note](notes/krateo-openstack-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-aws-blueprint 0.6.0](https://github.com/krateo-blueprints/krateo-aws-blueprint/releases/tag/0.6.0) — 2026-12-23
 
 *   Added a private PostgreSQL database blueprint for AWS virtual machines.

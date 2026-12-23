@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.28.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.28.0) — 2026-12-23
+
+A new `realm.bruteForce.preset` field simplifies configuring brute-force protection. Setting `preset: standard` enables protection with the following defaults:
+*   10 failure attempts
+*   300 second increment
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/krateo-aws-blueprint 0.5.0](https://github.com/krateo-blueprints/krateo-aws-blueprint/releases/tag/0.5.0) — 2026-12-23
 
 *   The Elasticsearch Service operator and blueprint are no longer published. AWS stopped development at version 0.0.2. Published versions up to 0.4.0 remain available. Use the OpenSearch Service operator instead.

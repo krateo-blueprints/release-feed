@@ -1,3 +1,24 @@
+## 0.28.0 — 2026-12-23
+
+### New Brute Force Configuration Preset
+
+A new `realm.bruteForce.preset` field simplifies configuring brute-force protection. Setting `preset: standard` enables protection with the following defaults:
+
+*   10 failure attempts
+*   300 second increment
+*   900 second maximum wait
+*   No permanent lockout
+
+Explicit configuration keys override the preset values. Setting `enabled: false` disables protection regardless of the preset. Unset values remain unset to maintain backward compatibility.
+
+### Documentation and Tooling
+
+*   `docs/configuration.md` and `docs/log.md` updated to reflect measured behavior, pause details, and sub-flow traps.
+*   `hack/check-realm-security.py` now gates rows based on the new preset logic.
+*   `hack/e2e/fresh-full-path.sh` includes an end-to-end row for the full path.
+*   Helm `values.yaml`, `values.schema.json`, and templates updated to support the new preset field.
+
+
 ## 0.27.0 — 2026-12-22
 
 ## New Configuration Options

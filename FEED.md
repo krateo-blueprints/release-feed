@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-keystone-operator-kog 0.5.1](https://github.com/krateo-blueprints/openstack-keystone-operator-kog/releases/tag/0.5.1) — 2026-12-23
+
+- `values.schema.json` now declares all 11 kinds supported by the Composition CRD. Previously, four kinds were missing, including three for single sign-on. Server-side apply operations referencing these keys were refused.
+- The preflight reference check now uses the shared reusable workflow (v3.13.0) instead of `hack/preflight-refs.py`. This correctly reads images written as split keys, bare Docker Hub names, or digests.
+- The release notes workflow now uses OVHcloud AI Endpoints (shared CI 3.11.0).
+
+[full note](notes/openstack-keystone-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-openstack-blueprint 0.3.80](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.80) — 2026-12-23
 
 *   Roles granting `approve` on `openstacks` no longer approve the compute tier. Previous versions used a verb unknown to the contract. Grant `update` on `computetiers` in `approvals.openstack.krateo.io` instead.

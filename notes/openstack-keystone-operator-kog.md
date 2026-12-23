@@ -1,3 +1,15 @@
+## 0.5.1 — 2026-12-23
+
+## Schema Validation
+
+- `values.schema.json` now declares all 11 kinds supported by the Composition CRD. Previously, four kinds were missing, including three for single sign-on. Server-side apply operations referencing these keys were refused.
+
+## CI
+
+- The preflight reference check now uses the shared reusable workflow (v3.13.0) instead of `hack/preflight-refs.py`. This correctly reads images written as split keys, bare Docker Hub names, or digests.
+- The release notes workflow now uses OVHcloud AI Endpoints (shared CI 3.11.0).
+
+
 ## 0.5.0 — 2026-12-21
 
 ## 0.5.0

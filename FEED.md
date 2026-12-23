@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-aws-blueprint 0.5.0](https://github.com/krateo-blueprints/krateo-aws-blueprint/releases/tag/0.5.0) — 2026-12-23
+
+*   The Elasticsearch Service operator and blueprint are no longer published. AWS stopped development at version 0.0.2. Published versions up to 0.4.0 remain available. Use the OpenSearch Service operator instead.
+*   Operators now list only the definitions required for installation. Previously, 63 of 67 operators incorrectly showed `adoptedresources` as missing in the Marketplace.
+*   Preflight checks updated to 3.16.0 to retry on HTTP 429 errors instead of reporting charts as missing.
+
+[full note](notes/krateo-aws-blueprint.md)
+
+---
+
 ### [krateo-blueprints/openstack-nova-provider-kog 0.1.16](https://github.com/krateo-blueprints/openstack-nova-provider-kog/releases/tag/0.1.16) — 2026-12-22
 
 The local `hack/preflight-refs.py` script has been replaced by the shared `preflight-refs` reusable workflow (3.13.0). The shared workflow correctly processes image references written as split keys, bare Docker Hub names, or digests, which the local script missed or interpreted differently.

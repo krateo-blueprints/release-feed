@@ -1,3 +1,19 @@
+## 0.5.0 — 2026-12-23
+
+## Breaking
+
+*   The Elasticsearch Service operator and blueprint are no longer published. AWS stopped development at version 0.0.2. Published versions up to 0.4.0 remain available. Use the OpenSearch Service operator instead.
+
+## Fixes
+
+*   Operators now list only the definitions required for installation. Previously, 63 of 67 operators incorrectly showed `adoptedresources` as missing in the Marketplace.
+
+## Infrastructure
+
+*   Preflight checks updated to 3.16.0 to retry on HTTP 429 errors instead of reporting charts as missing.
+*   Replaced local preflight script with the shared reference check workflow.
+
+
 ## 0.4.0 — 2026-12-22
 
 ### Breaking

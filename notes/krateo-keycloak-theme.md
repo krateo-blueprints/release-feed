@@ -1,3 +1,16 @@
+## 0.2.2 — 2026-12-23
+
+## User Interface
+
+*   **Expired session handling:** Leaving a sign-in page open now correctly displays an expired session page. Previously, this scenario showed an error page without navigation links.
+*   **One-time code navigation:** Users accessing the one-time code page from the account page now have a "Back to <application>" link inside the card. In the step-up popup, the "Cancel and close this window" link is moved inside the card for easier access.
+
+## Documentation and Tests
+
+*   Updated documentation for API, images, logs, step-up, and usage.
+*   Added end-to-end tests for expired sessions, MFA, and theme behavior.
+
+
 ## 0.2.1 — 2026-12-22
 
 # 0.2.1

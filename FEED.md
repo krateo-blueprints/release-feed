@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-theme 0.2.2](https://github.com/krateo-blueprints/krateo-keycloak-theme/releases/tag/0.2.2) — 2026-12-23
+
+*   **Expired session handling:** Leaving a sign-in page open now correctly displays an expired session page. Previously, this scenario showed an error page without navigation links.
+*   **One-time code navigation:** Users accessing the one-time code page from the account page now have a "Back to <application>" link inside the card. In the step-up popup, the "Cancel and close this window" link is moved inside the card for easier access.
+*   Updated documentation for API, images, logs, step-up, and usage.
+
+[full note](notes/krateo-keycloak-theme.md)
+
+---
+
 ### [krateo-blueprints/krateo-aws-blueprint 0.5.1](https://github.com/krateo-blueprints/krateo-aws-blueprint/releases/tag/0.5.1) — 2026-12-23
 
 *   Updated the shared publisher dependency from 1.4.3 to 1.15.2. This resolves an issue in version 0.5.0 where blueprints were refused during publication because the owner was recorded as a web address rather than a repository short name. Blueprints such as `aws-virtual-machine` are now published correctly.

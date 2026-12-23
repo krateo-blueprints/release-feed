@@ -1,3 +1,20 @@
+## 0.31.0 — 2026-12-23
+
+### Configuration
+
+*   Added three opt-in settings for outside identity providers, all off by default:
+    *   `identityProviders[].existingAccounts`: Refuses linking to existing accounts on first sign-in.
+    *   `accountLinking.selfService`: Disables self-service account linking (Keycloak 26.8+).
+    *   Username prefix for outside provider accounts.
+
+### Maintenance
+
+*   Added scripts to compare declared sign-in step settings with those held by Keycloak during upgrades.
+*   Added end-to-end workflows for existing account handling and second-factor authentication.
+*   Updated documentation for configuration, logging, and second-factor authentication.
+*   E2E workflows now use `keycloak-config-kog` 0.31.0.
+
+
 ## 0.30.0 — 2026-12-23
 
 ## New Features

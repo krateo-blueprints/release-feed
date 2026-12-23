@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.31.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.31.0) — 2026-12-23
+
+*   Added three opt-in settings for outside identity providers, all off by default:
+    *   `identityProviders[].existingAccounts`: Refuses linking to existing accounts on first sign-in.
+    *   `accountLinking.selfService`: Disables self-service account linking (Keycloak 26.8+).
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/krateo-openstack-blueprint 0.3.81](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.81) — 2026-12-23
 
 *   **Ceilometer:** VM usage records were missing because Gnocchi rejected every VM sample with a 400 error. VM attributes and sample metadata now align with ceilometer 2026.1 requirements.

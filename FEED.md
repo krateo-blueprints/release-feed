@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.171](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.171) — 2026-12-23
+
+*   **trial-reaper:** Requires `trial.defaultPlan` and `trial.durationHours` values (no defaults). The `tenant-onboarding` ConfigMap must exist. Session Secrets are stripped instead of deleted at trial end.
+*   **blueprint-rollout:** Approving or rejecting blueprint versions now requires second factor authentication. Delegated credentials cannot make decisions. Writes changing more than 200 blueprints are refused.
+*   **restore-check:** Requires age limit configuration for audit and billing backups.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/web-app-blueprint 0.1.1](https://github.com/krateo-blueprints/web-app-blueprint/releases/tag/0.1.1) — 2026-12-23
 
 *   The web app is now listed in the Marketplace.

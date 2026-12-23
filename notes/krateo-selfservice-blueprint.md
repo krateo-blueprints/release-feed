@@ -1,3 +1,27 @@
+## 0.2.171 — 2026-12-23
+
+### Breaking
+*   **trial-reaper:** Requires `trial.defaultPlan` and `trial.durationHours` values (no defaults). The `tenant-onboarding` ConfigMap must exist. Session Secrets are stripped instead of deleted at trial end.
+*   **blueprint-rollout:** Approving or rejecting blueprint versions now requires second factor authentication. Delegated credentials cannot make decisions. Writes changing more than 200 blueprints are refused.
+*   **restore-check:** Requires age limit configuration for audit and billing backups.
+*   **child-sso-federation:** Pinned to 0.4.1. Existing children with OpenStack sign-in restart once due to release order change.
+
+### Fixes
+*   **GitHub Token:** Tenant copies of GitHub installation tokens are re-read every 5 minutes to prevent 401 errors caused by expiration mismatches.
+*   **HyperDX:** Usage statistics are no longer sent to the vendor in customer platforms.
+*   **Tag Properties:** Wiring no longer depends on the published key list, preventing tenant control plane restarts when publishing keys.
+
+### Changes
+*   **Restore Integrity:** Weekly restore checks now verify audit seal chains, row hashes, and run `CHECK TABLE` on restored PostgreSQL tables.
+*   **Tenant Edge:** Strict-Transport-Security policy is rendered based on the `edge-hsts-max-age` platform key. HSTS policy renders only on clusters serving `AgentgatewayPolicy`.
+*   **Access Control:** Generated rights follow access state; users with a trial-ledger entry or `identity.krateo.io/access=none` label receive no new rights from onboarding or layout policies.
+*   **OpenStack:** Component registered with status fields of its release.
+*   **Break-glass:** Controller resource requests set to 128Mi/50m, limited to 256Mi.
+
+### Dependencies
+*   Pin `core-provider` to 2.13.186.
+
+
 ## 0.2.170 — 2026-12-22
 
 ### Breaking

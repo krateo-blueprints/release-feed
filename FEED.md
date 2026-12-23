@@ -1,3 +1,13 @@
+### [krateo-blueprints/marketplace 0.2.0](https://github.com/krateo-blueprints/marketplace/releases/tag/0.2.0) — 2026-12-23
+
+- The catalogue now holds the newest version of every chart, excluding retired ones and the platform's own definitions.
+- Cross-organization CI workflows now receive secrets explicitly, fixing silent failures where jobs reported success without executing.
+- Chart pushes now use a dedicated action to handle registry race conditions, and preflight checks run before pushing to enforce versioning rules.
+
+[full note](notes/marketplace.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.171](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.171) — 2026-12-23
 
 *   **trial-reaper:** Requires `trial.defaultPlan` and `trial.durationHours` values (no defaults). The `tenant-onboarding` ConfigMap must exist. Session Secrets are stripped instead of deleted at trial end.

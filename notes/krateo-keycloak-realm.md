@@ -1,3 +1,11 @@
+## 0.29.0 — 2026-12-23
+
+## Fixed
+
+- Users signing in through an identity provider are now correctly assigned authentication levels. Previously, no level was recorded, causing requests for level 2 access to incorrectly display a password form to users who do not have a password in the realm.
+- Identity providers now trigger a flow after sign-in that records level 1. Level 2 authentication requires a code, key, or app setup.
+
+
 ## 0.28.0 — 2026-12-23
 
 ### New Brute Force Configuration Preset

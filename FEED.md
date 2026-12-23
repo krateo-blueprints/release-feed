@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-aws-blueprint 0.5.2](https://github.com/krateo-blueprints/krateo-aws-blueprint/releases/tag/0.5.2) — 2026-12-23
+
+*   EKS, ALB, and Autoscaling stacks no longer supply invented subnet, VPC, role, and image IDs as defaults. Deployments leaving these fields empty will now fail validation instead of sending invalid IDs to AWS.
+*   Added AWS virtual machine outcome blueprint. Creates a Linux machine with a public address, encrypted disk, and SSH access restricted to a specified range. No AWS resource ID is required; ACK references wire the resources.
+*   ECS stack now includes network configuration when rendering Fargate services.
+
+[full note](notes/krateo-aws-blueprint.md)
+
+---
+
 ### [krateo-blueprints/openstack-ironic-operator-kog 0.3.19](https://github.com/krateo-blueprints/openstack-ironic-operator-kog/releases/tag/0.3.19) — 2026-12-23
 
 *   Existing clusters require a one-time manual patch to the drain ClusterRole to allow draining workers running DaemonSet pods. See the troubleshooting documentation for instructions.

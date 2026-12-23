@@ -1,3 +1,26 @@
+## 0.5.2 — 2026-12-23
+
+## 0.5.2
+
+### Breaking
+
+*   EKS, ALB, and Autoscaling stacks no longer supply invented subnet, VPC, role, and image IDs as defaults. Deployments leaving these fields empty will now fail validation instead of sending invalid IDs to AWS.
+
+### New Features
+
+*   Added AWS virtual machine outcome blueprint. Creates a Linux machine with a public address, encrypted disk, and SSH access restricted to a specified range. No AWS resource ID is required; ACK references wire the resources.
+
+### Fixes
+
+*   ECS stack now includes network configuration when rendering Fargate services.
+*   Prevented CI values from leaking into stack and virtual-machine packages.
+*   Added minimum ACK EC2 controller version requirement for the virtual machine.
+*   Refuses ACK EC2 operator versions that would drop the machine's firewall due to Kubernetes securityGroupRefs handling on definitions older than 1.25.0.
+*   Pinned ECS stack example image to a specific version and digest.
+*   Reworded error messages across operator and definitions packages to clarify installation status and location.
+*   Updated virtual machine error messages to clarify configuration resets and range formatting.
+
+
 ## 0.5.1 — 2026-12-23
 
 ## Fixes

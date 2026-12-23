@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-openstack-blueprint 0.3.80](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.80) — 2026-12-23
+
+*   Roles granting `approve` on `openstacks` no longer approve the compute tier. Previous versions used a verb unknown to the contract. Grant `update` on `computetiers` in `approvals.openstack.krateo.io` instead.
+*   Conforms to blueprint contract v2.
+*   `blueprintContract` now includes capabilities and `ticketing.routing.queue`.
+
+[full note](notes/krateo-openstack-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-realm 0.30.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.30.0) — 2026-12-23
 
 *   **Second Factor Authentication:** Added `spec.secondFactor` to `OIDCConfig`. When enabled for specific groups, members must provide a code or security key at every sign-in. This feature is off by default and renders unchanged unless configured.

@@ -1,3 +1,19 @@
+## 0.3.80 — 2026-12-23
+
+### Breaking
+
+*   Roles granting `approve` on `openstacks` no longer approve the compute tier. Previous versions used a verb unknown to the contract. Grant `update` on `computetiers` in `approvals.openstack.krateo.io` instead.
+
+### Changes
+
+*   Conforms to blueprint contract v2.
+*   `blueprintContract` now includes capabilities and `ticketing.routing.queue`.
+*   Descriptor SSO addresses now reference the installation's Horizon and Keystone instead of `skyline.openstack.example.com`.
+*   Horizon raw settings validate as valid Python literals (`true`, `false`, `null`).
+*   `WEBSSO_USE_HTTP_REFERER` is disabled by default.
+*   `docs/log.md` is now rendered from `docs/log.d`.
+
+
 ## 0.3.79 — 2026-12-22
 
 ## Breaking

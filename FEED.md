@@ -1,3 +1,13 @@
+### [krateo-blueprints/keycloak-provider-kog 0.31.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.31.0) — 2026-12-23
+
+*   `KeycloakAuthenticationExecution` now enforces declared `spec.config` strictly. Hand-added config keys are removed and hand-changed values are reverted during update. Compare existing Custom Resources before upgrading.
+*   `KeycloakAuthenticationExecution` now applies changed config values; previously only missing config was detected.
+*   Secrets are excluded from `status.configValues`; names appear in `status.configNotCompared`.
+
+[full note](notes/keycloak-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/openstack-keystone-operator-kog 0.5.1](https://github.com/krateo-blueprints/openstack-keystone-operator-kog/releases/tag/0.5.1) — 2026-12-23
 
 - `values.schema.json` now declares all 11 kinds supported by the Composition CRD. Previously, four kinds were missing, including three for single sign-on. Server-side apply operations referencing these keys were refused.

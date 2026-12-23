@@ -1,3 +1,17 @@
+## 0.31.0 — 2026-12-23
+
+### Breaking
+
+*   `KeycloakAuthenticationExecution` now enforces declared `spec.config` strictly. Hand-added config keys are removed and hand-changed values are reverted during update. Compare existing Custom Resources before upgrading.
+
+### Changes
+
+*   `KeycloakAuthenticationExecution` now applies changed config values; previously only missing config was detected.
+*   Secrets are excluded from `status.configValues`; names appear in `status.configNotCompared`.
+*   `spec.waitFor` for sub-flows waits until completion based on status steps.
+*   Documentation updated regarding Secret change detection since `oasgen-provider` 0.65.0.
+
+
 ## 0.30.0 — 2026-12-22
 
 ### Features

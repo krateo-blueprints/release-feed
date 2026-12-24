@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-theme 0.3.0](https://github.com/krateo-blueprints/krateo-keycloak-theme/releases/tag/0.3.0) — 2026-12-24
+
+*   **Italian Localization:** Sign-in pages and email templates now support Italian alongside English.
+*   **Incomplete First Sign-in Message:** A plain sentence is displayed when a first sign-in through a provider cannot be completed. This message is available in both English and Italian.
+*   Added end-to-end tests for Italian browser configurations and invitation flows for users who have never signed in.
+
+[full note](notes/krateo-keycloak-theme.md)
+
+---
+
 ### [krateo-blueprints/keycloak-upstream-realm 0.3.0](https://github.com/krateo-blueprints/keycloak-upstream-realm/releases/tag/0.3.0) — 2026-12-24
 
 Users declared in the chart without credentials can now set their first password via the realm's "Forgot password?" page. This requires configuring `realm.smtp` and enabling `realm.resetPasswordAllowed`.

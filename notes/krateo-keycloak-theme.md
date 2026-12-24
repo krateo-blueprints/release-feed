@@ -1,3 +1,23 @@
+## 0.3.0 — 2026-12-24
+
+## 0.3.0
+
+### Features
+
+*   **Italian Localization:** Sign-in pages and email templates now support Italian alongside English.
+*   **Incomplete First Sign-in Message:** A plain sentence is displayed when a first sign-in through a provider cannot be completed. This message is available in both English and Italian.
+
+### Tests
+
+*   Added end-to-end tests for Italian browser configurations and invitation flows for users who have never signed in.
+*   Verified consistency of keys, placeholders, and apostrophes between languages.
+*   Added tests for one-time-code refusals and message types.
+
+### Documentation
+
+*   Updated documentation to reflect language support.
+
+
 ## 0.2.2 — 2026-12-23
 
 ## User Interface

@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.33.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.33.0) — 2026-12-24
+
+*   **Client Step-Up Authentication:** Confidential clients can now enforce a minimum sign-in level using `clients[].stepUp`. Setting `acr` to a value enables this restriction, adds a `KeycloakClientFlowBinding`, and disables device and CIBA sign-ins for the client. Set `acr: ""` to remove the minimum.
+*   **Provider Sign-Out:** Portal sign-out can now terminate the session at the identity provider. Enable this via `oidcConfig.providerSignOut.sessions` or `publicClients[].oidcConfig`. This feature requires `authn-crds` version 0.94.0 or later.
+Both options are disabled by default. When unset, the generated configuration remains compatible with version 0.32.0.
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/child-sso-federation 0.5.0](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.0) — 2026-12-24
 
 *   The realm apply job now validates the admin token early and fails clearly if it is missing. Previously, missing credentials could result in obscure errors later in the execution process.

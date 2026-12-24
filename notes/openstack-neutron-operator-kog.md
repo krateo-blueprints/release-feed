@@ -1,3 +1,23 @@
+## 0.6.0 — 2026-12-24
+
+### Breaking
+*   Tag values now reject `.`, `..`, `,`, `+`, `@`, and unescaped characters. Existing resources using these characters may fail validation on update.
+*   Admission refuses non-ID `resource_id` values and unsafe path segments.
+*   Chart configuration key `requestFieldMapping` is replaced by `fieldMapping`.
+
+### New Features
+*   Added `NeutronTag` kind. Manages exactly one tag on a Neutron resource using single-tag endpoints, leaving other tags untouched.
+
+### Bug Fixes
+*   Fixed deletion hangs when underlying Neutron resources are already gone. Neutron returns 500 instead of 404 for tags on deleted resources; the operator now observes via filtered list to avoid errors and complete finalization.
+*   Fixed CI crashes when observing body-less responses (204) from Neutron single-tag GET endpoints.
+
+### Changes
+*   Updated examples and documentation to version 0.6.0.
+*   Test harnesses now wait for Configuration CRDs before applying to prevent race conditions.
+*   Test stand-ins now simulate Neutron 500 errors on deleted resources to verify operator behavior.
+
+
 ## 0.5.0 — 2026-12-23
 
 # 0.5.0

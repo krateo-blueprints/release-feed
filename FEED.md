@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-neutron-operator-kog 0.6.0](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.6.0) — 2026-12-24
+
+*   Tag values now reject `.`, `..`, `,`, `+`, `@`, and unescaped characters. Existing resources using these characters may fail validation on update.
+*   Admission refuses non-ID `resource_id` values and unsafe path segments.
+*   Chart configuration key `requestFieldMapping` is replaced by `fieldMapping`.
+
+[full note](notes/openstack-neutron-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-blueprint 0.18.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.18.0) — 2026-12-24
 
 Keycloak now supports trusting private certificate authorities for connections it initiates, such as those to mail servers, LDAP providers, or external sign-in providers.

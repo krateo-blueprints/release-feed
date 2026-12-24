@@ -1,3 +1,22 @@
+## 0.18.0 — 2026-12-24
+
+## Private Certificate Authorities for Outgoing Connections
+
+Keycloak now supports trusting private certificate authorities for connections it initiates, such as those to mail servers, LDAP providers, or external sign-in providers.
+
+Configure this via `keycloak.truststores`. The default is an empty list (`[]`), ensuring existing deployments remain unaffected.
+
+*   Each entry requires a unique name and exactly one source: either a ConfigMap or a Secret.
+*   Validation rejects conflicting sources, repeated names, or volume names incompatible with the pod.
+*   Entries are rendered into `spec.truststores` of the Keycloak Custom Resource.
+
+### Documentation and Verification
+
+*   `README.md` details behavior when a truststore source is missing or changed, and what persists after Composition deletion.
+*   `docs/configuration.md` updated with usage examples.
+*   A new check script, `hack/check-truststores.py`, validates truststore configurations.
+
+
 ## 0.16.0 — 2026-12-23
 
 ## Changes

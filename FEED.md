@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-blueprint 0.18.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.18.0) — 2026-12-24
+
+Keycloak now supports trusting private certificate authorities for connections it initiates, such as those to mail servers, LDAP providers, or external sign-in providers.
+Configure this via `keycloak.truststores`. The default is an empty list (`[]`), ensuring existing deployments remain unaffected.
+*   Each entry requires a unique name and exactly one source: either a ConfigMap or a Secret.
+
+[full note](notes/krateo-keycloak-blueprint.md)
+
+---
+
 ### [krateo-blueprints/openstack-cinder-provider-kog 0.2.0](https://github.com/krateo-blueprints/openstack-cinder-provider-kog/releases/tag/0.2.0) — 2026-12-24
 
 *   Added `VolumeMetadataItem` kind. This resource manages a single metadata key on a Cinder volume without overwriting other existing keys on the target volume.

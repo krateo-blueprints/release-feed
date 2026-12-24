@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.33.1](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.33.1) — 2026-12-24
+
+Added `deletionPolicy` support for `groupsClient` and `identityLifecycle`. Accepts `""` (default), `orphan`, or `delete`. When set to `delete`, disabling the client in chart values removes the corresponding client from Keycloak. Unset values retain previous behavior.
+*   Extended end-to-end tests to verify account handling when the same user signs in via both OIDC and SAML providers.
+*   Added validation for outgoing mail configurations using SMTP authentication over STARTTLS and implicit TLS.
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/keycloak-provider-kog 0.33.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.33.0) — 2026-12-24
 
 This release adds optional support for Keycloak servers reached over HTTPS using a private certificate authority. Both new configuration options are off by default; existing deployments without these settings render identically to 0.32.1.

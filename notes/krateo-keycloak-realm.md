@@ -1,3 +1,16 @@
+## 0.33.1 — 2026-12-24
+
+### Configuration
+
+Added `deletionPolicy` support for `groupsClient` and `identityLifecycle`. Accepts `""` (default), `orphan`, or `delete`. When set to `delete`, disabling the client in chart values removes the corresponding client from Keycloak. Unset values retain previous behavior.
+
+### Testing and Workflows
+
+*   Extended end-to-end tests to verify account handling when the same user signs in via both OIDC and SAML providers.
+*   Added validation for outgoing mail configurations using SMTP authentication over STARTTLS and implicit TLS.
+*   Fixed Helm version specification in CI workflows.
+
+
 ## 0.33.0 — 2026-12-24
 
 ### New Features

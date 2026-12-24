@@ -1,3 +1,12 @@
+### [krateo-blueprints/keycloak-provider-kog 0.32.1](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.32.1) — 2026-12-24
+
+- Declared the `reason` status field on `KeycloakAuthenticationExecution`.
+This change is preparatory for a future version. Nothing in this release writes to the field, and there is no change in runtime behavior.
+
+[full note](notes/keycloak-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-private-ca 0.2.0](https://github.com/krateo-blueprints/krateo-private-ca/releases/tag/0.2.0) — 2026-12-24
 
 The chart now supports publishing the public CA certificate (`tls.crt`) as a Kubernetes Secret. This enables integration with software that requires CA trust anchors in Secret format rather than ConfigMap.

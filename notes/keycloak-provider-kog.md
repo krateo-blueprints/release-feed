@@ -1,3 +1,11 @@
+## 0.32.1 — 2026-12-24
+
+### Added
+- Declared the `reason` status field on `KeycloakAuthenticationExecution`.
+
+This change is preparatory for a future version. Nothing in this release writes to the field, and there is no change in runtime behavior.
+
+
 ## 0.32.0 — 2026-12-24
 
 ## New Features

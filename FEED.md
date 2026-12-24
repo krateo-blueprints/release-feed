@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-cinder-provider-kog 0.2.0](https://github.com/krateo-blueprints/openstack-cinder-provider-kog/releases/tag/0.2.0) — 2026-12-24
+
+*   Added `VolumeMetadataItem` kind. This resource manages a single metadata key on a Cinder volume without overwriting other existing keys on the target volume.
+*   Preflight checks now use the shared reference check workflow (v3.13.0), improving validation of image references written as split keys, bare Docker Hub names, or digests.
+*   CODEOWNERS updated to reference the maintainers team instead of individual logins.
+
+[full note](notes/openstack-cinder-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/openstack-ironic-operator-kog 0.3.20](https://github.com/krateo-blueprints/openstack-ironic-operator-kog/releases/tag/0.3.20) — 2026-12-24
 
 - **baremetal-host 0.8.3**: The default `lifecycleApiVersion` has moved to `v0-8-3`. Users must register `baremetal-host 0.8.3` before previous versions.

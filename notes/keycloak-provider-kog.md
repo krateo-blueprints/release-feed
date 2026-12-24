@@ -1,3 +1,12 @@
+## 0.28.1 — 2026-12-24
+
+## Changes
+
+- `KeycloakAuthenticationExecution` assets and templates now declare status fields for version 0.31.0.
+- E2E tests updated to verify rivals are removed from the API server before deletion, addressing stale cluster-wide lists in snowplow.
+- Documentation updated to reflect required binding steps after restart when handling deleted rivals.
+
+
 ## 0.31.0 — 2026-12-23
 
 ### Breaking

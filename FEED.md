@@ -1,3 +1,13 @@
+### [krateo-blueprints/keycloak-provider-kog 0.28.1](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.28.1) — 2026-12-24
+
+- `KeycloakAuthenticationExecution` assets and templates now declare status fields for version 0.31.0.
+- E2E tests updated to verify rivals are removed from the API server before deletion, addressing stale cluster-wide lists in snowplow.
+- Documentation updated to reflect required binding steps after restart when handling deleted rivals.
+
+[full note](notes/keycloak-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-theme 0.3.0](https://github.com/krateo-blueprints/krateo-keycloak-theme/releases/tag/0.3.0) — 2026-12-24
 
 *   **Italian Localization:** Sign-in pages and email templates now support Italian alongside English.

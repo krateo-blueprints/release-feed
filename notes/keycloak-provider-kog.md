@@ -1,3 +1,18 @@
+## 0.32.0 — 2026-12-24
+
+## New Features
+
+*   `KeycloakUserGroupMembership` resources can now bind to an account using `spec.accountId` instead of `spec.username`. Exactly one of these fields must be set. Binding by ID persists through account renames; `status.username` reflects the current account name. Existing resources using `username` continue to behave as before.
+*   `KeycloakRealm` resources support `spec.supportedLocales` to manage sign-in page languages. The list is compared as a set. If omitted, the realm retains its existing configuration.
+*   `KeycloakAuthenticationExecution` status fields declared to match version 0.31.0.
+
+## Tests and Documentation
+
+*   Step-up e2e tests updated to handle stale lists after deletion events.
+*   Documentation updated in `docs/api.md`, `docs/usage.md`, and `README.md`.
+*   Helm charts and workflows updated to support new membership and realm features.
+
+
 ## 0.28.1 — 2026-12-24
 
 ## Changes

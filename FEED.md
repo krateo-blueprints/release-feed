@@ -1,3 +1,13 @@
+### [krateo-blueprints/keycloak-provider-kog 0.32.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.32.0) — 2026-12-24
+
+*   `KeycloakUserGroupMembership` resources can now bind to an account using `spec.accountId` instead of `spec.username`. Exactly one of these fields must be set. Binding by ID persists through account renames; `status.username` reflects the current account name. Existing resources using `username` continue to behave as before.
+*   `KeycloakRealm` resources support `spec.supportedLocales` to manage sign-in page languages. The list is compared as a set. If omitted, the realm retains its existing configuration.
+*   `KeycloakAuthenticationExecution` status fields declared to match version 0.31.0.
+
+[full note](notes/keycloak-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-openstack-blueprint 0.3.82](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.82) — 2026-12-24
 
 *   **Ceilometer:** Fixes VM measurement capabilities. The Ceilometer image is now built with the Python libvirt module and correctly referenced for execution.

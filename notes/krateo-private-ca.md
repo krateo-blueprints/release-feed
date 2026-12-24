@@ -1,0 +1,30 @@
+## 0.2.0 — 2026-12-24
+
+## 0.2.0
+
+## Optional CA Certificate Secret
+
+The chart now supports publishing the public CA certificate (`tls.crt`) as a Kubernetes Secret. This enables integration with software that requires CA trust anchors in Secret format rather than ConfigMap.
+
+Enable this via the new `bundle.secret` values block. When enabled, the chart renders a second Bundle targeting a Secret. The default ConfigMap Bundle remains unchanged.
+
+### Configuration
+
+Set `bundle.secret.enabled` to `true`. You must provide:
+*   `name`: Unique Secret name.
+*   `key`: The key within the Secret.
+*   `namespaces`: List of target namespaces.
+
+### Validation Rules
+
+Rendering fails if:
+*   `name` is missing.
+*   `name` matches `ca.name`, `bundle.name`, or the bootstrap Issuer name.
+*   `namespaces` is empty.
+*   `namespaces` includes the release namespace.
+
+### Scripts
+
+Added `hack/check-bundle-secret.py` for linting and `hack/live-proof-bundle-secret.sh` for live validation.
+
+

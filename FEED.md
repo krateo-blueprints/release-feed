@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-private-ca 0.2.0](https://github.com/krateo-blueprints/krateo-private-ca/releases/tag/0.2.0) — 2026-12-24
+
+The chart now supports publishing the public CA certificate (`tls.crt`) as a Kubernetes Secret. This enables integration with software that requires CA trust anchors in Secret format rather than ConfigMap.
+Enable this via the new `bundle.secret` values block. When enabled, the chart renders a second Bundle targeting a Secret. The default ConfigMap Bundle remains unchanged.
+Set `bundle.secret.enabled` to `true`. You must provide:
+
+[full note](notes/krateo-private-ca.md)
+
+---
+
 ### [krateo-blueprints/openstack-neutron-operator-kog 0.6.0](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.6.0) — 2026-12-24
 
 *   Tag values now reject `.`, `..`, `,`, `+`, `@`, and unescaped characters. Existing resources using these characters may fail validation on update.

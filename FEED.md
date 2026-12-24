@@ -1,3 +1,11 @@
+### [krateo-blueprints/marketplace 0.2.1](https://github.com/krateo-blueprints/marketplace/releases/tag/0.2.1) — 2026-12-24
+
+- Updated AWS catalogue to version 0.6.0.
+
+[full note](notes/marketplace.md)
+
+---
+
 ### [krateo-blueprints/keycloak-provider-kog 0.28.1](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.28.1) — 2026-12-24
 
 - `KeycloakAuthenticationExecution` assets and templates now declare status fields for version 0.31.0.

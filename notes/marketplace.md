@@ -1,3 +1,8 @@
+## 0.2.1 — 2026-12-24
+
+- Updated AWS catalogue to version 0.6.0.
+
+
 ## 0.2.0 — 2026-12-23
 
 ## Changes

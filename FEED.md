@@ -1,3 +1,13 @@
+### [krateo-blueprints/arubacloud-provider-kog 0.8.0](https://github.com/krateo-blueprints/arubacloud-provider-kog/releases/tag/0.8.0) — 2026-12-24
+
+- Minimum `oasgen-provider` version raised to 1.16.0 (previously 0.52.0).
+- Scripts no longer support `CLUSTER_PROVIDER=gke`. Use `kind` or `existing`.
+- `AlertRule` configurations cannot set `serviceTypology` or `serviceName` in `findby` parameters.
+
+[full note](notes/arubacloud-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-realm 0.33.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.33.0) — 2026-12-24
 
 *   **Client Step-Up Authentication:** Confidential clients can now enforce a minimum sign-in level using `clients[].stepUp`. Setting `acr` to a value enables this restriction, adds a `KeycloakClientFlowBinding`, and disables device and CIBA sign-ins for the client. Set `acr: ""` to remove the minimum.

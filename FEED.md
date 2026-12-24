@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.172](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.172) — 2026-12-24
+
+*   `trial-reaper`: `blockOverLimit` and `tearDownExpired` configuration values must be booleans; string values are refused.
+*   `break-glass`: Authentication Role in the credentials namespace no longer includes `delete` permission (get/create only).
+*   `child-agent-gateway`: Database tool access restricted to administrator groups.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-realm 0.33.1](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.33.1) — 2026-12-24
 
 Added `deletionPolicy` support for `groupsClient` and `identityLifecycle`. Accepts `""` (default), `orphan`, or `delete`. When set to `delete`, disabling the client in chart values removes the corresponding client from Keycloak. Unset values retain previous behavior.

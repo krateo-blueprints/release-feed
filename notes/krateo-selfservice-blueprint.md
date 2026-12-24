@@ -1,3 +1,24 @@
+## 0.2.172 — 2026-12-24
+
+### Breaking
+*   `trial-reaper`: `blockOverLimit` and `tearDownExpired` configuration values must be booleans; string values are refused.
+*   `break-glass`: Authentication Role in the credentials namespace no longer includes `delete` permission (get/create only).
+*   `child-agent-gateway`: Database tool access restricted to administrator groups.
+
+### Changes
+*   `trial-reaper`: Credit notices at 80% and 100% USD usage operate independently of blocking.
+*   `blueprint-rollout`: Install decisions require second factor; approval level keys exposed in read-only settings.
+*   `clean-up-check`: New check reports policies missing their schedule.
+*   `backup-copier`/`restore-check`: Retry store refusals for 15 seconds; added network rules for Keycloak copy.
+*   `user-layouts`: Layout access creation and removal separated by policy.
+*   `llm key`: Permissions added for outside models/speech; namespace UID included in metadata.
+*   `child platform`: Platform key names StorageClass for new volumes; network rules for assistants.
+*   `tenant-onboarding`: Owner's name on namespace managed strictly by onboarding policy.
+*   `CI`: Workflow concurrency cancels older PR runs on new push.
+*   `docs`: Corrections on kind/install steps, etcd backup, and plain wording for restore/break-glass.
+*   Pinned `core-provider` to 2.13.187.
+
+
 ## 0.2.171 — 2026-12-23
 
 ### Breaking

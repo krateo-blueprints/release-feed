@@ -1,3 +1,12 @@
+### [krateo-blueprints/openstack-ironic-operator-kog 0.3.21](https://github.com/krateo-blueprints/openstack-ironic-operator-kog/releases/tag/0.3.21) — 2026-12-24
+
+- Clusters built before `kubernetes-cluster` chart version 0.17.13 require a one-time RBAC update. The drain identity must be granted `delete` permissions on nodes. Refer to `docs/KUBERNETES-CLUSTER.md` for the role fix.
+- Removed workers now have their Kubernetes Node objects deleted automatically after undeployment. Previously, surviving Node objects caused re-added workers to re-register as Ready but SchedulingDisabled. A new Job (`delete-node-<cluster>-<node>`) handles cleanup once the BaremetalNode reports `available`.
+
+[full note](notes/openstack-ironic-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-theme 0.3.1](https://github.com/krateo-blueprints/krateo-keycloak-theme/releases/tag/0.3.1) — 2026-12-24
 
 - **Authenticator set-up page:** Spacing is tighter to fit small windows. In a 520-pixel wide window, the button ends at 778 pixels or less (previously 846 pixels) in English and Italian. The QR code stays 160 pixels.

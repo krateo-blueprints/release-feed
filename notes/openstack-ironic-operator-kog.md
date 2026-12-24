@@ -1,3 +1,14 @@
+## 0.3.21 — 2026-12-24
+
+### Breaking
+
+- Clusters built before `kubernetes-cluster` chart version 0.17.13 require a one-time RBAC update. The drain identity must be granted `delete` permissions on nodes. Refer to `docs/KUBERNETES-CLUSTER.md` for the role fix.
+
+### Fixes
+
+- Removed workers now have their Kubernetes Node objects deleted automatically after undeployment. Previously, surviving Node objects caused re-added workers to re-register as Ready but SchedulingDisabled. A new Job (`delete-node-<cluster>-<node>`) handles cleanup once the BaremetalNode reports `available`.
+
+
 ## 0.3.20 — 2026-12-24
 
 ### Breaking

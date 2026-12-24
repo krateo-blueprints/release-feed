@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-openstack-blueprint 0.3.82](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.82) — 2026-12-24
+
+*   **Ceilometer:** Fixes VM measurement capabilities. The Ceilometer image is now built with the Python libvirt module and correctly referenced for execution.
+*   **OpenStack Composition:** Status updates now include the name of the associated help desk queue.
+*   **CI:** Superseded pull request runs are automatically cancelled to reduce queue congestion.
+
+[full note](notes/krateo-openstack-blueprint.md)
+
+---
+
 ### [krateo-blueprints/marketplace 0.2.1](https://github.com/krateo-blueprints/marketplace/releases/tag/0.2.1) — 2026-12-24
 
 - Updated AWS catalogue to version 0.6.0.

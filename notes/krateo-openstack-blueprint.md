@@ -1,3 +1,13 @@
+## 0.3.82 — 2026-12-24
+
+### Changes
+
+*   **Ceilometer:** Fixes VM measurement capabilities. The Ceilometer image is now built with the Python libvirt module and correctly referenced for execution.
+*   **OpenStack Composition:** Status updates now include the name of the associated help desk queue.
+*   **CI:** Superseded pull request runs are automatically cancelled to reduce queue congestion.
+*   **Documentation:** Change log documentation (`docs/log.md`) is now rendered from source files in `docs/log.d`.
+
+
 ## 0.3.81 — 2026-12-23
 
 ### Fixes

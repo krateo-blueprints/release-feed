@@ -1,3 +1,13 @@
+### [krateo-blueprints/child-sso-federation 0.5.0](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.0) — 2026-12-24
+
+*   The realm apply job now validates the admin token early and fails clearly if it is missing. Previously, missing credentials could result in obscure errors later in the execution process.
+*   Introduced `realm-gate.sh` to perform preflight checks before applying realm configurations.
+*   Updated Helm templates, `values.yaml`, and `values.schema.json` to support the new validation logic.
+
+[full note](notes/child-sso-federation.md)
+
+---
+
 ### [krateo-blueprints/krateo-auth-blueprint 0.1.8](https://github.com/krateo-blueprints/krateo-auth-blueprint/releases/tag/0.1.8) — 2026-12-24
 
 *   Corrected Keycloak example client redirect URIs to match `authn.redirectURI`. Sign-in with example values was previously refused due to a mismatch between `/auth/oidc` and `/auth?kind=oidc`.

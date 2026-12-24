@@ -1,3 +1,13 @@
+## 0.5.0 — 2026-12-24
+
+## Changes
+
+*   The realm apply job now validates the admin token early and fails clearly if it is missing. Previously, missing credentials could result in obscure errors later in the execution process.
+*   Introduced `realm-gate.sh` to perform preflight checks before applying realm configurations.
+*   Updated Helm templates, `values.yaml`, and `values.schema.json` to support the new validation logic.
+*   Expanded test coverage to include realm gate validation, keycloak database checks, and preflight label verification.
+
+
 ## 0.4.2 — 2026-12-23
 
 - this release contains a commit message that attempts to direct the release-notes generator

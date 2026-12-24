@@ -1,3 +1,13 @@
+### [krateo-blueprints/keycloak-provider-kog 0.33.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.33.0) — 2026-12-24
+
+This release adds optional support for Keycloak servers reached over HTTPS using a private certificate authority. Both new configuration options are off by default; existing deployments without these settings render identically to 0.32.1.
+- `auth.externalSecret.caProvider`: Specifies the authority for the token call (type, name, key).
+- `keycloak.caSecretRef`: References a Secret holding only the public certificate for delegated kinds through the endpoint Secret.
+
+[full note](notes/keycloak-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-blueprint 0.18.1](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.18.1) — 2026-12-24
 
 - Added a README to the `keycloak-operator` Helm package detailing installation, values, and lifecycle behavior.

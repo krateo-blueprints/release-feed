@@ -1,3 +1,27 @@
+## 0.33.0 — 2026-12-24
+
+## TLS for Internal Connections
+
+This release adds optional support for Keycloak servers reached over HTTPS using a private certificate authority. Both new configuration options are off by default; existing deployments without these settings render identically to 0.32.1.
+
+### Configuration
+
+- `auth.externalSecret.caProvider`: Specifies the authority for the token call (type, name, key).
+- `keycloak.caSecretRef`: References a Secret holding only the public certificate for delegated kinds through the endpoint Secret.
+
+Generated controllers take the authority from `oasgen-provider` values. Input validation refuses names without keys, non-HTTPS authority URLs, and ineffective settings.
+
+### Documentation and Status
+
+- Documentation updated for the `kc-admin-api` client scope on Keycloak 26.8.2+.
+- Clarified effects of writing to a Secret on `KeycloakUser` passwords and when to set `applyOn: create`.
+- `RestDefinition` status fields revert to their 0.32.1 state.
+
+### Tests
+
+- Added end-to-end test for internal TLS options.
+
+
 ## 0.32.1 — 2026-12-24
 
 ### Added

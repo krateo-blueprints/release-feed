@@ -1,3 +1,12 @@
+### [krateo-blueprints/child-sso-federation 0.5.1](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.1) — 2026-12-24
+
+- Added a preflight check to compare the configured database image with the database that is already running.
+- Centralized the database image value across test scripts, CI workflows, and documentation.
+
+[full note](notes/child-sso-federation.md)
+
+---
+
 ### [krateo-blueprints/keycloak-provider-kog 0.32.1](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.32.1) — 2026-12-24
 
 - Declared the `reason` status field on `KeycloakAuthenticationExecution`.

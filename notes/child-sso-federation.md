@@ -1,3 +1,14 @@
+## 0.5.1 — 2026-12-24
+
+## 0.5.1
+
+### Added
+- Added a preflight check to compare the configured database image with the database that is already running.
+
+### Changed
+- Centralized the database image value across test scripts, CI workflows, and documentation.
+
+
 ## 0.5.0 — 2026-12-24
 
 ## Changes

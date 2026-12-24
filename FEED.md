@@ -1,3 +1,13 @@
+### [krateo-blueprints/azuredevops-provider-kog 0.33.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.33.0) — 2026-12-24
+
+*   **Dependency Floors:** Minimum versions for `oasgen-provider` and `oasgen-provider-crds` increased from `1.16.0` to `1.21.0`.
+*   **Upgrade Order:** You must upgrade `oasgen-provider-crds`, then `oasgen-provider`, then this chart.
+*   **Downgrade:** Reverting to an older `oasgen-provider` requires downgrading this chart to 0.32.0 first.
+
+[full note](notes/azuredevops-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-realm 0.31.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.31.0) — 2026-12-23
 
 *   Added three opt-in settings for outside identity providers, all off by default:

@@ -1,3 +1,17 @@
+## 0.33.0 — 2026-12-24
+
+### Breaking
+
+*   **Dependency Floors:** Minimum versions for `oasgen-provider` and `oasgen-provider-crds` increased from `1.16.0` to `1.21.0`.
+*   **Upgrade Order:** You must upgrade `oasgen-provider-crds`, then `oasgen-provider`, then this chart.
+*   **Downgrade:** Reverting to an older `oasgen-provider` requires downgrading this chart to 0.32.0 first.
+
+### Fixes and Changes
+
+*   **TeamProject Updates:** Unchanged `name` fields are now omitted from PATCH requests. Azure DevOps no longer interprets unchanged names as rename operations.
+*   **Identity Preservation:** Prevents a failed TeamProject rename from creating a second project. Previously, a pending update could overwrite the identity in status, leading to duplication (oasgen-provider#506).
+
+
 ## 0.32.0 — 2026-12-22
 
 ## Breaking

@@ -1,3 +1,13 @@
+### [krateo-blueprints/keycloak-upstream-realm 0.3.0](https://github.com/krateo-blueprints/keycloak-upstream-realm/releases/tag/0.3.0) — 2026-12-24
+
+Users declared in the chart without credentials can now set their first password via the realm's "Forgot password?" page. This requires configuring `realm.smtp` and enabling `realm.resetPasswordAllowed`.
+- Added `realm.smtp` and `realm.resetPasswordAllowed` fields to `values.yaml`.
+- Added validation checks for SMTP configuration (host, from address) and token login requirements.
+
+[full note](notes/keycloak-upstream-realm.md)
+
+---
+
 ### [krateo-blueprints/azuredevops-provider-kog 0.33.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.33.0) — 2026-12-24
 
 *   **Dependency Floors:** Minimum versions for `oasgen-provider` and `oasgen-provider-crds` increased from `1.16.0` to `1.21.0`.

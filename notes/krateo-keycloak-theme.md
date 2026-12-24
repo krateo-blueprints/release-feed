@@ -1,3 +1,15 @@
+## 0.3.1 — 2026-12-24
+
+### UI Improvements
+
+- **Authenticator set-up page:** Spacing is tighter to fit small windows. In a 520-pixel wide window, the button ends at 778 pixels or less (previously 846 pixels) in English and Italian. The QR code stays 160 pixels.
+
+### Tests and Maintenance
+
+- Added end-to-end test to verify QR code readability and layout.
+- Updated documentation and dependencies.
+
+
 ## 0.3.0 — 2026-12-24
 
 ## 0.3.0

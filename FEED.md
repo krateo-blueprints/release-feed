@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-theme 0.3.1](https://github.com/krateo-blueprints/krateo-keycloak-theme/releases/tag/0.3.1) — 2026-12-24
+
+- **Authenticator set-up page:** Spacing is tighter to fit small windows. In a 520-pixel wide window, the button ends at 778 pixels or less (previously 846 pixels) in English and Italian. The QR code stays 160 pixels.
+- Added end-to-end test to verify QR code readability and layout.
+- Updated documentation and dependencies.
+
+[full note](notes/krateo-keycloak-theme.md)
+
+---
+
 ### [krateo-blueprints/child-sso-federation 0.5.1](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.1) — 2026-12-24
 
 - Added a preflight check to compare the configured database image with the database that is already running.

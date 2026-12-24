@@ -1,3 +1,13 @@
+## 0.18.1 — 2026-12-24
+
+## 0.18.1
+
+### Documentation
+- Added a README to the `keycloak-operator` Helm package detailing installation, values, and lifecycle behavior.
+- The operator chart grants rights only within the installation namespace.
+- Uninstalling the chart preserves the four CRDs and all Keycloak objects.
+
+
 ## 0.18.0 — 2026-12-24
 
 ## Private Certificate Authorities for Outgoing Connections

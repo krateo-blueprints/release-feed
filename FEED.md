@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-blueprint 0.18.1](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.18.1) — 2026-12-24
+
+- Added a README to the `keycloak-operator` Helm package detailing installation, values, and lifecycle behavior.
+- The operator chart grants rights only within the installation namespace.
+- Uninstalling the chart preserves the four CRDs and all Keycloak objects.
+
+[full note](notes/krateo-keycloak-blueprint.md)
+
+---
+
 ### [krateo-blueprints/openstack-ironic-operator-kog 0.3.21](https://github.com/krateo-blueprints/openstack-ironic-operator-kog/releases/tag/0.3.21) — 2026-12-24
 
 - Clusters built before `kubernetes-cluster` chart version 0.17.13 require a one-time RBAC update. The drain identity must be granted `delete` permissions on nodes. Refer to `docs/KUBERNETES-CLUSTER.md` for the role fix.

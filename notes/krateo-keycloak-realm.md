@@ -1,3 +1,23 @@
+## 0.32.0 — 2026-12-24
+
+### Breaking
+
+- `identityProviders[]` entries must now specify first sign-in behavior via `existingAccounts: refuse` or `firstBrokerLoginFlowAlias`. Rendering fails if neither is provided.
+- Using `secondFactor.enabled` together with `secondFactor.upstreams` is refused at render in this version.
+
+### Features
+
+- **Events Reader Client:** A new client (`eventsReaderClient`) is available for identity-lifecycle to read identity provider events. It is off by default and includes its own deletion policy. Ten new types are added to the default `realm.events.types` list.
+- **Internationalization:** Support for multiple languages on sign-in pages and emails is available via `realm.internationalization` and `graphics.displayNameKey`. Both are unset by default. This feature requires `keycloak-config-kog` 0.32.0 or later.
+
+### Tests and Workflow
+
+- Added `e2e-languages` test suite.
+- The `existing-accounts` test now reads every saved event.
+- The release workflow rejects charts containing placeholder provider versions.
+- `e2e-second-factor` workflows updated to verify sign-in steps during provider upgrades and downgrades.
+
+
 ## 0.31.0 — 2026-12-23
 
 ### Configuration

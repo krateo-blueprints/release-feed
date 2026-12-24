@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.32.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.32.0) — 2026-12-24
+
+- `identityProviders[]` entries must now specify first sign-in behavior via `existingAccounts: refuse` or `firstBrokerLoginFlowAlias`. Rendering fails if neither is provided.
+- Using `secondFactor.enabled` together with `secondFactor.upstreams` is refused at render in this version.
+- **Events Reader Client:** A new client (`eventsReaderClient`) is available for identity-lifecycle to read identity provider events. It is off by default and includes its own deletion policy. Ten new types are added to the default `realm.events.types` list.
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/keycloak-provider-kog 0.32.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.32.0) — 2026-12-24
 
 *   `KeycloakUserGroupMembership` resources can now bind to an account using `spec.accountId` instead of `spec.username`. Exactly one of these fields must be set. Binding by ID persists through account renames; `status.username` reflects the current account name. Existing resources using `username` continue to behave as before.

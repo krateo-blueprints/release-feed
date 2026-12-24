@@ -1,3 +1,19 @@
+## 0.3.20 — 2026-12-24
+
+### Breaking
+- **baremetal-host 0.8.3**: The default `lifecycleApiVersion` has moved to `v0-8-3`. Users must register `baremetal-host 0.8.3` before previous versions.
+
+### Changes
+- Updated `baremetal-host` to 0.8.3 and `kubernetes-cluster` to 0.17.12; error messages reworded in both charts.
+- CI GitHub Actions are now SHA-pinned with version comments.
+- `measure-serving-window.py` default watch time now derives from the core-provider version (300s + grace window) rather than a fixed 300s.
+
+### Fixes
+- Validation screens (`check-undeploy-blocked-marker`, `check-screens-are-wired`, `check-properties-fixture`) now include self-tests and correct exit codes to prevent false positives.
+- Unsorted filesystem listings in validation scripts are now explicitly classified or sorted to ensure deterministic output.
+- Validation screen guards now fail with named arms instead of generic tracebacks when conditions are not met.
+
+
 ## 0.3.19 — 2026-12-23
 
 ### Breaking

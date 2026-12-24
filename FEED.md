@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-ironic-operator-kog 0.3.20](https://github.com/krateo-blueprints/openstack-ironic-operator-kog/releases/tag/0.3.20) — 2026-12-24
+
+- **baremetal-host 0.8.3**: The default `lifecycleApiVersion` has moved to `v0-8-3`. Users must register `baremetal-host 0.8.3` before previous versions.
+- Updated `baremetal-host` to 0.8.3 and `kubernetes-cluster` to 0.17.12; error messages reworded in both charts.
+- CI GitHub Actions are now SHA-pinned with version comments.
+
+[full note](notes/openstack-ironic-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/arubacloud-provider-kog 0.8.0](https://github.com/krateo-blueprints/arubacloud-provider-kog/releases/tag/0.8.0) — 2026-12-24
 
 - Minimum `oasgen-provider` version raised to 1.16.0 (previously 0.52.0).

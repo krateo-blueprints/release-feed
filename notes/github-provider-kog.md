@@ -1,3 +1,18 @@
+## 0.27.1 — 2026-12-25
+
+### Documentation
+
+*   Added README files to both published packages covering prerequisites, installation, removal, and resources remaining after uninstallation.
+*   Corrected documentation regarding `RepoContent` deletion: it is not supported on GitHub up to `oasgen-provider` 1.22.0. Uninstalling while resources exist requires reinstalling the package to complete cleanup.
+*   Documented that refused custom property changes result in `Ready=True` and `Synced=False`.
+*   Updated the usage guide to remove promises regarding per-verb match keys for `oasgen-provider` 1.12.0.
+*   Replaced internal cluster and tenant names with role descriptions in documentation and comments.
+
+### CI
+
+*   Bumped the `krateo-platformops-dotgithub` group workflows to 3.10.8.
+
+
 ## 0.27.0 — 2026-12-22
 
 ### Breaking

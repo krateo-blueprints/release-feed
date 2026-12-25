@@ -1,3 +1,13 @@
+### [krateo-blueprints/github-provider-kog 0.27.1](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.27.1) — 2026-12-25
+
+*   Added README files to both published packages covering prerequisites, installation, removal, and resources remaining after uninstallation.
+*   Corrected documentation regarding `RepoContent` deletion: it is not supported on GitHub up to `oasgen-provider` 1.22.0. Uninstalling while resources exist requires reinstalling the package to complete cleanup.
+*   Documented that refused custom property changes result in `Ready=True` and `Synced=False`.
+
+[full note](notes/github-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/cloudnative-pg-blueprint 0.30.0](https://github.com/krateo-blueprints/cloudnative-pg-blueprint/releases/tag/0.30.0) — 2026-12-25
 
 *   Initial public release of the blueprint.

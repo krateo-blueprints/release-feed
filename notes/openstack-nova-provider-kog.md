@@ -1,3 +1,17 @@
+## 0.1.17 — 2026-12-25
+
+### Fixes
+
+- Editing `server_id` or `volumeId` on a volume attachment now fails admission. Previously, these edits caused the controller to create a second attachment instead of updating the existing one.
+- The chart now declares `202 Accepted` as a success code for the server create verb, matching Nova's actual response.
+
+### Infrastructure
+
+- Smoke tests now run against oasgen 1.18.0 to match the live platform.
+- CI dependencies updated: `release-oci` to 3.10.6, `pinned-uses` to 1.15.2, `repository-standard` to 1.15.2.
+- Documentation install commands and error messages updated.
+
+
 ## 0.1.16 — 2026-12-22
 
 ### CI and Validation

@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-nova-provider-kog 0.1.17](https://github.com/krateo-blueprints/openstack-nova-provider-kog/releases/tag/0.1.17) — 2026-12-25
+
+- Editing `server_id` or `volumeId` on a volume attachment now fails admission. Previously, these edits caused the controller to create a second attachment instead of updating the existing one.
+- The chart now declares `202 Accepted` as a success code for the server create verb, matching Nova's actual response.
+- Smoke tests now run against oasgen 1.18.0 to match the live platform.
+
+[full note](notes/openstack-nova-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/child-sso-federation 0.5.2](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.2) — 2026-12-25
 
 *   The preflight Job no longer writes Keycloak objects.

@@ -1,3 +1,11 @@
+### [krateo-blueprints/azuredevops-provider-kog 0.34.1](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.34.1) — 2026-12-25
+
+- Documentation updates name remaining digest-key Secrets and cleanup commands, specify configuration namespaces, and record installation check load measurements.
+
+[full note](notes/azuredevops-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/child-sso-federation 0.5.4](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.4) — 2026-12-25
 
 - Added a policy to write the project binding of every tenant namespace. This feature is disabled by default.

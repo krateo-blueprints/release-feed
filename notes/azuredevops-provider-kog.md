@@ -1,3 +1,10 @@
+## 0.34.1 — 2026-12-25
+
+## 0.34.1
+
+- Documentation updates name remaining digest-key Secrets and cleanup commands, specify configuration namespaces, and record installation check load measurements.
+
+
 ## 0.34.0 — 2026-12-25
 
 ## Breaking

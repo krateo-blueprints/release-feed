@@ -1,3 +1,22 @@
+## 0.34.0 — 2026-12-25
+
+### Breaking
+
+- The controller's authentication user now requires the right to list `keycloakauthenticationexecutions` cluster-wide. The Helm chart grants this automatically. Users managing RBAC separately must update their policies.
+
+### Authentication Execution Identification
+
+The controller now identifies `KeycloakAuthenticationExecution` entries using the ID in their status, followed by provider and `spec.priority`. This prevents steps belonging to other objects from being mistakenly adopted, modified, or deleted.
+
+- `status.reason` now indicates why an object has no step or why its step does not match the declaration.
+- Configuration is written before a step is enabled.
+- Priority changes are applied in-place on Keycloak 25.0.0 or later.
+
+### Tests
+
+Added end-to-end tests for execution key logic and configuration analysis. Helm versions are now pinned in every workflow.
+
+
 ## 0.33.0 — 2026-12-24
 
 ## TLS for Internal Connections

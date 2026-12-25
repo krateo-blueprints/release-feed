@@ -1,3 +1,13 @@
+### [krateo-blueprints/keycloak-provider-kog 0.34.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.34.0) — 2026-12-25
+
+- The controller's authentication user now requires the right to list `keycloakauthenticationexecutions` cluster-wide. The Helm chart grants this automatically. Users managing RBAC separately must update their policies.
+The controller now identifies `KeycloakAuthenticationExecution` entries using the ID in their status, followed by provider and `spec.priority`. This prevents steps belonging to other objects from being mistakenly adopted, modified, or deleted.
+- `status.reason` now indicates why an object has no step or why its step does not match the declaration.
+
+[full note](notes/keycloak-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/github-provider-kog 0.27.1](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.27.1) — 2026-12-25
 
 *   Added README files to both published packages covering prerequisites, installation, removal, and resources remaining after uninstallation.

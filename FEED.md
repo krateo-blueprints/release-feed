@@ -1,3 +1,13 @@
+### [krateo-blueprints/child-sso-federation 0.5.3](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.3) — 2026-12-25
+
+*   Added console second factor authentication and console link reconciliation; features are disabled by default and require Helm value configuration to enable.
+*   New Helm templates introduced for OpenStack instantiation and console project jobs.
+*   Added `reconcile-console.sh` and `reconcile-websso.sh` scripts.
+
+[full note](notes/child-sso-federation.md)
+
+---
+
 ### [krateo-blueprints/openstack-cinder-provider-kog 0.2.1](https://github.com/krateo-blueprints/openstack-cinder-provider-kog/releases/tag/0.2.1) — 2026-12-25
 
 - `volume_metadata_item.resourceGroup` default changed to empty. It now inherits the volume's group if not explicitly set.

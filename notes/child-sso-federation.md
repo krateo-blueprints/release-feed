@@ -1,3 +1,16 @@
+## 0.5.3 — 2026-12-25
+
+## Changes
+
+*   Added console second factor authentication and console link reconciliation; features are disabled by default and require Helm value configuration to enable.
+*   New Helm templates introduced for OpenStack instantiation and console project jobs.
+*   Added `reconcile-console.sh` and `reconcile-websso.sh` scripts.
+*   Updated `reconcile-owned.sh` to support additional owned fields.
+*   Added `hack/validate-openstack-cr.py` for OpenStack custom resource validation.
+*   Expanded test coverage for console reconciliation, WebSSO, and OpenStack version comparison.
+*   README updated with documentation for console configuration.
+
+
 ## 0.5.2 — 2026-12-25
 
 ## 0.5.2

@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.33.2](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.33.2) — 2026-12-25
+
+*   If `stepUpLadder.realmFlow` is enabled, this chart requires `keycloak-config-kog` 0.31.0 or later. The chart will not render if an older provider is installed. Update the provider before upgrading this chart.
+*   The level 2 sign-in setup flow now consists of one required sub-flow with two alternatives: key entry and code app setup.
+*   Users with a key are prompted to provide it; users without a key are offered the code app setup.
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/azuredevops-provider-kog 0.33.1](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.33.1) — 2026-12-25
 
 Both the `chart` and `config-chart` values schemas now declare the `global` key added by Krateo. This enables installation of both packages through Krateo. README files have been added to both packages.

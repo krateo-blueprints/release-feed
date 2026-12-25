@@ -1,3 +1,17 @@
+## 0.33.2 — 2026-12-25
+
+### Breaking
+
+*   If `stepUpLadder.realmFlow` is enabled, this chart requires `keycloak-config-kog` 0.31.0 or later. The chart will not render if an older provider is installed. Update the provider before upgrading this chart.
+
+### Changes
+
+*   The level 2 sign-in setup flow now consists of one required sub-flow with two alternatives: key entry and code app setup.
+*   Users with a key are prompted to provide it; users without a key are offered the code app setup.
+*   The earlier code form step remains in the flow as disabled.
+*   Behavior is unchanged when `stepUpLadder.realmFlow` is off.
+
+
 ## 0.33.1 — 2026-12-24
 
 ### Configuration

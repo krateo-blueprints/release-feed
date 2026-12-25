@@ -1,3 +1,10 @@
+## 0.27.2 — 2026-12-25
+
+### Documentation
+
+*   **Recovery for stuck deletions:** Updated the README with reliable steps to resolve GitHub resources stuck in deletion. When a composition is deleted while a resource exists, the OpenAPI ConfigMap may be removed, preventing final cleanup. The previous advice to recreate the composition was unreliable. New instructions explain how to restore the ConfigMap to allow deletion to complete.
+
+
 ## 0.27.1 — 2026-12-25
 
 ### Documentation

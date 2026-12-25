@@ -1,3 +1,11 @@
+### [krateo-blueprints/github-provider-kog 0.27.2](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.27.2) — 2026-12-25
+
+*   **Recovery for stuck deletions:** Updated the README with reliable steps to resolve GitHub resources stuck in deletion. When a composition is deleted while a resource exists, the OpenAPI ConfigMap may be removed, preventing final cleanup. The previous advice to recreate the composition was unreliable. New instructions explain how to restore the ConfigMap to allow deletion to complete.
+
+[full note](notes/github-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/openstack-ironic-operator-kog 0.3.22](https://github.com/krateo-blueprints/openstack-ironic-operator-kog/releases/tag/0.3.22) — 2026-12-25
 
 - `network.dnsServers` now defaults to `[]`. Blades use DHCP-provided resolvers. Set `["8.8.8.8"]` to retain previous behavior.

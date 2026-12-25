@@ -1,3 +1,13 @@
+### [krateo-blueprints/cloudnative-pg-blueprint 0.30.0](https://github.com/krateo-blueprints/cloudnative-pg-blueprint/releases/tag/0.30.0) — 2026-12-25
+
+*   Initial public release of the blueprint.
+*   Wraps upstream cloudnative-pg chart 0.30.0 (operator 1.31.0).
+*   Includes security fix GHSA-725c-v6f3-3fwv.
+
+[full note](notes/cloudnative-pg-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.172](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.172) — 2026-12-24
 
 *   `trial-reaper`: `blockOverLimit` and `tearDownExpired` configuration values must be booleans; string values are refused.

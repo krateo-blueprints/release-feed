@@ -1,3 +1,13 @@
+### [krateo-blueprints/azuredevops-provider-kog 0.34.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.34.0) — 2026-12-25
+
+- Second installations that share a kind with a live one are refused before anything is created.
+- Added `checkExistingInstallation` value. Set to `false` to skip the check for accounts without cluster-wide read rights.
+- Pinned `oasgen-provider` to 1.22.0.
+
+[full note](notes/azuredevops-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-theme 0.3.2](https://github.com/krateo-blueprints/krateo-keycloak-theme/releases/tag/0.3.2) — 2026-12-25
 
 *   The "Try another way" link now displays only when alternative authentication methods are available. Previously, this link could appear when no other options existed.

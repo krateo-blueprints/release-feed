@@ -1,3 +1,15 @@
+## 0.34.0 — 2026-12-25
+
+## Breaking
+
+- Second installations that share a kind with a live one are refused before anything is created.
+
+## Changes
+
+- Added `checkExistingInstallation` value. Set to `false` to skip the check for accounts without cluster-wide read rights.
+- Pinned `oasgen-provider` to 1.22.0.
+
+
 ## 0.33.1 — 2026-12-25
 
 Both the `chart` and `config-chart` values schemas now declare the `global` key added by Krateo. This enables installation of both packages through Krateo. README files have been added to both packages.

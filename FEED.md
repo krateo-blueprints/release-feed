@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.173](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.173) — 2026-12-25
+
+- Incidents no longer close prematurely on child platforms that do not have assistants configured.
+- OpenStack status fields on child platforms now correctly reflect the OpenStack version.
+- OpenStack updated to 0.3.82 in the child's catalogue.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/openstack-nova-provider-kog 0.1.17](https://github.com/krateo-blueprints/openstack-nova-provider-kog/releases/tag/0.1.17) — 2026-12-25
 
 - Editing `server_id` or `volumeId` on a volume attachment now fails admission. Previously, these edits caused the controller to create a second attachment instead of updating the existing one.

@@ -1,3 +1,16 @@
+## 0.2.173 — 2026-12-25
+
+## Changes
+
+- Incidents no longer close prematurely on child platforms that do not have assistants configured.
+- OpenStack status fields on child platforms now correctly reflect the OpenStack version.
+
+## Dependencies
+
+- OpenStack updated to 0.3.82 in the child's catalogue.
+- Cost check updated to run against core-provider 2.13.192.
+
+
 ## 0.2.172 — 2026-12-24
 
 ### Breaking

@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-neutron-operator-kog 0.6.1](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.6.1) — 2026-12-25
+
+*   Fixed an upgrade failure occurring when adding `NeutronTag` to existing installations. Previously, if `tag` had no group defined, it defaulted to `network.openstack.krateo.io`. Since `ResourceGroup` is immutable, this caused upgrades to fail on every retry. `tag.resourceGroup` now defaults to empty, inheriting the network's group unless explicitly specified.
+*   Updated example Composition and documentation to reference chart version 0.6.1.
+*   Added link to upstream Neutron bug regarding 500 errors on deleted resources.
+
+[full note](notes/openstack-neutron-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-openstack-blueprint 0.3.83](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.83) — 2026-12-25
 
 *   **PowerDNS:** DNS answers are now served from the database instead of individual replica caches, preventing inconsistent responses.

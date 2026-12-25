@@ -1,3 +1,15 @@
+## 0.6.1 — 2026-12-25
+
+### Bug Fixes
+
+*   Fixed an upgrade failure occurring when adding `NeutronTag` to existing installations. Previously, if `tag` had no group defined, it defaulted to `network.openstack.krateo.io`. Since `ResourceGroup` is immutable, this caused upgrades to fail on every retry. `tag.resourceGroup` now defaults to empty, inheriting the network's group unless explicitly specified.
+
+### Documentation
+
+*   Updated example Composition and documentation to reference chart version 0.6.1.
+*   Added link to upstream Neutron bug regarding 500 errors on deleted resources.
+
+
 ## 0.6.0 — 2026-12-24
 
 ### Breaking

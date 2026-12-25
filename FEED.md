@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-ironic-operator-kog 0.3.22](https://github.com/krateo-blueprints/openstack-ironic-operator-kog/releases/tag/0.3.22) — 2026-12-25
+
+- `network.dnsServers` now defaults to `[]`. Blades use DHCP-provided resolvers. Set `["8.8.8.8"]` to retain previous behavior.
+- `cni.manifestUrl` now defaults to Flannel v0.29.0 instead of `latest`.
+- Network link IDs are now `port0`, `port1`, etc., replacing `eno1`/`eno2`.
+
+[full note](notes/openstack-ironic-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/child-sso-federation 0.5.3](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.3) — 2026-12-25
 
 *   Added console second factor authentication and console link reconciliation; features are disabled by default and require Helm value configuration to enable.

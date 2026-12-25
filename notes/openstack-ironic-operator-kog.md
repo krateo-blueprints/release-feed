@@ -1,3 +1,24 @@
+## 0.3.22 — 2026-12-25
+
+### Breaking
+
+- `network.dnsServers` now defaults to `[]`. Blades use DHCP-provided resolvers. Set `["8.8.8.8"]` to retain previous behavior.
+- `cni.manifestUrl` now defaults to Flannel v0.29.0 instead of `latest`.
+- Network link IDs are now `port0`, `port1`, etc., replacing `eno1`/`eno2`.
+- These changes apply only to blades deployed after upgrading.
+
+### Features
+
+- `controlPlane.advertiseSubnet` selects the address a single control plane advertises.
+- Package and image sources are overridable via new values: `sources.kubernetesApt`, `containerdApt`, `containerdAptSuite`, `helm`, `ciliumCharts`, `hydrophone`, `registryMirrors`, and `kubeVip.image`.
+- Registry mirrors are written as containerd `hosts.toml` files.
+
+### Fixes
+
+- Screen scripts updated to improve mutation testing coverage and assert failure reasons correctly.
+- Added `scripts/check-node-network.py` and `scripts/check-sources-overridable.py`.
+
+
 ## 0.3.21 — 2026-12-24
 
 ### Breaking

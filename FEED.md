@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-theme 0.3.2](https://github.com/krateo-blueprints/krateo-keycloak-theme/releases/tag/0.3.2) — 2026-12-25
+
+*   The "Try another way" link now displays only when alternative authentication methods are available. Previously, this link could appear when no other options existed.
+*   This logic applies to the sign-in template and the one-time code page.
+*   The authenticator selection page lists only available authentication methods.
+
+[full note](notes/krateo-keycloak-theme.md)
+
+---
+
 ### [krateo-blueprints/github-provider-kog 0.27.2](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.27.2) — 2026-12-25
 
 *   **Recovery for stuck deletions:** Updated the README with reliable steps to resolve GitHub resources stuck in deletion. When a composition is deleted while a resource exists, the OpenAPI ConfigMap may be removed, preventing final cleanup. The previous advice to recreate the composition was unreliable. New instructions explain how to restore the ConfigMap to allow deletion to complete.

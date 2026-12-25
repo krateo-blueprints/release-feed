@@ -1,3 +1,13 @@
+## 0.3.2 — 2026-12-25
+
+## 0.3.2
+
+*   The "Try another way" link now displays only when alternative authentication methods are available. Previously, this link could appear when no other options existed.
+*   This logic applies to the sign-in template and the one-time code page.
+*   The authenticator selection page lists only available authentication methods.
+*   Added shared function to determine link visibility across templates.
+
+
 ## 0.3.1 — 2026-12-24
 
 ### UI Improvements

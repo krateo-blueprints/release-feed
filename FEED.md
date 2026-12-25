@@ -1,3 +1,13 @@
+### [krateo-blueprints/child-sso-federation 0.5.4](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.4) — 2026-12-25
+
+- Added a policy to write the project binding of every tenant namespace. This feature is disabled by default.
+- Fixed an issue where reconciliation steps reported changes even when no object state was modified.
+- Updated reference OpenStack release to 0.3.83.
+
+[full note](notes/child-sso-federation.md)
+
+---
+
 ### [krateo-blueprints/azuredevops-provider-kog 0.34.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.34.0) — 2026-12-25
 
 - Second installations that share a kind with a live one are refused before anything is created.

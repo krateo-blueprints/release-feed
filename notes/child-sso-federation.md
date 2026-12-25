@@ -1,3 +1,18 @@
+## 0.5.4 — 2026-12-25
+
+## New Features
+
+- Added a policy to write the project binding of every tenant namespace. This feature is disabled by default.
+
+## Fixes
+
+- Fixed an issue where reconciliation steps reported changes even when no object state was modified.
+
+## Updates
+
+- Updated reference OpenStack release to 0.3.83.
+
+
 ## 0.5.3 — 2026-12-25
 
 ## Changes

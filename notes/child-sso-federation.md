@@ -1,3 +1,13 @@
+## 0.5.2 — 2026-12-25
+
+## 0.5.2
+
+*   The preflight Job no longer writes Keycloak objects.
+*   A ConfigMap now records which source applied the release.
+*   Helm chart values and schema updated to support source tracking.
+*   README documentation updated to reflect installer behavior changes.
+
+
 ## 0.5.1 — 2026-12-24
 
 ## 0.5.1

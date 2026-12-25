@@ -1,3 +1,13 @@
+### [krateo-blueprints/child-sso-federation 0.5.2](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.2) — 2026-12-25
+
+*   The preflight Job no longer writes Keycloak objects.
+*   A ConfigMap now records which source applied the release.
+*   Helm chart values and schema updated to support source tracking.
+
+[full note](notes/child-sso-federation.md)
+
+---
+
 ### [krateo-blueprints/keycloak-provider-kog 0.34.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.34.0) — 2026-12-25
 
 - The controller's authentication user now requires the right to list `keycloakauthenticationexecutions` cluster-wide. The Helm chart grants this automatically. Users managing RBAC separately must update their policies.

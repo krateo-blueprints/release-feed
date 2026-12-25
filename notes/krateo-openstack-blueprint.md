@@ -1,3 +1,19 @@
+## 0.3.83 — 2026-12-25
+
+### Fixes
+*   **PowerDNS:** DNS answers are now served from the database instead of individual replica caches, preventing inconsistent responses.
+*   **Mistral:** The API now serves with uWSGI to prevent pods from hanging during startup.
+*   **Charts:** Nodes with unready pods can now be drained. Test pods correctly inherit tolerations.
+*   **Images:** `image_repo_sync` now correctly names Docker's maintained client image.
+*   **Helm-toolkit:** Error messages have been reworded.
+
+### Features and Documentation
+*   **Status:** Status output now shows the sign-in level required by the console.
+*   **Console:** Added documentation for a link that opens the console in a single project with single sign-on.
+*   **Quickstart:** The compute quickstart guide is now applicable to any cluster.
+*   **CI:** Added validation checks for status schema, URL requirements, and API availability.
+
+
 ## 0.3.82 — 2026-12-24
 
 ### Changes

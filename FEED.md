@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-openstack-blueprint 0.3.83](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.83) — 2026-12-25
+
+*   **PowerDNS:** DNS answers are now served from the database instead of individual replica caches, preventing inconsistent responses.
+*   **Mistral:** The API now serves with uWSGI to prevent pods from hanging during startup.
+*   **Charts:** Nodes with unready pods can now be drained. Test pods correctly inherit tolerations.
+
+[full note](notes/krateo-openstack-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-realm 0.33.2](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.33.2) — 2026-12-25
 
 *   If `stepUpLadder.realmFlow` is enabled, this chart requires `keycloak-config-kog` 0.31.0 or later. The chart will not render if an older provider is installed. Update the provider before upgrading this chart.

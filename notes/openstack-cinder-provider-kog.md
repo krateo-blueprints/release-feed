@@ -1,3 +1,24 @@
+## 0.2.1 — 2026-12-25
+
+### Breaking
+
+- `volume_metadata_item.resourceGroup` default changed to empty. It now inherits the volume's group if not explicitly set.
+
+### Fixes
+
+- Prevents upgrade failures from 0.1.x to 0.2.0 where `VolumeMetadataItem` lacked an explicit group. Previously, the chart generated a kind in `blockstorage.openstack.krateo.io` which became immutable, causing retries to fail.
+- Installations from 0.2.0 with explicit groups remain unaffected.
+
+### Documentation
+
+- Updated examples and installation lines for 0.2.1.
+- Fixed Composition version naming in examples to satisfy release checks.
+
+### Tests
+
+- Synced `hack/tag-standin/standin.py` with the neutron provider.
+
+
 ## 0.2.0 — 2026-12-24
 
 ### Features

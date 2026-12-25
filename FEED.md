@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-cinder-provider-kog 0.2.1](https://github.com/krateo-blueprints/openstack-cinder-provider-kog/releases/tag/0.2.1) — 2026-12-25
+
+- `volume_metadata_item.resourceGroup` default changed to empty. It now inherits the volume's group if not explicitly set.
+- Prevents upgrade failures from 0.1.x to 0.2.0 where `VolumeMetadataItem` lacked an explicit group. Previously, the chart generated a kind in `blockstorage.openstack.krateo.io` which became immutable, causing retries to fail.
+- Installations from 0.2.0 with explicit groups remain unaffected.
+
+[full note](notes/openstack-cinder-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/openstack-neutron-operator-kog 0.6.1](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.6.1) — 2026-12-25
 
 *   Fixed an upgrade failure occurring when adding `NeutronTag` to existing installations. Previously, if `tag` had no group defined, it defaulted to `network.openstack.krateo.io`. Since `ResourceGroup` is immutable, this caused upgrades to fail on every retry. `tag.resourceGroup` now defaults to empty, inheriting the network's group unless explicitly specified.

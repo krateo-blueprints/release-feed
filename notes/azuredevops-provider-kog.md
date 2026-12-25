@@ -1,3 +1,8 @@
+## 0.33.1 — 2026-12-25
+
+Both the `chart` and `config-chart` values schemas now declare the `global` key added by Krateo. This enables installation of both packages through Krateo. README files have been added to both packages.
+
+
 ## 0.33.0 — 2026-12-24
 
 ### Breaking

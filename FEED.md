@@ -1,3 +1,11 @@
+### [krateo-blueprints/azuredevops-provider-kog 0.33.1](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.33.1) — 2026-12-25
+
+Both the `chart` and `config-chart` values schemas now declare the `global` key added by Krateo. This enables installation of both packages through Krateo. README files have been added to both packages.
+
+[full note](notes/azuredevops-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.173](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.173) — 2026-12-25
 
 - Incidents no longer close prematurely on child platforms that do not have assistants configured.

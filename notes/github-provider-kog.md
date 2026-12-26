@@ -1,3 +1,13 @@
+## 0.28.0 — 2026-12-26
+
+### Breaking
+
+- The chart now refuses to render if another live installation in the cluster owns one of the enabled kinds. This prevents creating a second copy that could damage the first installation upon deletion. Previously, conflicts were only detected after objects existed.
+- Set `checkExistingInstallation: false` to disable this check.
+- Installations with no kind in common are still allowed. Owners that no longer exist do not block new installations.
+- See the usage guide for instructions on removing an existing refused copy.
+
+
 ## 0.27.2 — 2026-12-25
 
 ### Documentation

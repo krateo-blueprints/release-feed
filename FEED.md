@@ -1,3 +1,13 @@
+### [krateo-blueprints/github-provider-kog 0.28.0](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.28.0) — 2026-12-26
+
+- The chart now refuses to render if another live installation in the cluster owns one of the enabled kinds. This prevents creating a second copy that could damage the first installation upon deletion. Previously, conflicts were only detected after objects existed.
+- Set `checkExistingInstallation: false` to disable this check.
+- Installations with no kind in common are still allowed. Owners that no longer exist do not block new installations.
+
+[full note](notes/github-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/openstack-ironic-operator-kog 0.3.23](https://github.com/krateo-blueprints/openstack-ironic-operator-kog/releases/tag/0.3.23) — 2026-12-26
 
 *   `configurationRef.namespace` values that differ from the resource's own namespace are now rejected during render and validation. Previously, mismatched namespaces were silently ignored.

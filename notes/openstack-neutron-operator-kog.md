@@ -1,3 +1,13 @@
+## 0.6.3 — 2026-12-26
+
+Example compositions and documentation now reference version `0.6.3`.
+
+Tag `0.6.2` was created but not published because the example composition referenced `0.6.1`, causing the release preflight check to fail.
+
+*   Updated `examples/neutron-operator/composition.yaml` to reference chart version `0.6.3`.
+*   Updated documentation (`docs/api.md`, `docs/usage.md`, `examples/neutron-operator/README.md`) to reflect the correct version.
+
+
 ## 0.6.2 — 2026-12-26
 
 ### Breaking

@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-neutron-operator-kog 0.6.3](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.6.3) — 2026-12-26
+
+Example compositions and documentation now reference version `0.6.3`.
+Tag `0.6.2` was created but not published because the example composition referenced `0.6.1`, causing the release preflight check to fail.
+*   Updated `examples/neutron-operator/composition.yaml` to reference chart version `0.6.3`.
+
+[full note](notes/openstack-neutron-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/openstack-neutron-operator-kog 0.6.2](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.6.2) — 2026-12-26
 
 *   Requires `oasgen-provider` 1.6.0 or later.

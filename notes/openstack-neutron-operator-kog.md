@@ -1,3 +1,19 @@
+## 0.6.2 — 2026-12-26
+
+### Breaking
+
+*   Requires `oasgen-provider` 1.6.0 or later.
+
+### Bug Fixes
+
+*   Custom Resources no longer remain permanently unresolved when Neutron refuses a create request due to capacity constraints (e.g., `OverQuota`, `IpAddressGenerationFailure`). These 409 errors are now retried automatically. Previously, the operator treated them as final failures.
+
+### Documentation
+
+*   Clarified upgrade procedures: downgrading below a version that introduced a kind requires deleting objects of that kind first.
+*   Documented manual resolution steps for create operations with unknown outcomes where no `findby` is declared.
+
+
 ## 0.6.1 — 2026-12-25
 
 ### Bug Fixes

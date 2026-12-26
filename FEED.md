@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-neutron-operator-kog 0.6.2](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.6.2) — 2026-12-26
+
+*   Requires `oasgen-provider` 1.6.0 or later.
+*   Custom Resources no longer remain permanently unresolved when Neutron refuses a create request due to capacity constraints (e.g., `OverQuota`, `IpAddressGenerationFailure`). These 409 errors are now retried automatically. Previously, the operator treated them as final failures.
+*   Clarified upgrade procedures: downgrading below a version that introduced a kind requires deleting objects of that kind first.
+
+[full note](notes/openstack-neutron-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/azuredevops-provider-kog 0.35.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.35.0) — 2026-12-26
 
 - Pinned `oasgen-provider` to 1.24.0. When upgrading, go straight from 1.22.0 (skip 1.23.0); this version allows refused second copies to finish deletion and ensures controllers read the owning `RestDefinition`.

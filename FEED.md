@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-openstack-blueprint 0.3.84](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.84) — 2026-12-26
+
+*   The Horizon dashboard Service type defaults to `ClusterIP` instead of `NodePort 31000`. Users relying on the default NodePort for external access must update their configuration.
+*   The Mariadb controller now retries when the Kubernetes API is briefly unavailable.
+*   Updated README with installation details for 0.3.83 and upgrade measurements from 0.3.82.
+
+[full note](notes/krateo-openstack-blueprint.md)
+
+---
+
 ### [krateo-blueprints/openstack-keystone-operator-kog 0.6.0](https://github.com/krateo-blueprints/openstack-keystone-operator-kog/releases/tag/0.6.0) — 2026-12-26
 
 *   `IdentityProject` resources now support native Keystone project tags via `spec.project.tags`.

@@ -1,3 +1,18 @@
+## 0.3.84 — 2026-12-26
+
+# 0.3.84
+
+### Breaking
+*   The Horizon dashboard Service type defaults to `ClusterIP` instead of `NodePort 31000`. Users relying on the default NodePort for external access must update their configuration.
+
+### Fixes
+*   The Mariadb controller now retries when the Kubernetes API is briefly unavailable.
+
+### Documentation
+*   Updated README with installation details for 0.3.83 and upgrade measurements from 0.3.82.
+*   Rendered `docs/log.md`.
+
+
 ## 0.3.83 — 2026-12-25
 
 ### Fixes

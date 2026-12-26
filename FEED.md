@@ -1,3 +1,13 @@
+### [krateo-blueprints/arubacloud-provider-kog 0.9.0](https://github.com/krateo-blueprints/arubacloud-provider-kog/releases/tag/0.9.0) — 2026-12-26
+
+- The chart now requires the `name` value with no default. Environments previously relying on the shared default must set `name: demo` (or appropriate name) explicitly. Do not change the name afterwards.
+- RestDefinitions now install into the `krateo-system` namespace instead of the current kubectl context namespace. Existing installations in other namespaces require updates (see `docs/usage.md`).
+- CloudServer endpoint tokens now refresh automatically every 20 minutes via External Secrets. Previously, tokens expired after one hour, causing deletion failures (401) and continued billing.
+
+[full note](notes/arubacloud-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-openstack-blueprint 0.3.86](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.86) — 2026-12-26
 
 Previously, answered commits could be lost if a node crashed. The MariaDB configuration now ensures these commits survive node failures.

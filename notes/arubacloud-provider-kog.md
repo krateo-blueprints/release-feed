@@ -1,3 +1,19 @@
+## 0.9.0 — 2026-12-26
+
+### Breaking
+
+- The chart now requires the `name` value with no default. Environments previously relying on the shared default must set `name: demo` (or appropriate name) explicitly. Do not change the name afterwards.
+- RestDefinitions now install into the `krateo-system` namespace instead of the current kubectl context namespace. Existing installations in other namespaces require updates (see `docs/usage.md`).
+
+### Fixes
+
+- CloudServer endpoint tokens now refresh automatically every 20 minutes via External Secrets. Previously, tokens expired after one hour, causing deletion failures (401) and continued billing.
+
+### Dependencies
+
+- Updated `oasgen-provider` and `rest-dynamic-controller` to 1.24.0.
+
+
 ## 0.8.0 — 2026-12-24
 
 ### Breaking

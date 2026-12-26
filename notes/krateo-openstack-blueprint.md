@@ -1,3 +1,16 @@
+## 0.3.86 — 2026-12-26
+
+## MariaDB Durability
+
+Previously, answered commits could be lost if a node crashed. The MariaDB configuration now ensures these commits survive node failures.
+
+New validation gates and scripts verify MariaDB durability during deployment.
+
+## Documentation
+
+The README was updated to reflect installation details for version 0.3.85. Automated log documentation was rendered.
+
+
 ## 0.3.85 — 2026-12-26
 
 ### Bug Fixes

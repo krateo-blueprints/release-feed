@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-openstack-blueprint 0.3.86](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.86) — 2026-12-26
+
+Previously, answered commits could be lost if a node crashed. The MariaDB configuration now ensures these commits survive node failures.
+New validation gates and scripts verify MariaDB durability during deployment.
+The README was updated to reflect installation details for version 0.3.85. Automated log documentation was rendered.
+
+[full note](notes/krateo-openstack-blueprint.md)
+
+---
+
 ### [krateo-blueprints/app-with-repo-blueprint 0.1.7](https://github.com/krateo-blueprints/app-with-repo-blueprint/releases/tag/0.1.7) — 2026-12-26
 
 - Deleting an application now preserves the associated repository. Manual cleanup is required for repositories that are no longer needed.

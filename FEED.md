@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-glance-operator-kog 0.2.0](https://github.com/krateo-blueprints/openstack-glance-operator-kog/releases/tag/0.2.0) — 2026-12-26
+
+*   The `spec.tags` field on the Image CRD now enforces `uniqueItems`. Custom Resources containing duplicate tags will be rejected.
+*   Image tags are now preserved and updated correctly in Glance. The operator uses JSON-Patch to update tags, resolving drift where tags were previously lost or ignored during updates.
+*   A pre-release channel now publishes charts to GHCR for testing commits before tagging.
+
+[full note](notes/openstack-glance-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-openstack-blueprint 0.3.84](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.84) — 2026-12-26
 
 *   The Horizon dashboard Service type defaults to `ClusterIP` instead of `NodePort 31000`. Users relying on the default NodePort for external access must update their configuration.

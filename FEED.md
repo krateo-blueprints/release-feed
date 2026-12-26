@@ -1,3 +1,12 @@
+### [krateo-blueprints/app-with-repo-blueprint 0.1.7](https://github.com/krateo-blueprints/app-with-repo-blueprint/releases/tag/0.1.7) — 2026-12-26
+
+- Deleting an application now preserves the associated repository. Manual cleanup is required for repositories that are no longer needed.
+- Updated usage and overview guides to reflect repository lifecycle changes.
+
+[full note](notes/app-with-repo-blueprint.md)
+
+---
+
 ### [krateo-blueprints/external-secrets-blueprint 3.0.0](https://github.com/krateo-blueprints/external-secrets-blueprint/releases/tag/3.0.0) — 2026-12-26
 
 - Deletion commands now require the full resource name `externalsecrets.external-secrets.io`. Using the short name in Krateo clusters targets the installation instead of the operator.

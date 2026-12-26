@@ -1,3 +1,16 @@
+## 0.1.7 — 2026-12-26
+
+## 0.1.7
+
+### Breaking
+
+- Deleting an application now preserves the associated repository. Manual cleanup is required for repositories that are no longer needed.
+
+### Documentation
+
+- Updated usage and overview guides to reflect repository lifecycle changes.
+
+
 ## 0.1.6 — 2026-12-26
 
 ### Provider Configuration

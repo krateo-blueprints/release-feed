@@ -1,3 +1,13 @@
+### [krateo-blueprints/keycloak-upstream-realm 0.3.1](https://github.com/krateo-blueprints/keycloak-upstream-realm/releases/tag/0.3.1) — 2026-12-26
+
+*   Error messages for refused values now consistently identify the key and entry number.
+*   Added `hack/check-refusals.py` to validate error message rendering during linting.
+*   Helm chart rendering output remains unchanged.
+
+[full note](notes/keycloak-upstream-realm.md)
+
+---
+
 ### [krateo-blueprints/github-provider-kog 0.28.0](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.28.0) — 2026-12-26
 
 - The chart now refuses to render if another live installation in the cluster owns one of the enabled kinds. This prevents creating a second copy that could damage the first installation upon deletion. Previously, conflicts were only detected after objects existed.

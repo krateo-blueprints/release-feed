@@ -1,3 +1,12 @@
+## 0.3.1 — 2026-12-26
+
+## 0.3.1
+
+*   Error messages for refused values now consistently identify the key and entry number.
+*   Added `hack/check-refusals.py` to validate error message rendering during linting.
+*   Helm chart rendering output remains unchanged.
+
+
 ## 0.3.0 — 2026-12-24
 
 ## Features

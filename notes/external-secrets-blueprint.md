@@ -1,3 +1,15 @@
+## 3.0.0 — 2026-12-26
+
+## Breaking
+
+- Deletion commands now require the full resource name `externalsecrets.external-secrets.io`. Using the short name in Krateo clusters targets the installation instead of the operator.
+
+## Changes
+
+- Upgraded External Secrets Operator helm chart to version 3.0.0.
+- Updated README, docs, and examples to use correct full resource names.
+
+
 ## 2.15.0 — 2026-12-26
 
 ### Breaking

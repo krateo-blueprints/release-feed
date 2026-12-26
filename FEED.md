@@ -1,3 +1,13 @@
+### [krateo-blueprints/external-secrets-blueprint 3.0.0](https://github.com/krateo-blueprints/external-secrets-blueprint/releases/tag/3.0.0) — 2026-12-26
+
+- Deletion commands now require the full resource name `externalsecrets.external-secrets.io`. Using the short name in Krateo clusters targets the installation instead of the operator.
+- Upgraded External Secrets Operator helm chart to version 3.0.0.
+- Updated README, docs, and examples to use correct full resource names.
+
+[full note](notes/external-secrets-blueprint.md)
+
+---
+
 ### [krateo-blueprints/app-with-repo-blueprint 0.1.6](https://github.com/krateo-blueprints/app-with-repo-blueprint/releases/tag/0.1.6) — 2026-12-26
 
 The platform now determines which provider configuration the repository uses.

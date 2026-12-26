@@ -1,3 +1,24 @@
+## 0.1.6 — 2026-12-26
+
+### Provider Configuration
+The platform now determines which provider configuration the repository uses.
+
+### Security and Validation
+*   Refusal messages no longer echo entered values. Errors now name the field and reason only.
+*   Added a lint workflow step to verify refusal text behavior.
+
+### Marketplace and CI
+*   Added `krateo.io/display-name` to `Chart.yaml` for Marketplace titles.
+*   CI preflight checks now use the shared workflow (3.13.0).
+*   Fixed `runs-on` configuration and Marketplace vocabulary checks in linting.
+
+### Documentation
+*   Clarified what remains when configuration cannot see the repository.
+*   Documented objects retained after removal.
+*   Added details on repository tags and missing permissions.
+*   Described refused tag value states (not applied, composition not Ready, 422 error).
+
+
 ## 0.1.4 — 2026-12-22
 
 ## Features

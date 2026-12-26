@@ -1,3 +1,13 @@
+### [krateo-blueprints/app-with-repo-blueprint 0.1.6](https://github.com/krateo-blueprints/app-with-repo-blueprint/releases/tag/0.1.6) — 2026-12-26
+
+The platform now determines which provider configuration the repository uses.
+*   Refusal messages no longer echo entered values. Errors now name the field and reason only.
+*   Added a lint workflow step to verify refusal text behavior.
+
+[full note](notes/app-with-repo-blueprint.md)
+
+---
+
 ### [krateo-blueprints/openstack-network-blueprint 0.1.2](https://github.com/krateo-blueprints/openstack-network-blueprint/releases/tag/0.1.2) — 2026-12-26
 
 *   The platform can now configure where external networks are declared and which API group contains the objects.

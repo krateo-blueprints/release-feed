@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.34.1](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.34.1) — 2026-12-26
+
+Error messages produced by validation scripts and documented in usage guides have been reworded for consistency. Refused values are now uniformly named by their key and entry number.
+The rendered Helm chart output remains unchanged.
+- Added `hack/check-refusals.py` to validate error message consistency.
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/external-secrets-blueprint 2.15.0](https://github.com/krateo-blueprints/external-secrets-blueprint/releases/tag/2.15.0) — 2026-12-26
 
 *   The blueprint now refuses installation of a second operator instance. Previously, deleting a duplicate could remove definitions belonging to the first instance. Consult the README for clean deletion steps.

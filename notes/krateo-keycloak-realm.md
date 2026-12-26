@@ -1,3 +1,19 @@
+## 0.34.1 — 2026-12-26
+
+## 0.34.1
+
+Error messages produced by validation scripts and documented in usage guides have been reworded for consistency. Refused values are now uniformly named by their key and entry number.
+
+The rendered Helm chart output remains unchanged.
+
+### Changes
+
+- Added `hack/check-refusals.py` to validate error message consistency.
+- Updated validation scripts to expect the new error message format.
+- Updated documentation to match the reworded error messages.
+- Modified Helm templates to align with messaging standards.
+
+
 ## 0.34.0 — 2026-12-26
 
 ### Breaking

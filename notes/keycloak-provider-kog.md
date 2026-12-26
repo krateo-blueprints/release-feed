@@ -1,3 +1,17 @@
+## 0.35.0 — 2026-12-26
+
+## Fixed
+
+- **KeycloakGroup reconciliation after external deletion**: If a group managed by a `KeycloakGroup` resource was deleted directly in Keycloak, the provider now correctly recreates it. Previously, the group remained missing despite the Kubernetes resource existing.
+- **Group creation payload**: Creation requests (POST /groups) now use `GroupCreateRepresentation`, which excludes the ID field. Existing groups retain their ID in the CRD status.
+
+## Added
+
+- End-to-end tests verifying group recreation after deletion in a real Keycloak instance.
+- Validation script `hack/check-group-create-body.py` to ensure creation and representation schemas remain consistent.
+- Documentation updates in `docs/log.md`.
+
+
 ## 0.34.0 — 2026-12-25
 
 ### Breaking

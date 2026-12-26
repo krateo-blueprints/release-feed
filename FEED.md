@@ -1,3 +1,13 @@
+### [krateo-blueprints/child-sso-federation 0.5.5](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.5) — 2026-12-26
+
+*   **OIDC Client Grants:** Device authorization and CIBA grants are now disabled for clients created by the release.
+*   **Console Link Architecture:** When `openstack.console.websso.enabled` is `true`, the chart creates a `RESTAction` (`openstack-console-link`) instead of a Job to read the project ID. The Openstack CompositionDefinition references this in `spec.apiRef` and builds `status.url` accordingly. This feature remains disabled by default.
+*   **CI Workflows:** CI downloads from the OpenStack blueprint now use the API with the job's token and bounded retries.
+
+[full note](notes/child-sso-federation.md)
+
+---
+
 ### [krateo-blueprints/arubacloud-provider-kog 0.9.0](https://github.com/krateo-blueprints/arubacloud-provider-kog/releases/tag/0.9.0) — 2026-12-26
 
 - The chart now requires the `name` value with no default. Environments previously relying on the shared default must set `name: demo` (or appropriate name) explicitly. Do not change the name afterwards.

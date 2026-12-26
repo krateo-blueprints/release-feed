@@ -1,3 +1,15 @@
+## 0.5.5 — 2026-12-26
+
+## Breaking
+
+*   **OIDC Client Grants:** Device authorization and CIBA grants are now disabled for clients created by the release.
+
+## Changes
+
+*   **Console Link Architecture:** When `openstack.console.websso.enabled` is `true`, the chart creates a `RESTAction` (`openstack-console-link`) instead of a Job to read the project ID. The Openstack CompositionDefinition references this in `spec.apiRef` and builds `status.url` accordingly. This feature remains disabled by default.
+*   **CI Workflows:** CI downloads from the OpenStack blueprint now use the API with the job's token and bounded retries.
+
+
 ## 0.5.4 — 2026-12-25
 
 ## New Features

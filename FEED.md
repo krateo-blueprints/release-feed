@@ -1,3 +1,13 @@
+### [krateo-blueprints/github-provider-kog 0.28.1](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.28.1) — 2026-12-26
+
+*   Fixed `chart/README.md` to list resources that persist after package removal. Previously, readers could not identify all orphaned resources; one digest-key Secret per kind, one Lease per kind, and one Lease per installed package and version were missing. Removal commands are now provided.
+*   Updated `docs/usage.md` to specify removing a refused second copy before updating to oasgen-provider 1.23.0.
+*   Updated `docs/log.md`.
+
+[full note](notes/github-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/keycloak-provider-kog 0.35.1](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.35.1) — 2026-12-26
 
 - Error messages for render checks on `caProvider`, `caSecretRef`, and `admission.namespaceSelector` now specify the key, entry number, and required correction.

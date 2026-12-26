@@ -1,3 +1,12 @@
+## 0.28.1 — 2026-12-26
+
+### Documentation
+
+*   Fixed `chart/README.md` to list resources that persist after package removal. Previously, readers could not identify all orphaned resources; one digest-key Secret per kind, one Lease per kind, and one Lease per installed package and version were missing. Removal commands are now provided.
+*   Updated `docs/usage.md` to specify removing a refused second copy before updating to oasgen-provider 1.23.0.
+*   Updated `docs/log.md`.
+
+
 ## 0.28.0 — 2026-12-26
 
 ### Breaking

@@ -1,3 +1,20 @@
+## 0.1.2 — 2026-12-26
+
+### Changes
+*   The platform can now configure where external networks are declared and which API group contains the objects.
+*   Network project assignment now derives from the platform's binding for the namespace.
+*   Composition tags are applied to the network as `NeutronTag` objects.
+
+### Fixes
+*   Neutron tag length limit increased to 255 characters to match Neutron's actual constraint (previously 60).
+
+### Documentation
+*   Added a complete example for the tenants' Neutron operator. The example specifies operator version 0.6.0 to prevent the tenants' operator from generating platform definitions.
+
+### Dependencies
+*   Bump the krateo-platformops group with 4 updates.
+
+
 ## 0.1.1 — 2026-12-23
 
 ## Changes

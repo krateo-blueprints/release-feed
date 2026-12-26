@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-network-blueprint 0.1.2](https://github.com/krateo-blueprints/openstack-network-blueprint/releases/tag/0.1.2) — 2026-12-26
+
+*   The platform can now configure where external networks are declared and which API group contains the objects.
+*   Network project assignment now derives from the platform's binding for the namespace.
+*   Composition tags are applied to the network as `NeutronTag` objects.
+
+[full note](notes/openstack-network-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-openstack-blueprint 0.3.85](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.85) — 2026-12-26
 
 *   Fixed installation failures occurring when configuring `publicEndpoints`. Redirect routes and port numbers are now processed correctly.

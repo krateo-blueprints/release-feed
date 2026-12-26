@@ -1,3 +1,17 @@
+## 0.3.87 — 2026-12-26
+
+### Platform Capabilities
+The `capabilities` chart now supports settings that allow the platform to enforce limits. New schemas and templates define order limits and validation rules for deployment configurations.
+
+### Documentation
+*   Updated `README.md` with installation instructions.
+*   Clarified traffic flow for public endpoints inside the cluster.
+*   Rendered `docs/log.md` with recent changelog entries regarding compute tier approval and platform settings.
+
+### Tooling
+*   Added `validate-order-limits.py` and `gen-capabilities-chart.py` scripts to `hack/` for validation and generation tasks.
+
+
 ## 0.3.86 — 2026-12-26
 
 ## MariaDB Durability

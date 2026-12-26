@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-openstack-blueprint 0.3.87](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.87) — 2026-12-26
+
+The `capabilities` chart now supports settings that allow the platform to enforce limits. New schemas and templates define order limits and validation rules for deployment configurations.
+*   Updated `README.md` with installation instructions.
+*   Clarified traffic flow for public endpoints inside the cluster.
+
+[full note](notes/krateo-openstack-blueprint.md)
+
+---
+
 ### [krateo-blueprints/child-sso-federation 0.5.5](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.5) — 2026-12-26
 
 *   **OIDC Client Grants:** Device authorization and CIBA grants are now disabled for clients created by the release.

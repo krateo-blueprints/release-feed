@@ -1,3 +1,13 @@
+### [krateo-blueprints/team-environment-blueprint 0.1.4](https://github.com/krateo-blueprints/team-environment-blueprint/releases/tag/0.1.4) — 2026-12-26
+
+*   The blueprint now refuses to manage a namespace that already exists and is not managed by this release.
+*   Added namespace ownership validation logic to Helm templates.
+*   Introduced tests and workflows to verify namespace ownership behavior.
+
+[full note](notes/team-environment-blueprint.md)
+
+---
+
 ### [krateo-blueprints/github-provider-kog 0.28.1](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.28.1) — 2026-12-26
 
 *   Fixed `chart/README.md` to list resources that persist after package removal. Previously, readers could not identify all orphaned resources; one digest-key Secret per kind, one Lease per kind, and one Lease per installed package and version were missing. Removal commands are now provided.

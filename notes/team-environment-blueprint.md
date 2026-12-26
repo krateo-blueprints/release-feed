@@ -1,3 +1,14 @@
+## 0.1.4 — 2026-12-26
+
+## Breaking Changes
+*   The blueprint now refuses to manage a namespace that already exists and is not managed by this release.
+
+## Changes
+*   Added namespace ownership validation logic to Helm templates.
+*   Introduced tests and workflows to verify namespace ownership behavior.
+*   Updated documentation to reflect namespace management constraints.
+
+
 ## 0.1.3 — 2026-12-23
 
 ### Changes

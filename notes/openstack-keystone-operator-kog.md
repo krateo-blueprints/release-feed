@@ -1,3 +1,21 @@
+## 0.6.0 — 2026-12-26
+
+### Features
+
+*   `IdentityProject` resources now support native Keystone project tags via `spec.project.tags`.
+*   Tag validation is enforced at admission time (max 80 items, specific length and character patterns) to prevent reconcile loop failures.
+*   Drift detection for tags uses set equality, ignoring order.
+
+### Fixes
+
+*   `helm uninstall --wait` no longer times out when `IdentityDomain` resources remain. The `RestDefinition` finalizer now waits for these resources to be deleted.
+
+### Documentation
+
+*   API documentation updated to reflect project tag support.
+*   Usage logs updated with live OpenStack run records.
+
+
 ## 0.5.1 — 2026-12-23
 
 ## Schema Validation

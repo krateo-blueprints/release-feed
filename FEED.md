@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-keystone-operator-kog 0.6.0](https://github.com/krateo-blueprints/openstack-keystone-operator-kog/releases/tag/0.6.0) — 2026-12-26
+
+*   `IdentityProject` resources now support native Keystone project tags via `spec.project.tags`.
+*   Tag validation is enforced at admission time (max 80 items, specific length and character patterns) to prevent reconcile loop failures.
+*   Drift detection for tags uses set equality, ignoring order.
+
+[full note](notes/openstack-keystone-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-blueprint 0.19.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.19.0) — 2026-12-26
 
 *   **keycloak-operator:** A second installation in the same cluster is now refused.

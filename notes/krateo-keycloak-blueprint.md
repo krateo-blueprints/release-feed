@@ -1,3 +1,23 @@
+## 0.19.0 — 2026-12-26
+
+## Breaking
+
+*   **keycloak-operator:** A second installation in the same cluster is now refused.
+*   **keycloak.http.certificate:** Rendering fails for single-instance configurations unless `allowSingleInstance` is set.
+
+## New Configuration Options
+
+*   **Availability:** Added `keycloak.scheduling`, `keycloak.update.strategy`, `keycloak.update.revision`, and `keycloak.podDisruptionBudget`.
+*   **Resources:** Configurable limits via `keycloak.resources` and `db.cloudnativepg.resources`.
+*   **Internal TLS:** Options added for TLS on internal connections.
+*   **Secrets:** `keycloak.additionalOptions[].secret` allows option values to be sourced from a Secret.
+
+## Other Changes
+
+*   Updated Keycloak image includes sign-in pages 0.3.1.
+*   Added validation scripts for availability, resources, and network policies.
+
+
 ## 0.18.1 — 2026-12-24
 
 ## 0.18.1

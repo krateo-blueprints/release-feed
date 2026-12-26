@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-blueprint 0.19.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.19.0) — 2026-12-26
+
+*   **keycloak-operator:** A second installation in the same cluster is now refused.
+*   **keycloak.http.certificate:** Rendering fails for single-instance configurations unless `allowSingleInstance` is set.
+*   **Availability:** Added `keycloak.scheduling`, `keycloak.update.strategy`, `keycloak.update.revision`, and `keycloak.podDisruptionBudget`.
+
+[full note](notes/krateo-keycloak-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-realm 0.34.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.34.0) — 2026-12-26
 
 - Requires `keycloak-config-kog` 0.31.0 or later.

@@ -1,3 +1,13 @@
+### [krateo-blueprints/external-secrets-blueprint 2.15.0](https://github.com/krateo-blueprints/external-secrets-blueprint/releases/tag/2.15.0) — 2026-12-26
+
+*   The blueprint now refuses installation of a second operator instance. Previously, deleting a duplicate could remove definitions belonging to the first instance. Consult the README for clean deletion steps.
+*   Updates external-secrets upstream dependency to 2.15.0.
+*   README documents operator lifecycle constraints (one per cluster) and deletion behavior.
+
+[full note](notes/external-secrets-blueprint.md)
+
+---
+
 ### [krateo-blueprints/keycloak-upstream-realm 0.3.1](https://github.com/krateo-blueprints/keycloak-upstream-realm/releases/tag/0.3.1) — 2026-12-26
 
 *   Error messages for refused values now consistently identify the key and entry number.

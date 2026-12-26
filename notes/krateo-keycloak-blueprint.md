@@ -1,3 +1,18 @@
+## 0.20.0 — 2026-12-26
+
+## Scheduled Backups for Restored Databases
+
+When enabling database recovery via `db.cloudnativepg.recovery.enabled` and `recovery.archive.enabled`, the chart now automatically renders a `ScheduledBackup` for the restored CloudNativePG cluster. This backup schedule uses the configuration defined in `backup.objectStore.scheduledBackup`. No new configuration keys are required.
+
+If `recovery.archive.enabled` is not set, the chart rendering remains unchanged.
+
+## Documentation and Testing
+
+*   **README.md** has been updated with numbered steps for promoting a restored database.
+*   Configuration and logging documentation updated.
+*   Added end-to-end tests for backup scenarios and object store verification scripts.
+
+
 ## 0.19.0 — 2026-12-26
 
 ## Breaking

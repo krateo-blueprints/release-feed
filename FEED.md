@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-blueprint 0.20.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.20.0) — 2026-12-26
+
+When enabling database recovery via `db.cloudnativepg.recovery.enabled` and `recovery.archive.enabled`, the chart now automatically renders a `ScheduledBackup` for the restored CloudNativePG cluster. This backup schedule uses the configuration defined in `backup.objectStore.scheduledBackup`. No new configuration keys are required.
+If `recovery.archive.enabled` is not set, the chart rendering remains unchanged.
+*   **README.md** has been updated with numbered steps for promoting a restored database.
+
+[full note](notes/krateo-keycloak-blueprint.md)
+
+---
+
 ### [krateo-blueprints/openstack-glance-operator-kog 0.2.0](https://github.com/krateo-blueprints/openstack-glance-operator-kog/releases/tag/0.2.0) — 2026-12-26
 
 *   The `spec.tags` field on the Image CRD now enforces `uniqueItems`. Custom Resources containing duplicate tags will be rejected.

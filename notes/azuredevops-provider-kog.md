@@ -1,3 +1,10 @@
+## 0.35.0 — 2026-12-26
+
+### Breaking
+
+- Pinned `oasgen-provider` to 1.24.0. When upgrading, go straight from 1.22.0 (skip 1.23.0); this version allows refused second copies to finish deletion and ensures controllers read the owning `RestDefinition`.
+
+
 ## 0.34.1 — 2026-12-25
 
 ## 0.34.1

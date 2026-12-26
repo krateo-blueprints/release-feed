@@ -1,3 +1,11 @@
+### [krateo-blueprints/azuredevops-provider-kog 0.35.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.35.0) — 2026-12-26
+
+- Pinned `oasgen-provider` to 1.24.0. When upgrading, go straight from 1.22.0 (skip 1.23.0); this version allows refused second copies to finish deletion and ensures controllers read the owning `RestDefinition`.
+
+[full note](notes/azuredevops-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/team-environment-blueprint 0.1.4](https://github.com/krateo-blueprints/team-environment-blueprint/releases/tag/0.1.4) — 2026-12-26
 
 *   The blueprint now refuses to manage a namespace that already exists and is not managed by this release.

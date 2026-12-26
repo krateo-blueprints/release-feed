@@ -1,3 +1,17 @@
+## 0.3.23 — 2026-12-26
+
+### Breaking
+
+*   `configurationRef.namespace` values that differ from the resource's own namespace are now rejected during render and validation. Previously, mismatched namespaces were silently ignored.
+*   The default for `configurationRef.namespace` is now empty.
+
+### Fixes
+
+*   BaremetalHost children are now assigned the namespace actually used for configuration.
+*   Drain-gate renders the drain identity in the namespace where it installs.
+*   Added `scripts/check-configuration-ref.py` to enforce configuration reference validation.
+
+
 ## 0.3.22 — 2026-12-25
 
 ### Breaking

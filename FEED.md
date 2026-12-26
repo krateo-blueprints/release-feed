@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-ironic-operator-kog 0.3.23](https://github.com/krateo-blueprints/openstack-ironic-operator-kog/releases/tag/0.3.23) — 2026-12-26
+
+*   `configurationRef.namespace` values that differ from the resource's own namespace are now rejected during render and validation. Previously, mismatched namespaces were silently ignored.
+*   The default for `configurationRef.namespace` is now empty.
+*   BaremetalHost children are now assigned the namespace actually used for configuration.
+
+[full note](notes/openstack-ironic-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/keycloak-provider-kog 0.35.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.35.0) — 2026-12-26
 
 - **KeycloakGroup reconciliation after external deletion**: If a group managed by a `KeycloakGroup` resource was deleted directly in Keycloak, the provider now correctly recreates it. Previously, the group remained missing despite the Kubernetes resource existing.

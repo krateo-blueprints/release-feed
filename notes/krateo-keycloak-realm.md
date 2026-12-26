@@ -1,3 +1,16 @@
+## 0.34.0 — 2026-12-26
+
+### Breaking
+
+- Requires `keycloak-config-kog` 0.31.0 or later.
+
+### Changes
+
+- Second factor authentication flow updated. Users providing the code or key in the same sign-in are now asked only once.
+- Level 2 authentication includes a sub-flow that passes when the code or key step of the same sign-in succeeds.
+- Sign-ins that did not provide the code are prompted at level 2 as before.
+
+
 ## 0.33.2 — 2026-12-25
 
 ### Breaking

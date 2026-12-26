@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.34.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.34.0) — 2026-12-26
+
+- Requires `keycloak-config-kog` 0.31.0 or later.
+- Second factor authentication flow updated. Users providing the code or key in the same sign-in are now asked only once.
+- Level 2 authentication includes a sub-flow that passes when the code or key step of the same sign-in succeeds.
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/azuredevops-provider-kog 0.34.1](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.34.1) — 2026-12-25
 
 - Documentation updates name remaining digest-key Secrets and cleanup commands, specify configuration namespaces, and record installation check load measurements.

@@ -1,3 +1,12 @@
+### [krateo-blueprints/keycloak-provider-kog 0.35.1](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.35.1) — 2026-12-26
+
+- Error messages for render checks on `caProvider`, `caSecretRef`, and `admission.namespaceSelector` now specify the key, entry number, and required correction.
+- Test libraries updated to correctly match conditions and log lines when a second boundary occurs between writes.
+
+[full note](notes/keycloak-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-realm 0.34.1](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.34.1) — 2026-12-26
 
 Error messages produced by validation scripts and documented in usage guides have been reworded for consistency. Refused values are now uniformly named by their key and entry number.

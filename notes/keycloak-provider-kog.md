@@ -1,3 +1,11 @@
+## 0.35.1 — 2026-12-26
+
+## Changes
+
+- Error messages for render checks on `caProvider`, `caSecretRef`, and `admission.namespaceSelector` now specify the key, entry number, and required correction.
+- Test libraries updated to correctly match conditions and log lines when a second boundary occurs between writes.
+
+
 ## 0.35.0 — 2026-12-26
 
 ## Fixed

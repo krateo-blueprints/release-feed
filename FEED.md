@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-openstack-blueprint 0.3.85](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.85) — 2026-12-26
+
+*   Fixed installation failures occurring when configuring `publicEndpoints`. Redirect routes and port numbers are now processed correctly.
+*   Added validation to ensure port numbers are specified as whole numbers.
+*   Updated `README.md` with installation verification details and KOG set information for version 0.3.84.
+
+[full note](notes/krateo-openstack-blueprint.md)
+
+---
+
 ### [krateo-blueprints/openstack-neutron-operator-kog 0.6.3](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.6.3) — 2026-12-26
 
 Example compositions and documentation now reference version `0.6.3`.

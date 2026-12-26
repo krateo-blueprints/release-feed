@@ -1,3 +1,20 @@
+## 0.3.85 — 2026-12-26
+
+### Bug Fixes
+
+*   Fixed installation failures occurring when configuring `publicEndpoints`. Redirect routes and port numbers are now processed correctly.
+*   Added validation to ensure port numbers are specified as whole numbers.
+
+### Documentation
+
+*   Updated `README.md` with installation verification details and KOG set information for version 0.3.84.
+*   Added log entries covering HTTPS redirects, node addresses in pod ranges, and public endpoint testing.
+
+### Dependencies
+
+*   Updated core provider version.
+
+
 ## 0.3.84 — 2026-12-26
 
 # 0.3.84

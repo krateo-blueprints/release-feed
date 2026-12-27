@@ -1,3 +1,16 @@
+## 0.2.1 — 2026-12-27
+
+### Features
+
+- Prevented duplicate Private CA instances. Installing a second copy that would share cluster-wide objects with an existing one is now refused.
+- Added a README to the Helm package covering prerequisites, configuration options, access permissions, and post-deletion behavior.
+- Updates to existing instances and installations over Secrets left by previous versions continue to work as before.
+
+### Maintenance
+
+- Added Helm tests and updated lint workflows.
+
+
 ## 0.2.0 — 2026-12-24
 
 ## 0.2.0

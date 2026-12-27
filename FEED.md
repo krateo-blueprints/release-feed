@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-private-ca 0.2.1](https://github.com/krateo-blueprints/krateo-private-ca/releases/tag/0.2.1) — 2026-12-27
+
+- Prevented duplicate Private CA instances. Installing a second copy that would share cluster-wide objects with an existing one is now refused.
+- Added a README to the Helm package covering prerequisites, configuration options, access permissions, and post-deletion behavior.
+- Updates to existing instances and installations over Secrets left by previous versions continue to work as before.
+
+[full note](notes/krateo-private-ca.md)
+
+---
+
 ### [krateo-blueprints/krateo-openstack-blueprint 0.3.87](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.87) — 2026-12-26
 
 The `capabilities` chart now supports settings that allow the platform to enforce limits. New schemas and templates define order limits and validation rules for deployment configurations.

@@ -1,3 +1,14 @@
+## 0.36.0 — 2026-12-27
+
+## Features
+
+- The `KeycloakClientProfiles` executor `client-uri-fields` setting now supports all client URI fields available in Keycloak 26.8.
+
+## Maintenance
+
+- Added a lint workflow check to validate that the supported URI fields list matches Keycloak's available fields.
+
+
 ## 0.35.1 — 2026-12-26
 
 ## Changes

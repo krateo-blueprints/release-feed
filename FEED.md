@@ -1,3 +1,12 @@
+### [krateo-blueprints/keycloak-provider-kog 0.36.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.36.0) — 2026-12-27
+
+- The `KeycloakClientProfiles` executor `client-uri-fields` setting now supports all client URI fields available in Keycloak 26.8.
+- Added a lint workflow check to validate that the supported URI fields list matches Keycloak's available fields.
+
+[full note](notes/keycloak-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-private-ca 0.2.1](https://github.com/krateo-blueprints/krateo-private-ca/releases/tag/0.2.1) — 2026-12-27
 
 - Prevented duplicate Private CA instances. Installing a second copy that would share cluster-wide objects with an existing one is now refused.

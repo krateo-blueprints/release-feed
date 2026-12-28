@@ -1,3 +1,15 @@
+## 0.36.0 — 2026-12-28
+
+### Fixes
+*   `RestDefinition` resources with names longer than 52 characters now reach `Ready` status.
+
+### Dependencies
+*   Pins `oasgen-provider` to 1.24.2.
+
+### Documentation
+*   Installation commands use shorter Helm release names to accommodate limits in `oasgen-provider` 1.22.0–1.25.0; added upgrade commands.
+
+
 ## 0.35.0 — 2026-12-26
 
 ### Breaking

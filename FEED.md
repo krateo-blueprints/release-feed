@@ -1,3 +1,13 @@
+### [krateo-blueprints/azuredevops-provider-kog 0.36.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.36.0) — 2026-12-28
+
+*   `RestDefinition` resources with names longer than 52 characters now reach `Ready` status.
+*   Pins `oasgen-provider` to 1.24.2.
+*   Installation commands use shorter Helm release names to accommodate limits in `oasgen-provider` 1.22.0–1.25.0; added upgrade commands.
+
+[full note](notes/azuredevops-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/marketplace 0.2.3](https://github.com/krateo-blueprints/marketplace/releases/tag/0.2.3) — 2026-12-28
 
 - Azure Virtual Machine blueprint and Azure Operator version 0.1.6 are now listed in the marketplace.

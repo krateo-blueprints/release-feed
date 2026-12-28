@@ -1,3 +1,13 @@
+### [krateo-blueprints/marketplace 0.2.2](https://github.com/krateo-blueprints/marketplace/releases/tag/0.2.2) — 2026-12-28
+
+The marketplace catalogue now lists only charts whose published packages have passed recorded tests. Test levels are displayed for each entry. Currently, 5 blueprints and 142 operator packages meet this criterion.
+Release workflows prevent publishing if catalogue entries point to missing or altered packages. The process downloads every referenced package without login credentials and verifies digests.
+ConfigMap size is verified on every pull request and before release.
+
+[full note](notes/marketplace.md)
+
+---
+
 ### [krateo-blueprints/keycloak-provider-kog 0.36.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.36.0) — 2026-12-27
 
 - The `KeycloakClientProfiles` executor `client-uri-fields` setting now supports all client URI fields available in Keycloak 26.8.

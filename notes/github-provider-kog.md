@@ -1,3 +1,27 @@
+## 0.29.0 — 2026-12-28
+
+### New Kinds
+
+Two new read-only kinds are available for organization-level metadata:
+
+- **OrgInfo**: Looks up an organization by name and exposes its numeric ID and login in the status. Deleting the resource sends no request to GitHub. Compatible with `oasgen-provider` 1.14.0+.
+- **OrgPropertyInfo**: Lists the custom properties an organization defines (names and count). This kind is opt-in and requires `oasgen-provider` 1.25.0 or higher. You must name it in `kinds` to enable it. Deleting the resource sends no request to GitHub.
+
+### Documentation Updates
+
+Usage guides now clarify controller behavior in specific scenarios:
+
+- **Existing Repositories**: Explains how a Repository CR takes over an existing repository, the effects of deleting the CR, and conflicts arising from multiple CRs targeting the same repository.
+- **Token Visibility**: Describes controller behavior when GitHub returns 404 for a repository that still exists (e.g., token permissions changed), including annotation usage to prevent duplicate creation.
+- **Controller Repair**: Documents steps to repair a controller copy if it becomes unavailable after an `oasgen-provider` update (delete Deployment to recreate).
+- **Upgrade Guide**: Version numbers in logs and guides are now explicit (0.27.0, 0.28.0, 0.29.0) rather than relative placeholders.
+
+### Requirements
+
+- `OrgPropertyInfo` requires `oasgen-provider` 1.25.0.
+- `OrgInfo` is compatible with `oasgen-provider` 1.14.0 and above.
+
+
 ## 0.28.1 — 2026-12-26
 
 ### Documentation

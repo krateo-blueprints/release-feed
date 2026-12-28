@@ -1,3 +1,13 @@
+### [krateo-blueprints/github-provider-kog 0.29.0](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.29.0) — 2026-12-28
+
+Two new read-only kinds are available for organization-level metadata:
+- **OrgInfo**: Looks up an organization by name and exposes its numeric ID and login in the status. Deleting the resource sends no request to GitHub. Compatible with `oasgen-provider` 1.14.0+.
+- **OrgPropertyInfo**: Lists the custom properties an organization defines (names and count). This kind is opt-in and requires `oasgen-provider` 1.25.0 or higher. You must name it in `kinds` to enable it. Deleting the resource sends no request to GitHub.
+
+[full note](notes/github-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/marketplace 0.2.2](https://github.com/krateo-blueprints/marketplace/releases/tag/0.2.2) — 2026-12-28
 
 The marketplace catalogue now lists only charts whose published packages have passed recorded tests. Test levels are displayed for each entry. Currently, 5 blueprints and 142 operator packages meet this criterion.

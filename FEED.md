@@ -1,3 +1,13 @@
+### [krateo-blueprints/marketplace 0.2.3](https://github.com/krateo-blueprints/marketplace/releases/tag/0.2.3) — 2026-12-28
+
+- Azure Virtual Machine blueprint and Azure Operator version 0.1.6 are now listed in the marketplace.
+- Both packages have been validated for installation and removal through Krateo.
+- Azure Operator description updated to meet short installation name requirements.
+
+[full note](notes/marketplace.md)
+
+---
+
 ### [krateo-blueprints/github-provider-kog 0.29.0](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.29.0) — 2026-12-28
 
 Two new read-only kinds are available for organization-level metadata:

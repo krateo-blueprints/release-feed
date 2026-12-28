@@ -1,3 +1,10 @@
+## 0.2.3 — 2026-12-28
+
+- Azure Virtual Machine blueprint and Azure Operator version 0.1.6 are now listed in the marketplace.
+- Both packages have been validated for installation and removal through Krateo.
+- Azure Operator description updated to meet short installation name requirements.
+
+
 ## 0.2.2 — 2026-12-28
 
 ### Catalogue Filtering and Release Integrity

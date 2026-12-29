@@ -1,3 +1,16 @@
+## 0.2.5 — 2026-12-29
+
+## 0.2.5
+
+## Fixes
+
+*   Fixed an issue where the portal's Install button could not register charts from GitHub releases. Entries now explicitly name their chart repository instead of relying on the package folder path, which lacks an `index.yaml`.
+
+## Dependencies
+
+*   Updated web-app to 0.1.2.
+
+
 ## 0.2.3 — 2026-12-28
 
 - Azure Virtual Machine blueprint and Azure Operator version 0.1.6 are now listed in the marketplace.

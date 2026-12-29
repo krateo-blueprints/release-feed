@@ -1,3 +1,12 @@
+### [krateo-blueprints/marketplace 0.2.5](https://github.com/krateo-blueprints/marketplace/releases/tag/0.2.5) — 2026-12-29
+
+*   Fixed an issue where the portal's Install button could not register charts from GitHub releases. Entries now explicitly name their chart repository instead of relying on the package folder path, which lacks an `index.yaml`.
+*   Updated web-app to 0.1.2.
+
+[full note](notes/marketplace.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-realm 0.34.2](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.34.2) — 2026-12-29
 
 Helm templates now quote all text fields or write lists as JSON. The values schema validates names, Secret keys, client IDs, and URLs.

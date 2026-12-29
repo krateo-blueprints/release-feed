@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-theme 0.3.3](https://github.com/krateo-blueprints/krateo-keycloak-theme/releases/tag/0.3.3) — 2026-12-29
+
+*   **Complete Italian Translation:** All texts and names on Italian pages now display in Italian. Previously, some elements remained in English.
+*   **TOTP Setup Field Order:** The authenticator app setup page now prompts for the device name first, followed by the code.
+*   **i18n Key Verification:** Added tests to scan pages for used internationalization keys to prevent future regressions.
+
+[full note](notes/krateo-keycloak-theme.md)
+
+---
+
 ### [krateo-blueprints/keycloak-provider-kog 0.37.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.37.0) — 2026-12-29
 
 *   Installations can now limit who may add people to chosen groups. This is controlled by the new `admission.membershipWriters` configuration option, which is off by default.

@@ -1,3 +1,12 @@
+## 0.3.3 — 2026-12-29
+
+### Italian Localization and TOTP Setup
+
+*   **Complete Italian Translation:** All texts and names on Italian pages now display in Italian. Previously, some elements remained in English.
+*   **TOTP Setup Field Order:** The authenticator app setup page now prompts for the device name first, followed by the code.
+*   **i18n Key Verification:** Added tests to scan pages for used internationalization keys to prevent future regressions.
+
+
 ## 0.3.2 — 2026-12-25
 
 ## 0.3.2

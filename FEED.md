@@ -1,3 +1,13 @@
+### [krateo-blueprints/keycloak-provider-kog 0.36.1](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.36.1) — 2026-12-29
+
+- **Schema Validation:** The values schema now validates names, namespaces, kinds, Secret keys, API groups, and `keycloak.baseUrl`. The base URL must be provided as a single-line address.
+- **Template Quoting:** Text fields are consistently quoted across Helm templates for authentication flows, clients, realms, users, and external secrets.
+Rendered Kubernetes objects remain unchanged for valid configurations.
+
+[full note](notes/keycloak-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/web-app-blueprint 0.1.2](https://github.com/krateo-blueprints/web-app-blueprint/releases/tag/0.1.2) — 2026-12-29
 
 *   The `title`, `message`, and `image.repository` fields now reject control characters. Multiline messages continue to work as expected.

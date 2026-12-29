@@ -1,3 +1,13 @@
+## 0.36.1 — 2026-12-29
+
+### Changes
+
+- **Schema Validation:** The values schema now validates names, namespaces, kinds, Secret keys, API groups, and `keycloak.baseUrl`. The base URL must be provided as a single-line address.
+- **Template Quoting:** Text fields are consistently quoted across Helm templates for authentication flows, clients, realms, users, and external secrets.
+
+Rendered Kubernetes objects remain unchanged for valid configurations.
+
+
 ## 0.36.0 — 2026-12-27
 
 ## Features

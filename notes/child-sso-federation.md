@@ -1,3 +1,10 @@
+## 0.5.7 — 2026-12-29
+
+### OpenStack Order Job Permissions
+
+The job responsible for placing OpenStack orders now receives a dedicated Role and RoleBinding in the order's namespace. This allows the job to access privileged fields within `approvals.openstack.krateo.io` resources. Previously, the job lacked the specific bindings required to utilize these fields during order instantiation.
+
+
 ## 0.5.6 — 2026-12-29
 
 ## 0.5.6

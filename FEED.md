@@ -1,3 +1,11 @@
+### [krateo-blueprints/child-sso-federation 0.5.7](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.7) — 2026-12-29
+
+The job responsible for placing OpenStack orders now receives a dedicated Role and RoleBinding in the order's namespace. This allows the job to access privileged fields within `approvals.openstack.krateo.io` resources. Previously, the job lacked the specific bindings required to utilize these fields during order instantiation.
+
+[full note](notes/child-sso-federation.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.175](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.175) — 2026-12-29
 
 - **selfservice-status**: Platforms configured without tenancy no longer incorrectly report an unresolved read error.

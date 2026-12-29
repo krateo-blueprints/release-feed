@@ -1,3 +1,12 @@
+### [krateo-blueprints/child-sso-federation 0.5.6](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.6) — 2026-12-29
+
+- The client for cluster access now accepts only sign-ins through the browser (#85). Existing installations receive this change when the chart version is raised.
+- Modified `helm/child-sso-federation/files/mfa/build-client.py` to enforce browser sign-in restriction.
+
+[full note](notes/child-sso-federation.md)
+
+---
+
 ### [krateo-blueprints/azuredevops-provider-kog 0.36.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.36.0) — 2026-12-28
 
 *   `RestDefinition` resources with names longer than 52 characters now reach `Ready` status.

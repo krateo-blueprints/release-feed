@@ -1,3 +1,14 @@
+## 0.5.6 — 2026-12-29
+
+## 0.5.6
+
+## Breaking
+- The client for cluster access now accepts only sign-ins through the browser (#85). Existing installations receive this change when the chart version is raised.
+
+## Changes
+- Modified `helm/child-sso-federation/files/mfa/build-client.py` to enforce browser sign-in restriction.
+
+
 ## 0.5.5 — 2026-12-26
 
 ## Breaking

@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.176](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.176) — 2026-12-29
+
+- Orders containing text fields or labels with control characters or unusual line breaks are now refused.
+- Platform builds fail if YAML values cannot be written and read back successfully.
+- Virtual cluster settings missing main parts will no longer render.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-theme 0.3.3](https://github.com/krateo-blueprints/krateo-keycloak-theme/releases/tag/0.3.3) — 2026-12-29
 
 *   **Complete Italian Translation:** All texts and names on Italian pages now display in Italian. Previously, some elements remained in English.

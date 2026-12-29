@@ -1,3 +1,15 @@
+## 0.2.176 — 2026-12-29
+
+### Breaking
+- Orders containing text fields or labels with control characters or unusual line breaks are now refused.
+- Platform builds fail if YAML values cannot be written and read back successfully.
+- Virtual cluster settings missing main parts will no longer render.
+- Pod-security labels for `incident-provider` are left to the customer platform (via child installer 0.3.1087).
+
+### Changes
+- Added validation scripts and schema checks for text fields and child installer configurations.
+
+
 ## 0.2.175 — 2026-12-29
 
 ## Changes

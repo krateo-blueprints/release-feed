@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.34.2](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.34.2) — 2026-12-29
+
+Helm templates now quote all text fields or write lists as JSON. The values schema validates names, Secret keys, client IDs, and URLs.
+Text values containing characters that YAML cannot carry previously caused rendering failures. These now stop the render process early and identify the specific key causing the error.
+The rendered Kubernetes objects are unchanged.
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/keycloak-provider-kog 0.36.1](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.36.1) — 2026-12-29
 
 - **Schema Validation:** The values schema now validates names, namespaces, kinds, Secret keys, API groups, and `keycloak.baseUrl`. The base URL must be provided as a single-line address.

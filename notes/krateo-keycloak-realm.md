@@ -1,3 +1,14 @@
+## 0.34.2 — 2026-12-29
+
+## Improved Text Field Validation and Quoting
+
+Helm templates now quote all text fields or write lists as JSON. The values schema validates names, Secret keys, client IDs, and URLs.
+
+Text values containing characters that YAML cannot carry previously caused rendering failures. These now stop the render process early and identify the specific key causing the error.
+
+The rendered Kubernetes objects are unchanged.
+
+
 ## 0.34.1 — 2026-12-26
 
 ## 0.34.1

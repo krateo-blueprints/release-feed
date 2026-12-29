@@ -1,3 +1,13 @@
+### [krateo-blueprints/arubacloud-provider-kog 0.9.2](https://github.com/krateo-blueprints/arubacloud-provider-kog/releases/tag/0.9.2) — 2026-12-29
+
+*   An empty namespace now resolves to the installation namespace, restoring behavior from version 0.9.0.
+*   Text fields are checked and quoted.
+*   Tags are written unchanged or refused.
+
+[full note](notes/arubacloud-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-blueprint 0.20.1](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.20.1) — 2026-12-29
 
 *   Values schema now validates names and Secret keys. Templates quote these text fields, and rendering fails safely if a list or map cannot be written as YAML unchanged, identifying the specific key. Rendered objects remain unchanged.

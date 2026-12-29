@@ -1,3 +1,12 @@
+## 0.9.2 — 2026-12-29
+
+### Fixes
+
+*   An empty namespace now resolves to the installation namespace, restoring behavior from version 0.9.0.
+*   Text fields are checked and quoted.
+*   Tags are written unchanged or refused.
+
+
 ## 0.9.1 — 2026-12-29
 
 ### Breaking

@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.175](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.175) — 2026-12-29
+
+- **selfservice-status**: Platforms configured without tenancy no longer incorrectly report an unresolved read error.
+- **gate-writer**: Added the chart to the release list.
+- **Validation**: Lint checks now fail if a chart is not named in the release list.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/openstack-network-blueprint 0.1.3](https://github.com/krateo-blueprints/openstack-network-blueprint/releases/tag/0.1.3) — 2026-12-29
 
 *   **API Group Field Validation:** The `api_group` fields across network, router, subnet, and tag resources now enforce strict validation. Only the name of an API group is accepted during form submission. Any other value is refused. This change does not affect default values or existing configurations that already use valid API group names.

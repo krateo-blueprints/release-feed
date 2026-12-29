@@ -1,3 +1,13 @@
+## 0.2.175 — 2026-12-29
+
+## Changes
+
+- **selfservice-status**: Platforms configured without tenancy no longer incorrectly report an unresolved read error.
+- **gate-writer**: Added the chart to the release list.
+- **Validation**: Lint checks now fail if a chart is not named in the release list.
+- Consolidated existing changelog fragments under version 0.2.175.
+
+
 ## 0.2.173 — 2026-12-25
 
 ## Changes

@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-openstack-blueprint 0.3.88](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.88) — 2026-12-29
+
+Scripts handling credentials no longer enable command tracing, preventing secrets from appearing in logs.
+*   Horizon sign-in failures now log the specific reason for failure.
+*   OpenStack node label refusal messages list resolution steps before detailing the refusal reason.
+
+[full note](notes/krateo-openstack-blueprint.md)
+
+---
+
 ### [krateo-blueprints/child-sso-federation 0.5.6](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.6) — 2026-12-29
 
 - The client for cluster access now accepts only sign-ins through the browser (#85). Existing installations receive this change when the chart version is raised.

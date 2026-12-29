@@ -1,3 +1,15 @@
+## 0.3.88 — 2026-12-29
+
+## Security
+Scripts handling credentials no longer enable command tracing, preventing secrets from appearing in logs.
+
+## Improvements
+*   Horizon sign-in failures now log the specific reason for failure.
+*   OpenStack node label refusal messages list resolution steps before detailing the refusal reason.
+*   Gnocchi images rebuilt from Kolla's 2026-12-29 builds.
+*   Internal images rebuilt on the 2026-12-28 builder.
+
+
 ## 0.3.87 — 2026-12-26
 
 ### Platform Capabilities

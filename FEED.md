@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-volume-blueprint 0.1.0](https://github.com/krateo-blueprints/openstack-volume-blueprint/releases/tag/0.1.0) — 2026-12-29
+
+Initial release of the OpenStack volume blueprint. This blueprint creates a tenant block-storage volume through the Cinder KOG (0.1.0).
+- Volumes are created in the tenant Cinder KOG group (`blockstorage.openstack.krateo.io`).
+- The volume project is derived from the platform's binding for its namespace.
+
+[full note](notes/openstack-volume-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-openstack-blueprint 0.3.88](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.88) — 2026-12-29
 
 Scripts handling credentials no longer enable command tracing, preventing secrets from appearing in logs.

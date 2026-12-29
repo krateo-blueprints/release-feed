@@ -1,0 +1,27 @@
+## 0.1.0 — 2026-12-29
+
+## 0.1.0
+
+Initial release of the OpenStack volume blueprint. This blueprint creates a tenant block-storage volume through the Cinder KOG (0.1.0).
+
+### Features
+
+- Volumes are created in the tenant Cinder KOG group (`blockstorage.openstack.krateo.io`).
+- The volume project is derived from the platform's binding for its namespace.
+- Composition tags are applied to the volume as `VolumeMetadataItem` objects.
+- Added `krateo.io/display-name` to Chart.yaml for Marketplace visibility.
+- Includes README documentation.
+
+### Fixes
+
+- Corrected text handling for tag values exceeding length limits.
+- Fixed README inclusion in the package.
+- Resolved API group format check errors.
+- Fixed CI `runs-on` configuration and Marketplace vocabulary lint checks.
+
+### CI and Dependencies
+
+- Updated preflight checks to use the shared reference check workflow (3.13.0).
+- Bumped the krateo-platformops group with 4 updates.
+
+

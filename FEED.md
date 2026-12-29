@@ -1,3 +1,13 @@
+### [krateo-blueprints/keycloak-provider-kog 0.37.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.37.0) — 2026-12-29
+
+*   Installations can now limit who may add people to chosen groups. This is controlled by the new `admission.membershipWriters` configuration option, which is off by default.
+*   Helm chart `values.yaml` and `values.schema.json` updated to support the new setting.
+*   Documentation updated in `docs/configuration.md` and `docs/log.md`.
+
+[full note](notes/keycloak-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/marketplace 0.2.5](https://github.com/krateo-blueprints/marketplace/releases/tag/0.2.5) — 2026-12-29
 
 *   Fixed an issue where the portal's Install button could not register charts from GitHub releases. Entries now explicitly name their chart repository instead of relying on the package folder path, which lacks an `index.yaml`.

@@ -1,3 +1,12 @@
+## 0.37.0 — 2026-12-29
+
+## 0.37.0
+
+*   Installations can now limit who may add people to chosen groups. This is controlled by the new `admission.membershipWriters` configuration option, which is off by default.
+*   Helm chart `values.yaml` and `values.schema.json` updated to support the new setting.
+*   Documentation updated in `docs/configuration.md` and `docs/log.md`.
+
+
 ## 0.36.1 — 2026-12-29
 
 ### Changes

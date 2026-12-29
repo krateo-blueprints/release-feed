@@ -1,3 +1,12 @@
+### [krateo-blueprints/azuredevops-provider-kog 0.36.1](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.36.1) — 2026-12-29
+
+- Text values in both `chart` and `config-chart` are now written quoted.
+- The values schema now validates names, the API group, and Secret keys. Configurations containing invalid values for these fields will be refused.
+
+[full note](notes/azuredevops-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/arubacloud-provider-kog 0.9.1](https://github.com/krateo-blueprints/arubacloud-provider-kog/releases/tag/0.9.1) — 2026-12-29
 
 - Empty namespaces are now refused. The `namespace` field must be a valid Kubernetes namespace name.

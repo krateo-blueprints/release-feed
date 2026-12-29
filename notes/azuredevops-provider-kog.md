@@ -1,3 +1,11 @@
+## 0.36.1 — 2026-12-29
+
+### Fixes
+
+- Text values in both `chart` and `config-chart` are now written quoted.
+- The values schema now validates names, the API group, and Secret keys. Configurations containing invalid values for these fields will be refused.
+
+
 ## 0.36.0 — 2026-12-28
 
 ### Fixes

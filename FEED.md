@@ -1,3 +1,12 @@
+### [krateo-blueprints/krateo-keycloak-blueprint 0.20.1](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.20.1) — 2026-12-29
+
+*   Values schema now validates names and Secret keys. Templates quote these text fields, and rendering fails safely if a list or map cannot be written as YAML unchanged, identifying the specific key. Rendered objects remain unchanged.
+*   Added self-hosted Keycloak logo assets and attribution documentation for future chart icon use.
+
+[full note](notes/krateo-keycloak-blueprint.md)
+
+---
+
 ### [krateo-blueprints/keycloak-upstream-realm 0.3.2](https://github.com/krateo-blueprints/keycloak-upstream-realm/releases/tag/0.3.2) — 2026-12-29
 
 *   The values schema now checks names and Secret keys.

@@ -1,3 +1,11 @@
+## 0.20.1 — 2026-12-29
+
+### Changes
+
+*   Values schema now validates names and Secret keys. Templates quote these text fields, and rendering fails safely if a list or map cannot be written as YAML unchanged, identifying the specific key. Rendered objects remain unchanged.
+*   Added self-hosted Keycloak logo assets and attribution documentation for future chart icon use.
+
+
 ## 0.20.0 — 2026-12-26
 
 ## Scheduled Backups for Restored Databases

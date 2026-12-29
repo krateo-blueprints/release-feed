@@ -1,3 +1,13 @@
+## 0.9.1 — 2026-12-29
+
+### Breaking
+- Empty namespaces are now refused. The `namespace` field must be a valid Kubernetes namespace name.
+
+### Changes
+- Text values in templates are now quoted.
+- Validation script checks namespace rules and text quoting.
+
+
 ## 0.9.0 — 2026-12-26
 
 ### Breaking

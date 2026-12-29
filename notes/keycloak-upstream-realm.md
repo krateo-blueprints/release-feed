@@ -1,3 +1,14 @@
+## 0.3.2 — 2026-12-29
+
+### Validation and Templating
+
+*   The values schema now checks names and Secret keys.
+*   Templates quote text fields in clients, configurations, groups, realm, and users.
+*   Added tests for text field handling.
+
+Rendered objects are unchanged.
+
+
 ## 0.3.1 — 2026-12-26
 
 ## 0.3.1

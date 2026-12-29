@@ -1,3 +1,13 @@
+### [krateo-blueprints/keycloak-upstream-realm 0.3.2](https://github.com/krateo-blueprints/keycloak-upstream-realm/releases/tag/0.3.2) — 2026-12-29
+
+*   The values schema now checks names and Secret keys.
+*   Templates quote text fields in clients, configurations, groups, realm, and users.
+*   Added tests for text field handling.
+
+[full note](notes/keycloak-upstream-realm.md)
+
+---
+
 ### [krateo-blueprints/krateo-private-ca 0.2.2](https://github.com/krateo-blueprints/krateo-private-ca/releases/tag/0.2.2) — 2026-12-29
 
 - The values schema now validates names, namespaces, keys, and durations.

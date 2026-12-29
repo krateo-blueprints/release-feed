@@ -1,3 +1,11 @@
+### [krateo-blueprints/openstack-network-blueprint 0.1.3](https://github.com/krateo-blueprints/openstack-network-blueprint/releases/tag/0.1.3) — 2026-12-29
+
+*   **API Group Field Validation:** The `api_group` fields across network, router, subnet, and tag resources now enforce strict validation. Only the name of an API group is accepted during form submission. Any other value is refused. This change does not affect default values or existing configurations that already use valid API group names.
+
+[full note](notes/openstack-network-blueprint.md)
+
+---
+
 ### [krateo-blueprints/openstack-volume-blueprint 0.1.0](https://github.com/krateo-blueprints/openstack-volume-blueprint/releases/tag/0.1.0) — 2026-12-29
 
 Initial release of the OpenStack volume blueprint. This blueprint creates a tenant block-storage volume through the Cinder KOG (0.1.0).

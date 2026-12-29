@@ -1,3 +1,10 @@
+## 0.1.3 — 2026-12-29
+
+### Fixes
+
+*   **API Group Field Validation:** The `api_group` fields across network, router, subnet, and tag resources now enforce strict validation. Only the name of an API group is accepted during form submission. Any other value is refused. This change does not affect default values or existing configurations that already use valid API group names.
+
+
 ## 0.1.2 — 2026-12-26
 
 ### Changes

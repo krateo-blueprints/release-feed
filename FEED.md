@@ -1,3 +1,12 @@
+### [krateo-blueprints/web-app-blueprint 0.1.2](https://github.com/krateo-blueprints/web-app-blueprint/releases/tag/0.1.2) — 2026-12-29
+
+*   The `title`, `message`, and `image.repository` fields now reject control characters. Multiline messages continue to work as expected.
+*   Bump the krateo-platformops group across 1 directory with 3 updates.
+
+[full note](notes/web-app-blueprint.md)
+
+---
+
 ### [krateo-blueprints/arubacloud-provider-kog 0.9.2](https://github.com/krateo-blueprints/arubacloud-provider-kog/releases/tag/0.9.2) — 2026-12-29
 
 *   An empty namespace now resolves to the installation namespace, restoring behavior from version 0.9.0.

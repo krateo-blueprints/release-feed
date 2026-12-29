@@ -1,3 +1,14 @@
+## 0.1.2 — 2026-12-29
+
+### Fixes
+
+*   The `title`, `message`, and `image.repository` fields now reject control characters. Multiline messages continue to work as expected.
+
+### Dependencies
+
+*   Bump the krateo-platformops group across 1 directory with 3 updates.
+
+
 ## 0.1.1 — 2026-12-23
 
 ### Features

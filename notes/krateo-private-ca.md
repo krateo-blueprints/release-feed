@@ -1,3 +1,13 @@
+## 0.2.2 — 2026-12-29
+
+## 0.2.2
+
+- The values schema now validates names, namespaces, keys, and durations.
+- Helm templates quote text fields to ensure proper handling.
+- Rendered Kubernetes objects remain unchanged.
+- New tests and scripts verify text field checking and quoting.
+
+
 ## 0.2.1 — 2026-12-27
 
 ### Features

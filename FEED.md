@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-private-ca 0.2.2](https://github.com/krateo-blueprints/krateo-private-ca/releases/tag/0.2.2) — 2026-12-29
+
+- The values schema now validates names, namespaces, keys, and durations.
+- Helm templates quote text fields to ensure proper handling.
+- Rendered Kubernetes objects remain unchanged.
+
+[full note](notes/krateo-private-ca.md)
+
+---
+
 ### [krateo-blueprints/azuredevops-provider-kog 0.36.1](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.36.1) — 2026-12-29
 
 - Text values in both `chart` and `config-chart` are now written quoted.

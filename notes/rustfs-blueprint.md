@@ -1,3 +1,12 @@
+## 0.1.1 — 2026-12-31
+
+## 0.1.1
+
+### Fixes
+
+- **Release check now finds CI test values** — the Helm CI values file was renamed from `ci/values-full.yaml` to `ci/full-values.yaml`, and the release validation script and test fixtures were updated to match. The chart itself is unchanged.
+
+
 ## 0.1.0 — 2026-12-31
 
 ## 0.1.0 — first release

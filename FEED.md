@@ -1,3 +1,11 @@
+### [krateo-blueprints/rustfs-blueprint 0.1.1](https://github.com/krateo-blueprints/rustfs-blueprint/releases/tag/0.1.1) — 2026-12-31
+
+- **Release check now finds CI test values** — the Helm CI values file was renamed from `ci/values-full.yaml` to `ci/full-values.yaml`, and the release validation script and test fixtures were updated to match. The chart itself is unchanged.
+
+[full note](notes/rustfs-blueprint.md)
+
+---
+
 ### [krateo-blueprints/child-sso-federation 0.5.8](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.8) — 2026-12-31
 
 Composition labels listed in the `cmp-tag-properties` ConfigMap now appear as tags on networks and metadata on volumes. Tags set by other actors are preserved. This change accompanies updates to Tenant KOGs:

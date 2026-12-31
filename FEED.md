@@ -1,3 +1,11 @@
+### [krateo-blueprints/blueprint-test-fixtures 0.2.0](https://github.com/krateo-blueprints/blueprint-test-fixtures/releases/tag/0.2.0) — 2026-12-31
+
+- The `helm/test-critical-action` chart now supports installation without any critical actions.
+
+[full note](notes/blueprint-test-fixtures.md)
+
+---
+
 ### [krateo-blueprints/blueprint-test-fixtures 0.1.0](https://github.com/krateo-blueprints/blueprint-test-fixtures/releases/tag/0.1.0) — 2026-12-31
 
 - Test items carrying `blueprintContract` are refused.

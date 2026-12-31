@@ -1,3 +1,13 @@
+### [krateo-blueprints/rustfs-blueprint 0.1.0](https://github.com/krateo-blueprints/rustfs-blueprint/releases/tag/0.1.0) — 2026-12-31
+
+Krateo blueprint wrapping [RustFS](https://github.com/rustfs/rustfs) 1.1.0 as a distributed S3 object store. Published to `oci://ghcr.io/krateo-blueprints/charts/rustfs` on the **operators** channel.
+- **Distributed S3 store** — four replicas, one drive per pod, mandatory pod anti-affinity (requires four schedulable nodes).
+- **Object Lock** — buckets are created with Object Lock on; retention mode and period are per-bucket values.
+
+[full note](notes/rustfs-blueprint.md)
+
+---
+
 ### [krateo-blueprints/web-app-with-database-blueprint 0.1.0](https://github.com/krateo-blueprints/web-app-with-database-blueprint/releases/tag/0.1.0) — 2026-12-31
 
 - Introduces a web application blueprint with a dedicated PostgreSQL database.

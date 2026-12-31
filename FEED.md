@@ -1,3 +1,13 @@
+### [krateo-blueprints/arubacloud-provider-kog 0.10.0](https://github.com/krateo-blueprints/arubacloud-provider-kog/releases/tag/0.10.0) — 2026-12-31
+
+*   **HPC Resources:** Fixed an issue where HPC resources never reached the `Ready` state. The provider now locates newly created resources by name, as Aruba's create operation returns only a `monitorUri` instead of an ID.
+*   **Name Validation:** Resource names may now end with a dash.
+*   **Required Values:** Required values are no longer listed in `values.yaml`. Krateo continues to enforce these requirements.
+
+[full note](notes/arubacloud-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.177](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.177) — 2026-12-31
 
 *   **Upgrade Order:** Upgrade `child-platform-profile-crd` first, then `child-platform-profile`, followed by other charts, and `selfservice-krateo` last.

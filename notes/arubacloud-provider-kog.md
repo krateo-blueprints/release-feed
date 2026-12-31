@@ -1,3 +1,13 @@
+## 0.10.0 — 2026-12-31
+
+### Fixes
+*   **HPC Resources:** Fixed an issue where HPC resources never reached the `Ready` state. The provider now locates newly created resources by name, as Aruba's create operation returns only a `monitorUri` instead of an ID.
+*   **Name Validation:** Resource names may now end with a dash.
+
+### Configuration
+*   **Required Values:** Required values are no longer listed in `values.yaml`. Krateo continues to enforce these requirements.
+
+
 ## 0.9.2 — 2026-12-29
 
 ### Fixes

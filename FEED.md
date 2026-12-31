@@ -1,3 +1,12 @@
+### [krateo-blueprints/github-provider-kog 0.29.1](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.29.1) — 2026-12-31
+
+*   Added validation patterns to `values.schema.json` in both charts for `resourceGroup`, `configurationName`, `secretName`, and `secretKey`.
+*   Templates now quote these fields to ensure consistent text handling.
+
+[full note](notes/github-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/openstack-ironic-operator-kog 0.3.24](https://github.com/krateo-blueprints/openstack-ironic-operator-kog/releases/tag/0.3.24) — 2026-12-31
 
 - Chart validation now enforces patterns on all text fields before rendering; values not matching their field's pattern stop rendering until corrected.

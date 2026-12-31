@@ -1,3 +1,11 @@
+### [krateo-blueprints/web-app-with-database-blueprint 0.1.1](https://github.com/krateo-blueprints/web-app-with-database-blueprint/releases/tag/0.1.1) — 2026-12-31
+
+This release contains only internal fixes to satisfy release checks and documentation updates with no functional changes to the chart or examples.
+
+[full note](notes/web-app-with-database-blueprint.md)
+
+---
+
 ### [krateo-blueprints/rustfs-blueprint 0.1.0](https://github.com/krateo-blueprints/rustfs-blueprint/releases/tag/0.1.0) — 2026-12-31
 
 Krateo blueprint wrapping [RustFS](https://github.com/rustfs/rustfs) 1.1.0 as a distributed S3 object store. Published to `oci://ghcr.io/krateo-blueprints/charts/rustfs` on the **operators** channel.

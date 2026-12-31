@@ -1,3 +1,14 @@
+## 0.4.0 — 2026-12-31
+
+## 0.4.0
+
+*   **Privacy Notice Link:** You can now add an optional privacy notice link to all sign-in pages. Set the realm attribute `krateoPrivacyNotice` to an HTTPS address to enable it. The attribute supports different URLs per language with a default fallback. The link displays under the login card and opens in a new tab. Existing installations without this attribute are unaffected.
+
+*   Documentation updated in `docs/configuration.md` and `docs/usage.md`.
+
+*   Added E2E and unit tests for the privacy notice feature.
+
+
 ## 0.3.3 — 2026-12-29
 
 ### Italian Localization and TOTP Setup

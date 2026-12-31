@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-theme 0.4.0](https://github.com/krateo-blueprints/krateo-keycloak-theme/releases/tag/0.4.0) — 2026-12-31
+
+*   **Privacy Notice Link:** You can now add an optional privacy notice link to all sign-in pages. Set the realm attribute `krateoPrivacyNotice` to an HTTPS address to enable it. The attribute supports different URLs per language with a default fallback. The link displays under the login card and opens in a new tab. Existing installations without this attribute are unaffected.
+*   Documentation updated in `docs/configuration.md` and `docs/usage.md`.
+*   Added E2E and unit tests for the privacy notice feature.
+
+[full note](notes/krateo-keycloak-theme.md)
+
+---
+
 ### [krateo-blueprints/arubacloud-provider-kog 0.10.0](https://github.com/krateo-blueprints/arubacloud-provider-kog/releases/tag/0.10.0) — 2026-12-31
 
 *   **HPC Resources:** Fixed an issue where HPC resources never reached the `Ready` state. The provider now locates newly created resources by name, as Aruba's create operation returns only a `monitorUri` instead of an ID.

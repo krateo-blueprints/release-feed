@@ -1,3 +1,13 @@
+### [krateo-blueprints/blueprint-test-fixtures 0.1.0](https://github.com/krateo-blueprints/blueprint-test-fixtures/releases/tag/0.1.0) — 2026-12-31
+
+- Test items carrying `blueprintContract` are refused.
+- Optional note field accepts one line of at most 120 characters.
+- New test chart `test-critical-action` containing one ConfigMap with critical actions declared in the blueprint contract.
+
+[full note](notes/blueprint-test-fixtures.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-theme 0.4.0](https://github.com/krateo-blueprints/krateo-keycloak-theme/releases/tag/0.4.0) — 2026-12-31
 
 *   **Privacy Notice Link:** You can now add an optional privacy notice link to all sign-in pages. Set the realm attribute `krateoPrivacyNotice` to an HTTPS address to enable it. The attribute supports different URLs per language with a default fallback. The link displays under the login card and opens in a new tab. Existing installations without this attribute are unaffected.

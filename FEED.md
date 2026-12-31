@@ -1,3 +1,13 @@
+### [krateo-blueprints/azuredevops-provider-kog 0.37.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.37.0) — 2026-12-31
+
+*   The config chart has a new value `authentication`: `basic` (default, a PAT) or `bearer` (a Microsoft Entra access token).
+*   Every Configuration accepts the bearer method. The default output does not change.
+*   Documentation covers setup, switching an existing installation, and External Secrets token renewal.
+
+[full note](notes/azuredevops-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/github-provider-kog 0.29.1](https://github.com/krateo-blueprints/github-provider-kog/releases/tag/0.29.1) — 2026-12-31
 
 *   Added validation patterns to `values.schema.json` in both charts for `resourceGroup`, `configurationName`, `secretName`, and `secretKey`.

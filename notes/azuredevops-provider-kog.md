@@ -1,3 +1,12 @@
+## 0.37.0 — 2026-12-31
+
+### Configuration
+
+*   The config chart has a new value `authentication`: `basic` (default, a PAT) or `bearer` (a Microsoft Entra access token).
+*   Every Configuration accepts the bearer method. The default output does not change.
+*   Documentation covers setup, switching an existing installation, and External Secrets token renewal.
+
+
 ## 0.36.1 — 2026-12-29
 
 ### Fixes

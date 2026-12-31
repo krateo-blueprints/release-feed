@@ -1,3 +1,13 @@
+### [krateo-blueprints/keystone-oidc 0.3.0](https://github.com/krateo-blueprints/keystone-oidc/releases/tag/0.3.0) — 2026-12-31
+
+*   Base image updated to Keystone 2026.2 (ubuntu_resolute).
+*   PyJWT upgraded to 2.14.0.
+*   Image integrity checks and vulnerability scans now run before publishing.
+
+[full note](notes/keystone-oidc.md)
+
+---
+
 ### [krateo-blueprints/web-app-with-database-blueprint 0.1.1](https://github.com/krateo-blueprints/web-app-with-database-blueprint/releases/tag/0.1.1) — 2026-12-31
 
 This release contains only internal fixes to satisfy release checks and documentation updates with no functional changes to the chart or examples.

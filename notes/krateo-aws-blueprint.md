@@ -1,3 +1,14 @@
+## 0.6.2 — 2026-12-31
+
+## Breaking
+
+*   Operator text fields must be single-line. Configurations using multi-line text fields will now fail validation. Labels, annotations, and blocks such as tolerations are unaffected.
+
+## Fixes
+
+*   Stack names ending with a hyphen are accepted. Version 0.6.1 incorrectly rejected these names, preventing stack creation even though the system appends suffixes (e.g., `-vpc`) that make them valid.
+
+
 ## 0.6.0 — 2026-12-23
 
 ## New Features

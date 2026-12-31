@@ -1,3 +1,12 @@
+### [krateo-blueprints/krateo-aws-blueprint 0.6.2](https://github.com/krateo-blueprints/krateo-aws-blueprint/releases/tag/0.6.2) — 2026-12-31
+
+*   Operator text fields must be single-line. Configurations using multi-line text fields will now fail validation. Labels, annotations, and blocks such as tolerations are unaffected.
+*   Stack names ending with a hyphen are accepted. Version 0.6.1 incorrectly rejected these names, preventing stack creation even though the system appends suffixes (e.g., `-vpc`) that make them valid.
+
+[full note](notes/krateo-aws-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.176](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.176) — 2026-12-29
 
 - Orders containing text fields or labels with control characters or unusual line breaks are now refused.

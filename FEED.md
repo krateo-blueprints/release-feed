@@ -1,3 +1,13 @@
+### [krateo-blueprints/web-app-with-database-blueprint 0.1.0](https://github.com/krateo-blueprints/web-app-with-database-blueprint/releases/tag/0.1.0) — 2026-12-31
+
+- Introduces a web application blueprint with a dedicated PostgreSQL database.
+- The database is isolated and accessible only by the application.
+- Configuration requires six fields to deploy a running instance.
+
+[full note](notes/web-app-with-database-blueprint.md)
+
+---
+
 ### [krateo-blueprints/blueprint-test-fixtures 0.2.0](https://github.com/krateo-blueprints/blueprint-test-fixtures/releases/tag/0.2.0) — 2026-12-31
 
 - The `helm/test-critical-action` chart now supports installation without any critical actions.

@@ -1,3 +1,13 @@
+### [krateo-blueprints/child-sso-federation 0.5.8](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.8) — 2026-12-31
+
+Composition labels listed in the `cmp-tag-properties` ConfigMap now appear as tags on networks and metadata on volumes. Tags set by other actors are preserved. This change accompanies updates to Tenant KOGs:
+- Neutron KOG updated to 0.6.3.
+- Cinder KOG updated to 0.2.1.
+
+[full note](notes/child-sso-federation.md)
+
+---
+
 ### [krateo-blueprints/keystone-oidc 0.3.0](https://github.com/krateo-blueprints/keystone-oidc/releases/tag/0.3.0) — 2026-12-31
 
 *   Base image updated to Keystone 2026.2 (ubuntu_resolute).

@@ -1,3 +1,17 @@
+## 0.5.8 — 2026-12-31
+
+Composition labels listed in the `cmp-tag-properties` ConfigMap now appear as tags on networks and metadata on volumes. Tags set by other actors are preserved. This change accompanies updates to Tenant KOGs:
+- Neutron KOG updated to 0.6.3.
+- Cinder KOG updated to 0.2.1.
+
+### Chart Maintenance
+- The chart icon URL now references a specific commit hash instead of a branch name. This prevents the icon from changing or breaking in published versions. The displayed icon remains unchanged.
+
+### Upgrade and Downgrade
+- Upgrading from 0.5.7 requires no manual steps.
+- To downgrade to an earlier version, pause network and volume compositions and delete their tag objects before reverting.
+
+
 ## 0.5.7 — 2026-12-29
 
 ### OpenStack Order Job Permissions

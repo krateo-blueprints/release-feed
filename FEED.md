@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.177](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.177) — 2026-12-31
+
+*   **Upgrade Order:** Upgrade `child-platform-profile-crd` first, then `child-platform-profile`, followed by other charts, and `selfservice-krateo` last.
+*   **Configuration Required:** Set the platform key `git-provider-token-tenants` before upgrading. If absent or empty, no customers receive the platform Git login.
+*   **Git Connections:** Introduced the `git-connection` chart. It connects a customer's Git organization after proof of ownership using a short-lived token readable only by that customer's namespace. Setting `disconnect` removes the connection.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-openstack-blueprint 0.3.89](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.89) — 2026-12-31
 
 - Users upgrading from 0.3.78 or earlier must approve the compute tier and configure the console address.

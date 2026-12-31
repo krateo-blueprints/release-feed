@@ -1,3 +1,22 @@
+## 0.2.177 — 2026-12-31
+
+### Breaking
+
+*   **Upgrade Order:** Upgrade `child-platform-profile-crd` first, then `child-platform-profile`, followed by other charts, and `selfservice-krateo` last.
+*   **Configuration Required:** Set the platform key `git-provider-token-tenants` before upgrading. If absent or empty, no customers receive the platform Git login.
+
+### New Features
+
+*   **Git Connections:** Introduced the `git-connection` chart. It connects a customer's Git organization after proof of ownership using a short-lived token readable only by that customer's namespace. Setting `disconnect` removes the connection.
+*   **Tenant Admission:** `tenant-admission` can prevent manual deletion of connections via `gitConnections.enabled` (off by default).
+*   **Platform Profile:** `childAccess.readResources` now names additional kinds that the read-only identity in a customer's platform may read. Empty by default.
+*   **Break-Glass Grants:** When break-glass audit records are enabled, grants are deleted once ended and their records are accepted. No change occurs without an audit endpoint.
+
+### Tests
+
+*   Added tests for connection disconnect on kind clusters, render checks for new keys, and grant policy validation with and without records.
+
+
 ## 0.2.176 — 2026-12-29
 
 ### Breaking

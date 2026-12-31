@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-ironic-operator-kog 0.3.24](https://github.com/krateo-blueprints/openstack-ironic-operator-kog/releases/tag/0.3.24) — 2026-12-31
+
+- Chart validation now enforces patterns on all text fields before rendering; values not matching their field's pattern stop rendering until corrected.
+- Register `baremetal-host 0.8.4` before `kubernetes-cluster 0.17.16` due to default `lifecycleApiVersion` movement.
+- The undeclared `join.cpEndpointPolls` value is no longer read.
+
+[full note](notes/openstack-ironic-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-aws-blueprint 0.6.2](https://github.com/krateo-blueprints/krateo-aws-blueprint/releases/tag/0.6.2) — 2026-12-31
 
 *   Operator text fields must be single-line. Configurations using multi-line text fields will now fail validation. Labels, annotations, and blocks such as tolerations are unaffected.

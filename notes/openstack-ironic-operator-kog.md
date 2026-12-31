@@ -1,3 +1,22 @@
+## 0.3.24 — 2026-12-31
+
+### Breaking
+
+- Chart validation now enforces patterns on all text fields before rendering; values not matching their field's pattern stop rendering until corrected.
+- Register `baremetal-host 0.8.4` before `kubernetes-cluster 0.17.16` due to default `lifecycleApiVersion` movement.
+- The undeclared `join.cpEndpointPolls` value is no longer read.
+
+### Fixes
+
+- Restored acceptance of values previously valid in `baremetal-host 0.8.3` and `kubernetes-cluster 0.17.15`: `resourceClass`, `ownerProjectId`, `oobIp`, empty `podCIDR` and `serviceCIDR`, `~` and `^` ranges in `cni.version` (now quoted), relative `conformance.outputDir` (now quoted), and `drainTimeout 0`.
+- Text fields are quoted where charts write them.
+- `baremetal-host`: `configurationRef` declares name and namespace, `image` declares its fields, and `ports[].pxe_enabled` must be a boolean.
+
+### Dependencies
+
+- `oasgen-provider` and `rest-dynamic-controller` updated to 1.24.0.
+
+
 ## 0.3.23 — 2026-12-26
 
 ### Breaking

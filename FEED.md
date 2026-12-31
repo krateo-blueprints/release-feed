@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-openstack-blueprint 0.3.89](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.89) — 2026-12-31
+
+- Users upgrading from 0.3.78 or earlier must approve the compute tier and configure the console address.
+- Configuration validation now rejects fields reserved for the platform.
+- Container images updated to 2026-12-28 upstream builds.
+
+[full note](notes/krateo-openstack-blueprint.md)
+
+---
+
 ### [krateo-blueprints/azuredevops-provider-kog 0.37.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.37.0) — 2026-12-31
 
 *   The config chart has a new value `authentication`: `basic` (default, a PAT) or `bearer` (a Microsoft Entra access token).

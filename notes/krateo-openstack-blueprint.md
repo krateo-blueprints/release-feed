@@ -1,3 +1,16 @@
+## 0.3.89 — 2026-12-31
+
+### Breaking
+
+- Users upgrading from 0.3.78 or earlier must approve the compute tier and configure the console address.
+- Configuration validation now rejects fields reserved for the platform.
+
+### Changes
+
+- Container images updated to 2026-12-28 upstream builds.
+- OpenStack integration declaration aligned with code behavior.
+
+
 ## 0.3.88 — 2026-12-29
 
 ## Security

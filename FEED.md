@@ -1,3 +1,12 @@
+### [krateo-blueprints/web-app-with-database-blueprint 0.2.0](https://github.com/krateo-blueprints/web-app-with-database-blueprint/releases/tag/0.2.0) — 2027-01-01
+
+*   Added support for configuring a public host name.
+*   The database's ServiceAccount can now be named via values.
+
+[full note](notes/web-app-with-database-blueprint.md)
+
+---
+
 ### [krateo-blueprints/openstack-volume-blueprint 0.1.2](https://github.com/krateo-blueprints/openstack-volume-blueprint/releases/tag/0.1.2) — 2027-01-01
 
 *   VolumeMetadataItems now explicitly name the tag they represent to support status reporting.

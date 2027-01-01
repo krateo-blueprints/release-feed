@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-blueprint 0.21.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.21.0) — 2027-01-01
+
+Keycloak pods now remain reachable for 5 seconds after receiving a stop signal to prevent dropped requests. Previously, pods stopped listening after 1 second while nodes continued sending connections.
+Two new configuration keys control this behavior:
+- `keycloak.shutdown.delaySeconds` (default: 5)
+
+[full note](notes/krateo-keycloak-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-realm 0.36.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.36.0) — 2027-01-01
 
 - Offline gates comparing renders with `origin/main` now fail when `origin/main` is missing, instead of skipping.

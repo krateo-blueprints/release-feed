@@ -1,3 +1,21 @@
+## 0.21.0 — 2027-01-01
+
+### Shutdown handling during rolling updates
+
+Keycloak pods now remain reachable for 5 seconds after receiving a stop signal to prevent dropped requests. Previously, pods stopped listening after 1 second while nodes continued sending connections.
+
+Two new configuration keys control this behavior:
+- `keycloak.shutdown.delaySeconds` (default: 5)
+- `keycloak.shutdown.timeoutSeconds` (default: unset, uses Keycloak's 10 seconds)
+
+The sum of these values must be less than 30 seconds, otherwise rendering fails. Entries in `keycloak.additionalOptions` for `shutdown-delay` or `shutdown-timeout` take precedence. Upgrading to this version restarts Keycloak once.
+
+### Updates
+
+- Keycloak image updated to `26.8.3-0.4.0` (theme 0.4.0); privacy notice link support added, disabled by default.
+- Chart icon now served from this repository's commit hash.
+
+
 ## 0.20.1 — 2026-12-29
 
 ### Changes

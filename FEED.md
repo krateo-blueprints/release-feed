@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.178](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.178) — 2027-01-01
+
+- Orders now accept an installer version per customer platform. A check compares listed versions against those in use.
+- Platform settings text fields are validated and quoted. Git connection host names are enforced as plain host names.
+- Profiles with an empty spec are accepted.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/openstack-neutron-operator-kog 0.6.4](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.6.4) — 2027-01-01
 
 - Prevents the `NeutronTag` document from being deleted when downgrading the operator to a previous version.

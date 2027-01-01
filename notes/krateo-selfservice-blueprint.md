@@ -1,3 +1,23 @@
+## 0.2.178 — 2027-01-01
+
+## Platform and Installer Validation
+- Orders now accept an installer version per customer platform. A check compares listed versions against those in use.
+- Platform settings text fields are validated and quoted. Git connection host names are enforced as plain host names.
+- Profiles with an empty spec are accepted.
+- Failed reads of running images are reported explicitly. `status.runningImages` retains its last value when pods cannot be read and is listed in `status.unrefreshedFields`.
+
+## Blueprint Status Reports
+- Blueprints can render a ConfigMap labelled `krateo.io/composition-report`. Instances now expose `status.reports` and `status.reportsOmitted` as bounded plain text.
+
+## Gate Writer and Policies
+- The gate writer may only write admission policies named in its own rights.
+- Rules for critical actions are removed once no served version declares them.
+
+## CRDs and Charts
+- CRDs regenerated with core-provider 2.13.206. Twenty-seven charts gain the optional status field `refusedValues`.
+- Chart icon URLs now point to specific commits instead of branches. This change applies to charts upon their next release.
+
+
 ## 0.2.177 — 2026-12-31
 
 ### Breaking

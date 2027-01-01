@@ -1,3 +1,10 @@
+## 0.2.2 — 2027-01-01
+
+### Bug Fixes
+
+*   Fixes loss of the `VolumeMetadataItem` document when downgrading the chart version. Previously, this document was removed during rollback.
+
+
 ## 0.2.1 — 2026-12-25
 
 ### Breaking

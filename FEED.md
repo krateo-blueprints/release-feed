@@ -1,3 +1,11 @@
+### [krateo-blueprints/openstack-cinder-provider-kog 0.2.2](https://github.com/krateo-blueprints/openstack-cinder-provider-kog/releases/tag/0.2.2) — 2027-01-01
+
+*   Fixes loss of the `VolumeMetadataItem` document when downgrading the chart version. Previously, this document was removed during rollback.
+
+[full note](notes/openstack-cinder-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/cache-blueprint 0.1.0](https://github.com/krateo-blueprints/cache-blueprint/releases/tag/0.1.0) — 2027-01-01
 
 *   Introduced the initial cache blueprint (alpha).

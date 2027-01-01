@@ -1,3 +1,11 @@
+### [krateo-blueprints/azuredevops-provider-kog 0.39.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.39.0) — 2027-01-01
+
+Updates `oasgen-provider` from 1.24.2 to 1.26.1; no RestDefinition changes and compatibility floors remain >= 1.21.0.
+
+[full note](notes/azuredevops-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/openstack-volume-blueprint 0.1.3](https://github.com/krateo-blueprints/openstack-volume-blueprint/releases/tag/0.1.3) — 2027-01-01
 
 Updated status names used in resource tags to ensure OpenStack accepts them. Previously, OpenStack rejected specific tag values during volume provisioning.

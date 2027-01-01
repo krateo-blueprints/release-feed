@@ -1,3 +1,8 @@
+## 0.39.0 — 2027-01-01
+
+Updates `oasgen-provider` from 1.24.2 to 1.26.1; no RestDefinition changes and compatibility floors remain >= 1.21.0.
+
+
 ## 0.38.0 — 2027-01-01
 
 ## 0.38.0

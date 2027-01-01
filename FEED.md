@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.179](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.179) — 2027-01-01
+
+*   Review the documentation for steps required before upgrading. The new Git login status field requires the corresponding component entry in the platform installer.
+*   Customer status shows the platform Git login handover state (`status.gitLogin`) using four fixed text values.
+*   Form input is hidden for two fields.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/azuredevops-provider-kog 0.39.1](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.39.1) — 2027-01-01
 
 - Updated `oasgen-provider` to 1.26.2. Encoded forms of secret values are now hidden in the controllers' logs.

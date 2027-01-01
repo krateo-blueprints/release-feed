@@ -1,3 +1,15 @@
+## 0.2.179 — 2027-01-01
+
+### Breaking
+*   Review the documentation for steps required before upgrading. The new Git login status field requires the corresponding component entry in the platform installer.
+
+### Changes
+*   Customer status shows the platform Git login handover state (`status.gitLogin`) using four fixed text values.
+*   Form input is hidden for two fields.
+*   OpenStack 0.3.89 status fields are supported. The default version remains unchanged.
+*   The service desk organization request list is implemented but cannot be enabled in this release because no inner installer accepts its settings yet.
+
+
 ## 0.2.178 — 2027-01-01
 
 ## Platform and Installer Validation

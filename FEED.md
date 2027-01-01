@@ -1,3 +1,12 @@
+### [krateo-blueprints/external-secrets-blueprint 3.0.1](https://github.com/krateo-blueprints/external-secrets-blueprint/releases/tag/3.0.1) — 2027-01-01
+
+*   Text fields are now validated before installation. Values unsupported by the vendor's chart are refused early, preventing installation failures caused by invalid input.
+*   The chart icon URL now points to a specific commit hash rather than a branch. This ensures the icon remains immutable for published versions. The image content is identical.
+
+[full note](notes/external-secrets-blueprint.md)
+
+---
+
 ### [krateo-blueprints/cloudnative-pg-blueprint 0.30.1](https://github.com/krateo-blueprints/cloudnative-pg-blueprint/releases/tag/0.30.1) — 2027-01-01
 
 *   **Text field validation:** Configurations containing text values unsupported by the vendor's chart are now refused before installation begins. This prevents deployment failures caused by invalid text fields.

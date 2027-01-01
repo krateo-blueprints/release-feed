@@ -1,3 +1,14 @@
+## 3.0.1 — 2027-01-01
+
+### Fixes
+
+*   Text fields are now validated before installation. Values unsupported by the vendor's chart are refused early, preventing installation failures caused by invalid input.
+
+### Maintenance
+
+*   The chart icon URL now points to a specific commit hash rather than a branch. This ensures the icon remains immutable for published versions. The image content is identical.
+
+
 ## 3.0.0 — 2026-12-26
 
 ## Breaking

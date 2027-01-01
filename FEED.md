@@ -1,3 +1,13 @@
+### [krateo-blueprints/azuredevops-provider-kog 0.39.1](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.39.1) — 2027-01-01
+
+- Updated `oasgen-provider` to 1.26.2. Encoded forms of secret values are now hidden in the controllers' logs.
+- Documented `core-provider` 2.13.196+ refusal messages, which now display only the file and line. Includes the setting to show the chart's explanation.
+- Added guidance on using a Configuration from another namespace with the optional consent check of `oasgen-provider`.
+
+[full note](notes/azuredevops-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-realm 0.37.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.37.0) — 2027-01-01
 
 *   Requires `authn` and `authn-crds` version 0.93.0 or later.

@@ -1,3 +1,12 @@
+## 0.39.1 — 2027-01-01
+
+### Changes
+
+- Updated `oasgen-provider` to 1.26.2. Encoded forms of secret values are now hidden in the controllers' logs.
+- Documented `core-provider` 2.13.196+ refusal messages, which now display only the file and line. Includes the setting to show the chart's explanation.
+- Added guidance on using a Configuration from another namespace with the optional consent check of `oasgen-provider`.
+
+
 ## 0.39.0 — 2027-01-01
 
 Updates `oasgen-provider` from 1.24.2 to 1.26.1; no RestDefinition changes and compatibility floors remain >= 1.21.0.

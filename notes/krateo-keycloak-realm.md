@@ -1,3 +1,21 @@
+## 0.36.0 — 2027-01-01
+
+### Breaking
+
+- Offline gates comparing renders with `origin/main` now fail when `origin/main` is missing, instead of skipping.
+
+### Features
+
+- Added `peopleClient` configuration, disabled by default. When enabled, renders a confidential service account client with a generated Secret.
+- Client roles are limited to `view-users`, `view-identity-providers`, and `view-clients` within `realm-management`; additional roles are refused.
+- Enabling this feature requires Keycloak 26.8.0 or later.
+- Disabling the client or downgrading the chart leaves the client in Keycloak unless `peopleClient.deletionPolicy` was `delete` while enabled.
+
+### Documentation
+
+- Updated `docs/configuration.md` and `docs/log.md`.
+
+
 ## 0.35.0 — 2027-01-01
 
 ## Breaking

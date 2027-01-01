@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.36.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.36.0) — 2027-01-01
+
+- Offline gates comparing renders with `origin/main` now fail when `origin/main` is missing, instead of skipping.
+- Added `peopleClient` configuration, disabled by default. When enabled, renders a confidential service account client with a generated Secret.
+- Client roles are limited to `view-users`, `view-identity-providers`, and `view-clients` within `realm-management`; additional roles are refused.
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/azuredevops-provider-kog 0.38.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.38.0) — 2027-01-01
 
 The Pipeline resource now accepts an optional `spec.queue.name`. Pipelines created without a default queue cannot be started; adding this field repairs existing pipelines. If a declared queue is absent at Azure DevOps, it counts as drift.

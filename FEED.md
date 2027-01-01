@@ -1,3 +1,13 @@
+### [krateo-blueprints/cache-blueprint 0.1.0](https://github.com/krateo-blueprints/cache-blueprint/releases/tag/0.1.0) — 2027-01-01
+
+*   Introduced the initial cache blueprint (alpha).
+*   Deploys one Valkey pod (Redis protocol) and a ClusterIP Service for applications within one namespace.
+*   Offers three size configurations.
+
+[full note](notes/cache-blueprint.md)
+
+---
+
 ### [krateo-blueprints/zendesk-provider-kog 0.7.0](https://github.com/krateo-blueprints/zendesk-provider-kog/releases/tag/0.7.0) — 2027-01-01
 
 *   Default Zendesk field IDs have been removed. You must now explicitly set `restDefinitions.request.referenceFieldId` and `requestKind.fieldId`. The chart will fail to render if these are unset, specifying the missing configuration. `ticketFormId` is now optional.

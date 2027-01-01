@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-network-blueprint 0.1.4](https://github.com/krateo-blueprints/openstack-network-blueprint/releases/tag/0.1.4) — 2027-01-01
+
+- Subnets and routers are now tagged.
+- Status reports include tags that cannot be written.
+- Bumped the `krateo-platformops` dependency group with 6 updates.
+
+[full note](notes/openstack-network-blueprint.md)
+
+---
+
 ### [krateo-blueprints/zendesk-provider-kog 0.6.0](https://github.com/krateo-blueprints/zendesk-provider-kog/releases/tag/0.6.0) — 2027-01-01
 
 - `retention.afterClosed` now accepts only "0". Any other value is refused.

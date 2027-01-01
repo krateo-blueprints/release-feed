@@ -1,3 +1,14 @@
+## 0.1.4 — 2027-01-01
+
+### Features
+- Subnets and routers are now tagged.
+- Status reports include tags that cannot be written.
+
+### Maintenance
+- Bumped the `krateo-platformops` dependency group with 6 updates.
+- Chart icon URL now references a specific commit to prevent broken links in published versions.
+
+
 ## 0.1.3 — 2026-12-29
 
 ### Fixes

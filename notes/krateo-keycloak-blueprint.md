@@ -1,3 +1,17 @@
+## 0.22.0 — 2027-01-01
+
+### Breaking
+
+- Promoting a restored database now requires `db.cloudnativepg.imageName` in values. Promotions without this field are refused to prevent irreversible upgrades to PostgreSQL 19 defaults in CloudNativePG 1.31.
+- Upgrading this chart restarts Keycloak once.
+
+### Changes
+
+- Added `keycloak.outgoingHttp.connectTimeoutSeconds` to limit connection time to other services. Default is 5 seconds (0 to 60, 0 = no limit). This renders into the operator's `additionalOptions`. An entry in `keycloak.additionalOptions` takes precedence.
+- Added `db.cloudnativepg.serviceAccount` and `db.cloudnativepg.recovery.serviceAccount` to manage database ServiceAccounts. Options are `operator` (default), `existing`, or `create`.
+- CloudNativePG 1.31 sets `automountServiceAccountToken: false` on managed accounts. Pods created by operator 1.30 using such accounts will fail to start without a token. Use `existing` (set before update) or `create` to maintain compatibility or enable downgrade paths to operator 1.30. Using `create` to take over an existing account requires `--take-ownership` with plain Helm.
+
+
 ## 0.21.0 — 2027-01-01
 
 ### Shutdown handling during rolling updates

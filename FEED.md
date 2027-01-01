@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-blueprint 0.22.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.22.0) — 2027-01-01
+
+- Promoting a restored database now requires `db.cloudnativepg.imageName` in values. Promotions without this field are refused to prevent irreversible upgrades to PostgreSQL 19 defaults in CloudNativePG 1.31.
+- Upgrading this chart restarts Keycloak once.
+- Added `keycloak.outgoingHttp.connectTimeoutSeconds` to limit connection time to other services. Default is 5 seconds (0 to 60, 0 = no limit). This renders into the operator's `additionalOptions`. An entry in `keycloak.additionalOptions` takes precedence.
+
+[full note](notes/krateo-keycloak-blueprint.md)
+
+---
+
 ### [krateo-blueprints/child-sso-federation 0.5.10](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.10) — 2027-01-01
 
 *   `openstack.memberLastingCredentials` defaults to `false` when `identityProvider.mode` is `own`. Only administrators can create or change application, EC2, and general credentials in Keystone. Set to `true` to retain Keystone's default rules.

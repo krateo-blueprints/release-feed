@@ -1,3 +1,11 @@
+## 0.1.1 — 2027-01-01
+
+## Changes
+
+- Tag status reporting now includes tags that are not written. Changes affect tag property and status templates, tests, and documentation.
+- The chart icon URL now references a specific commit instead of a branch. This ensures the icon remains stable for published versions. No user action is required.
+
+
 ## 0.1.0 — 2026-12-29
 
 ## 0.1.0

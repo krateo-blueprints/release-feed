@@ -1,3 +1,12 @@
+### [krateo-blueprints/openstack-volume-blueprint 0.1.1](https://github.com/krateo-blueprints/openstack-volume-blueprint/releases/tag/0.1.1) — 2027-01-01
+
+- Tag status reporting now includes tags that are not written. Changes affect tag property and status templates, tests, and documentation.
+- The chart icon URL now references a specific commit instead of a branch. This ensures the icon remains stable for published versions. No user action is required.
+
+[full note](notes/openstack-volume-blueprint.md)
+
+---
+
 ### [krateo-blueprints/openstack-network-blueprint 0.1.4](https://github.com/krateo-blueprints/openstack-network-blueprint/releases/tag/0.1.4) — 2027-01-01
 
 - Subnets and routers are now tagged.

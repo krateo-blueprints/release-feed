@@ -1,3 +1,11 @@
+### [krateo-blueprints/openstack-neutron-operator-kog 0.6.4](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.6.4) — 2027-01-01
+
+- Prevents the `NeutronTag` document from being deleted when downgrading the operator to a previous version.
+
+[full note](notes/openstack-neutron-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/openstack-cinder-provider-kog 0.2.2](https://github.com/krateo-blueprints/openstack-cinder-provider-kog/releases/tag/0.2.2) — 2027-01-01
 
 *   Fixes loss of the `VolumeMetadataItem` document when downgrading the chart version. Previously, this document was removed during rollback.

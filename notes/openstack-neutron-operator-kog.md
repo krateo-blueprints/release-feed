@@ -1,3 +1,9 @@
+## 0.6.4 — 2027-01-01
+
+### Fixes
+- Prevents the `NeutronTag` document from being deleted when downgrading the operator to a previous version.
+
+
 ## 0.6.3 — 2026-12-26
 
 Example compositions and documentation now reference version `0.6.3`.

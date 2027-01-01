@@ -1,3 +1,17 @@
+## 0.1.3 — 2027-01-01
+
+## OpenStack Tag Compatibility
+
+Updated status names used in resource tags to ensure OpenStack accepts them. Previously, OpenStack rejected specific tag values during volume provisioning.
+
+## Tooling and Documentation
+
+- Added `hack/check-tag-refusals.py` to validate tags against OpenStack constraints.
+- Added `.github/workflows/lint.yaml` for linting.
+- Updated `README.md`, `docs/log.md`, and `docs/overview.md`.
+- Added `chart/templates/_helpers.tpl` and modified tag templates.
+
+
 ## 0.1.2 — 2027-01-01
 
 ## 0.1.2

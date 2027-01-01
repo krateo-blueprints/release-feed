@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-volume-blueprint 0.1.3](https://github.com/krateo-blueprints/openstack-volume-blueprint/releases/tag/0.1.3) — 2027-01-01
+
+Updated status names used in resource tags to ensure OpenStack accepts them. Previously, OpenStack rejected specific tag values during volume provisioning.
+- Added `hack/check-tag-refusals.py` to validate tags against OpenStack constraints.
+- Added `.github/workflows/lint.yaml` for linting.
+
+[full note](notes/openstack-volume-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.178](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.178) — 2027-01-01
 
 - Orders now accept an installer version per customer platform. A check compares listed versions against those in use.

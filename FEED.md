@@ -1,3 +1,12 @@
+### [krateo-blueprints/openstack-volume-blueprint 0.1.2](https://github.com/krateo-blueprints/openstack-volume-blueprint/releases/tag/0.1.2) — 2027-01-01
+
+*   VolumeMetadataItems now explicitly name the tag they represent to support status reporting.
+*   Documentation and test coverage updated for tag annotations.
+
+[full note](notes/openstack-volume-blueprint.md)
+
+---
+
 ### [krateo-blueprints/child-sso-federation 0.5.9](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.9) — 2027-01-01
 
 *   The preflight Job now detects the account ID mode and records it in the ConfigMap `csso-account-id`. If detection fails, the Job stops and outputs instructions for manual resolution.

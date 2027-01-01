@@ -1,3 +1,11 @@
+## 0.1.2 — 2027-01-01
+
+## 0.1.2
+
+*   VolumeMetadataItems now explicitly name the tag they represent to support status reporting.
+*   Documentation and test coverage updated for tag annotations.
+
+
 ## 0.1.1 — 2027-01-01
 
 ## Changes

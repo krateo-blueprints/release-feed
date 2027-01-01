@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.37.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.37.0) — 2027-01-01
+
+*   Requires `authn` and `authn-crds` version 0.93.0 or later.
+*   Added `oidcConfig.tlsCA` to specify a Secret containing the Certificate Authority trusted for Keycloak connections.
+*   Enables `authn` to connect to Keycloak via HTTPS using internal cluster addresses.
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-blueprint 0.22.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.22.0) — 2027-01-01
 
 - Promoting a restored database now requires `db.cloudnativepg.imageName` in values. Promotions without this field are refused to prevent irreversible upgrades to PostgreSQL 19 defaults in CloudNativePG 1.31.

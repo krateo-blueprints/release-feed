@@ -1,3 +1,18 @@
+## 0.37.0 — 2027-01-01
+
+## Breaking
+*   Requires `authn` and `authn-crds` version 0.93.0 or later.
+
+## Features
+*   Added `oidcConfig.tlsCA` to specify a Secret containing the Certificate Authority trusted for Keycloak connections.
+*   Enables `authn` to connect to Keycloak via HTTPS using internal cluster addresses.
+*   Render validation prevents configuring `tlsCA` with an HTTP discovery URL.
+
+## Documentation
+*   Added `examples/in-cluster-keycloak/` demonstrating internal HTTPS connectivity.
+*   Updated `docs/usage.md` with configuration details for `tlsCA`.
+
+
 ## 0.36.0 — 2027-01-01
 
 ### Breaking

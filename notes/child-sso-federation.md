@@ -1,3 +1,17 @@
+## 0.5.9 — 2027-01-01
+
+## Breaking
+
+*   The preflight Job now detects the account ID mode and records it in the ConfigMap `csso-account-id`. If detection fails, the Job stops and outputs instructions for manual resolution.
+
+## Changes
+
+*   **Own Keycloak Mode:** New installations identify users in Keystone by the OIDC subject. Name and email are mapped beside the subject. Existing installations continue to identify users by user name on every update.
+*   **OpenStack Credentials:** New OpenStack objects receive a token life of one hour and a module session of one minute.
+*   **Member Lasting Credentials:** The `openstack.memberLastingCredentials` setting remains `true` by default. When set to `false`, only administrators can create application, EC2, and general credentials. Trusts remain allowed for Heat usage.
+*   **External Mode:** Unchanged.
+
+
 ## 0.5.8 — 2026-12-31
 
 Composition labels listed in the `cmp-tag-properties` ConfigMap now appear as tags on networks and metadata on volumes. Tags set by other actors are preserved. This change accompanies updates to Tenant KOGs:

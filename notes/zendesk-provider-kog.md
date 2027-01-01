@@ -1,3 +1,18 @@
+## 0.7.0 — 2027-01-01
+
+## Breaking
+
+*   Default Zendesk field IDs have been removed. You must now explicitly set `restDefinitions.request.referenceFieldId` and `requestKind.fieldId`. The chart will fail to render if these are unset, specifying the missing configuration. `ticketFormId` is now optional.
+
+## New Features
+
+*   Closed request copies can be automatically deleted after a configured duration. Set `retention.afterClosed` (in whole hours) per organisation. This is disabled by default and requires Kyverno 1.19+ with the cleanup controller. This retention policy does not affect data stored in Zendesk.
+
+## Improvements
+
+*   Configuration error messages now identify the missing setting without echoing its value.
+
+
 ## 0.6.0 — 2027-01-01
 
 ### Breaking

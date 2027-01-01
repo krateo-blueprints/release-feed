@@ -1,3 +1,12 @@
+## 0.38.0 — 2027-01-01
+
+## 0.38.0
+
+The Pipeline resource now accepts an optional `spec.queue.name`. Pipelines created without a default queue cannot be started; adding this field repairs existing pipelines. If a declared queue is absent at Azure DevOps, it counts as drift.
+
+Pipeline read operations now fetch the latest revision instead of the last seen revision. Previously, changes made outside the resource were not detected, causing subsequent updates to be refused as outdated.
+
+
 ## 0.37.0 — 2026-12-31
 
 ### Configuration

@@ -1,3 +1,12 @@
+### [krateo-blueprints/azuredevops-provider-kog 0.38.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.38.0) — 2027-01-01
+
+The Pipeline resource now accepts an optional `spec.queue.name`. Pipelines created without a default queue cannot be started; adding this field repairs existing pipelines. If a declared queue is absent at Azure DevOps, it counts as drift.
+Pipeline read operations now fetch the latest revision instead of the last seen revision. Previously, changes made outside the resource were not detected, causing subsequent updates to be refused as outdated.
+
+[full note](notes/azuredevops-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-realm 0.35.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.35.0) — 2027-01-01
 
 *   **Provider Prerequisite:** Update `keycloak-config-kog` to 0.30.0 or later before upgrading this chart (0.31.0 for `stepUpLadder.realmFlow`, 0.36.0 for `agentRegistration.enabled`).

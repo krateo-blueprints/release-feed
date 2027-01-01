@@ -1,3 +1,15 @@
+## 0.5.10 — 2027-01-01
+
+## Breaking
+
+*   `openstack.memberLastingCredentials` defaults to `false` when `identityProvider.mode` is `own`. Only administrators can create or change application, EC2, and general credentials in Keystone. Set to `true` to retain Keystone's default rules.
+
+## Changes
+
+*   Updated policy for `external` mode to include `identity:update_credential`.
+*   Added integration proofs validating policies against real Keystone and Heat deployments.
+
+
 ## 0.5.9 — 2027-01-01
 
 ## Breaking

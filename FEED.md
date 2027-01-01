@@ -1,3 +1,13 @@
+### [krateo-blueprints/child-sso-federation 0.5.10](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.10) — 2027-01-01
+
+*   `openstack.memberLastingCredentials` defaults to `false` when `identityProvider.mode` is `own`. Only administrators can create or change application, EC2, and general credentials in Keystone. Set to `true` to retain Keystone's default rules.
+*   Updated policy for `external` mode to include `identity:update_credential`.
+*   Added integration proofs validating policies against real Keystone and Heat deployments.
+
+[full note](notes/child-sso-federation.md)
+
+---
+
 ### [krateo-blueprints/azuredevops-provider-kog 0.39.0](https://github.com/krateo-blueprints/azuredevops-provider-kog/releases/tag/0.39.0) — 2027-01-01
 
 Updates `oasgen-provider` from 1.24.2 to 1.26.1; no RestDefinition changes and compatibility floors remain >= 1.21.0.

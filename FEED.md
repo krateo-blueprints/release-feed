@@ -1,3 +1,13 @@
+### [krateo-blueprints/zendesk-provider-kog 0.6.0](https://github.com/krateo-blueprints/zendesk-provider-kog/releases/tag/0.6.0) — 2027-01-01
+
+- `retention.afterClosed` now accepts only "0". Any other value is refused.
+- Retention of closed requests requires Kyverno 1.16.0 or later.
+- The `verbose` value was removed from RestDefinition annotations.
+
+[full note](notes/zendesk-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/external-secrets-blueprint 3.0.1](https://github.com/krateo-blueprints/external-secrets-blueprint/releases/tag/3.0.1) — 2027-01-01
 
 *   Text fields are now validated before installation. Values unsupported by the vendor's chart are refused early, preventing installation failures caused by invalid input.

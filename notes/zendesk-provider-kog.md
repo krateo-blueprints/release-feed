@@ -1,3 +1,23 @@
+## 0.6.0 — 2027-01-01
+
+### Breaking
+
+- `retention.afterClosed` now accepts only "0". Any other value is refused.
+- Retention of closed requests requires Kyverno 1.16.0 or later.
+- The `verbose` value was removed from RestDefinition annotations.
+
+### Features
+
+- The provider can keep a list of help desk requests at the service desk, including those sent by mail. This is off by default.
+- Retention policies are available for copies of closed requests.
+- Chart icon URLs now point to specific commits to prevent breaks during version releases.
+
+### Maintenance
+
+- CI workflows updated to use shared reference checks (3.13.0).
+- Bumped `krateo-platformops/.github` workflows to 3.10.8.
+
+
 ## 0.5.1 — 2026-12-22
 
 ## 0.5.1

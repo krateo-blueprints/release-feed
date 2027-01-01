@@ -1,3 +1,12 @@
+### [krateo-blueprints/cloudnative-pg-blueprint 0.30.1](https://github.com/krateo-blueprints/cloudnative-pg-blueprint/releases/tag/0.30.1) — 2027-01-01
+
+*   **Text field validation:** Configurations containing text values unsupported by the vendor's chart are now refused before installation begins. This prevents deployment failures caused by invalid text fields.
+*   **Icon URL stability:** The chart icon URL now points to a specific commit instead of a branch. This ensures the icon displayed for released versions remains consistent even if the branch content changes. There is no visual change to existing cards.
+
+[full note](notes/cloudnative-pg-blueprint.md)
+
+---
+
 ### [krateo-blueprints/rustfs-blueprint 0.1.1](https://github.com/krateo-blueprints/rustfs-blueprint/releases/tag/0.1.1) — 2026-12-31
 
 - **Release check now finds CI test values** — the Helm CI values file was renamed from `ci/values-full.yaml` to `ci/full-values.yaml`, and the release validation script and test fixtures were updated to match. The chart itself is unchanged.

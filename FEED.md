@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-realm 0.35.0](https://github.com/krateo-blueprints/krateo-keycloak-realm/releases/tag/0.35.0) — 2027-01-01
+
+*   **Provider Prerequisite:** Update `keycloak-config-kog` to 0.30.0 or later before upgrading this chart (0.31.0 for `stepUpLadder.realmFlow`, 0.36.0 for `agentRegistration.enabled`).
+*   **Username Editing:** `realm.editUsernameAllowed` defaults to `false`. Users cannot change usernames unless explicitly set to `true`.
+*   **Client Grants:** OAuth 2.0 device grant and CIBA are disabled by default on created clients.
+
+[full note](notes/krateo-keycloak-realm.md)
+
+---
+
 ### [krateo-blueprints/openstack-volume-blueprint 0.1.1](https://github.com/krateo-blueprints/openstack-volume-blueprint/releases/tag/0.1.1) — 2027-01-01
 
 - Tag status reporting now includes tags that are not written. Changes affect tag property and status templates, tests, and documentation.

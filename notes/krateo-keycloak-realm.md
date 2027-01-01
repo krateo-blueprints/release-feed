@@ -1,3 +1,26 @@
+## 0.35.0 — 2027-01-01
+
+## Breaking
+
+*   **Provider Prerequisite:** Update `keycloak-config-kog` to 0.30.0 or later before upgrading this chart (0.31.0 for `stepUpLadder.realmFlow`, 0.36.0 for `agentRegistration.enabled`).
+*   **Username Editing:** `realm.editUsernameAllowed` defaults to `false`. Users cannot change usernames unless explicitly set to `true`.
+*   **Client Grants:** OAuth 2.0 device grant and CIBA are disabled by default on created clients.
+*   **Downgrade Step:** To revert to a previous version, set `realm.privacyNotice.enabled: false` and apply before uninstalling or downgrading the chart.
+
+## Changes
+
+*   **Email Actions:** The client now sets a base URL using its first absolute redirect URI.
+*   **Step-Up Ladder:** When enabled, users are prompted for passwords before setting up the code app.
+*   **Icon Stability:** The chart icon URL now references a specific commit hash instead of a branch.
+
+## New Configuration Options
+
+*   `users[].lifecycle`: Manage user state (`Active` or `Deactivated`).
+*   `agentRegistration.trustedClientHosts`: Define extra hosts for registering clients.
+*   `groupsClosedToIdentityProviders`: Restrict external identity provider mappers from adding users to specific groups.
+*   `realm.privacyNotice`: Configure privacy notice links on sign-in pages (requires login theme 0.4.0+).
+
+
 ## 0.34.2 — 2026-12-29
 
 ## Improved Text Field Validation and Quoting

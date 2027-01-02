@@ -1,3 +1,14 @@
+## 0.7.0 — 2027-01-02
+
+### Features
+
+*   The auth-bridge can now be configured to require the caller's token.
+*   New entries in `values.yaml` and `values.schema.json` support this configuration.
+*   Added `chart/templates/auth-bridge-caller-token.yaml` to deploy related resources.
+*   Added `chart/scripts/make-caller-token.py` for token handling.
+*   Updated sample manifests and examples to reflect the new configuration options.
+
+
 ## 0.6.6 — 2027-01-02
 
 - Updated documentation and example configurations to reference version 0.6.6.

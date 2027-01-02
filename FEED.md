@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-neutron-operator-kog 0.7.0](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.7.0) — 2027-01-02
+
+*   The auth-bridge can now be configured to require the caller's token.
+*   New entries in `values.yaml` and `values.schema.json` support this configuration.
+*   Added `chart/templates/auth-bridge-caller-token.yaml` to deploy related resources.
+
+[full note](notes/openstack-neutron-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/openstack-glance-operator-kog 0.3.0](https://github.com/krateo-blueprints/openstack-glance-operator-kog/releases/tag/0.3.0) — 2027-01-02
 
 *   **Auth-bridge caller token:** The auth-bridge now supports requiring the caller's token. New configuration options, templates (`auth-bridge-caller-token.yaml`), and scripts (`make-caller-token.py`, `validate-caller-token.py`) are included to support this workflow.

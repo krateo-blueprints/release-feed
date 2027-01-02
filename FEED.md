@@ -1,3 +1,12 @@
+### [krateo-blueprints/krateo-keycloak-blueprint 0.24.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.24.0) — 2027-01-02
+
+*   Removed the `keycloak-operator-view` RoleBinding from the `keycloak-operator` chart. The operator previously requested unused permissions from the cluster's built-in `view` role.
+*   Added a validation check to ensure all RoleBindings defined by the chart reference roles provided by the chart.
+
+[full note](notes/krateo-keycloak-blueprint.md)
+
+---
+
 ### [krateo-blueprints/zendesk-provider-kog 0.8.0](https://github.com/krateo-blueprints/zendesk-provider-kog/releases/tag/0.8.0) — 2027-01-02
 
 Support requests can now carry a category and a subcategory. Service owners can configure which categories are available and map each to a specific support queue.

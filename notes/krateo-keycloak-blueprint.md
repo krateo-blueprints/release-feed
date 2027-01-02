@@ -1,3 +1,13 @@
+## 0.24.0 — 2027-01-02
+
+## 0.24.0
+
+### Changes
+
+*   Removed the `keycloak-operator-view` RoleBinding from the `keycloak-operator` chart. The operator previously requested unused permissions from the cluster's built-in `view` role.
+*   Added a validation check to ensure all RoleBindings defined by the chart reference roles provided by the chart.
+
+
 ## 0.23.0 — 2027-01-02
 
 ### Database Configuration

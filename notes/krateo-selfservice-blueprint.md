@@ -1,3 +1,25 @@
+## 0.2.180 — 2027-01-02
+
+### New Tenant Blueprint
+
+A new `tenant` chart creates a team's namespace with a quota and grants listed users the right to create specific blueprints there. Network rules between tenants of a platform are now finalized by a dedicated step.
+
+### Documentation and Testing
+
+*   Added `docs/tenant-blueprint.md`, `docs/tenant-network-isolation.md`, and updated onboarding guides.
+*   Added validation tests for tenant isolation, separation policies, and refused kinds.
+*   Added scripts for kind-based tenant blueprint testing and separation checks.
+
+### System Updates
+
+*   Updated `selfservice-status` components to support tenant separation expressions.
+*   Updated `tenant-onboarding` values and policies.
+
+### Activation
+
+Existing platforms remain unaffected until the new blueprint is registered and platform keys are set.
+
+
 ## 0.2.179 — 2027-01-01
 
 ### Breaking

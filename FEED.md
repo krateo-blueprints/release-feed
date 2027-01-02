@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.180](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.180) — 2027-01-02
+
+A new `tenant` chart creates a team's namespace with a quota and grants listed users the right to create specific blueprints there. Network rules between tenants of a platform are now finalized by a dedicated step.
+*   Added `docs/tenant-blueprint.md`, `docs/tenant-network-isolation.md`, and updated onboarding guides.
+*   Added validation tests for tenant isolation, separation policies, and refused kinds.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-blueprint 0.23.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.23.0) — 2027-01-02
 
 Three new keys are available under `db.cloudnativepg`. All are neutral by default.

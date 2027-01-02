@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.182](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.182) — 2027-01-02
+
+*   The installer must be updated to carry this release's component entry for `selfservice-status`, which defines an additional field.
+*   **tenant-onboarding** and **user-layouts** now support `trigger: person`, allowing them to start from authn's Person object instead of the session Secret. The default behavior remains unchanged (`secret`).
+*   When using `trigger: person`, namespaces associated with deleted accounts are annotated with `krateo.io/tenant-retired`.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/zendesk-provider-kog 0.9.0](https://github.com/krateo-blueprints/zendesk-provider-kog/releases/tag/0.9.0) — 2027-01-02
 
 **zendesk-organisations** support rules now accept `definitionNamespace` within `organisations[].supportRules[]`.

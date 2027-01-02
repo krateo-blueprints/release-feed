@@ -1,3 +1,18 @@
+## 0.2.182 — 2027-01-02
+
+## Breaking
+
+*   The installer must be updated to carry this release's component entry for `selfservice-status`, which defines an additional field.
+
+## Changes
+
+*   **tenant-onboarding** and **user-layouts** now support `trigger: person`, allowing them to start from authn's Person object instead of the session Secret. The default behavior remains unchanged (`secret`).
+*   When using `trigger: person`, namespaces associated with deleted accounts are annotated with `krateo.io/tenant-retired`.
+*   Platforms can now be updated even if the owner's account has been deleted. No membership is written for the deleted owner, and `status.ownerMembership` reflects this state.
+*   **trial-reaper** logic updated: a list of groups cut by authn is no longer considered proof for namespace removal. The namespace persists, and the pass reports the status.
+*   Added documentation: `docs/sign-in-trigger.md`.
+
+
 ## 0.2.181 — 2027-01-02
 
 ### Breaking

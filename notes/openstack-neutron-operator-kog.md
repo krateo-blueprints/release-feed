@@ -1,3 +1,12 @@
+## 0.6.5 — 2027-01-02
+
+### Fixes
+*   Updates to `Subnet`, `Port`, and `FloatingIP` resources are now correctly propagated to OpenStack. Previously, modifications to these resources were not applied.
+
+### Features
+*   Configuration now accepts an optional request identifier.
+
+
 ## 0.6.4 — 2027-01-01
 
 ### Fixes

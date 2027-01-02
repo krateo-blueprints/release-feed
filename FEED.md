@@ -1,3 +1,12 @@
+### [krateo-blueprints/openstack-neutron-operator-kog 0.6.5](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.6.5) — 2027-01-02
+
+*   Updates to `Subnet`, `Port`, and `FloatingIP` resources are now correctly propagated to OpenStack. Previously, modifications to these resources were not applied.
+*   Configuration now accepts an optional request identifier.
+
+[full note](notes/openstack-neutron-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/keycloak-provider-kog 0.39.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.39.0) — 2027-01-02
 
 - Added `auth.externalSecret.controllerServiceAccount` to name the External Secrets controller service account. When configured, the chart permits token creation for the service account of each SecretStore by name. This supports External Secrets installations with `rbac.serviceAccountTokenCreate` set to `false`. The setting is off by default; no resources are rendered unless a name is provided.

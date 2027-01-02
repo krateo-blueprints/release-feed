@@ -1,3 +1,11 @@
+### [krateo-blueprints/keycloak-provider-kog 0.39.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.39.0) — 2027-01-02
+
+- Added `auth.externalSecret.controllerServiceAccount` to name the External Secrets controller service account. When configured, the chart permits token creation for the service account of each SecretStore by name. This supports External Secrets installations with `rbac.serviceAccountTokenCreate` set to `false`. The setting is off by default; no resources are rendered unless a name is provided.
+
+[full note](notes/keycloak-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-keycloak-blueprint 0.24.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.24.0) — 2027-01-02
 
 *   Removed the `keycloak-operator-view` RoleBinding from the `keycloak-operator` chart. The operator previously requested unused permissions from the cluster's built-in `view` role.

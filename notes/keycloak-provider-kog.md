@@ -1,3 +1,10 @@
+## 0.39.0 — 2027-01-02
+
+### Changes
+
+- Added `auth.externalSecret.controllerServiceAccount` to name the External Secrets controller service account. When configured, the chart permits token creation for the service account of each SecretStore by name. This supports External Secrets installations with `rbac.serviceAccountTokenCreate` set to `false`. The setting is off by default; no resources are rendered unless a name is provided.
+
+
 ## 0.38.0 — 2027-01-02
 
 ### Breaking Changes

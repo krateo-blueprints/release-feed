@@ -1,3 +1,12 @@
+### [krateo-blueprints/openstack-keystone-operator-kog 0.7.0](https://github.com/krateo-blueprints/openstack-keystone-operator-kog/releases/tag/0.7.0) — 2027-01-02
+
+The auth-bridge now supports requiring the caller's token. This update introduces new Helm templates and validation scripts to enforce the new authentication contract. Users configuring the auth-bridge should review the updated `values.yaml` and associated templates for new configuration options.
+The chart icon URL now references a specific commit hash instead of a branch name. This prevents the icon from changing or breaking for already-published versions, as branch-based icons can change over time. The icon file content remains byte-identical to the previous version.
+
+[full note](notes/openstack-keystone-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/openstack-neutron-operator-kog 0.7.0](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.7.0) — 2027-01-02
 
 *   The auth-bridge can now be configured to require the caller's token.

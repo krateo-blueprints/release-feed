@@ -1,3 +1,14 @@
+## 0.7.0 — 2027-01-02
+
+## Auth-bridge Token Requirement
+
+The auth-bridge now supports requiring the caller's token. This update introduces new Helm templates and validation scripts to enforce the new authentication contract. Users configuring the auth-bridge should review the updated `values.yaml` and associated templates for new configuration options.
+
+## Chart Icon Stability
+
+The chart icon URL now references a specific commit hash instead of a branch name. This prevents the icon from changing or breaking for already-published versions, as branch-based icons can change over time. The icon file content remains byte-identical to the previous version.
+
+
 ## 0.6.0 — 2026-12-26
 
 ### Features

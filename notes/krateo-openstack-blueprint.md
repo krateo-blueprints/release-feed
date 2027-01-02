@@ -1,3 +1,18 @@
+## 0.3.90 — 2027-01-02
+
+### Features
+- Added image builds for masakari, ceilometer, barbican, and gnocchi supporting OpenStack 2026.2.
+- Implemented a limit on access duration after a sign-in session is ended.
+
+### Fixes
+- The Neutron network agent now restarts automatically if it hangs following an Open vSwitch restart.
+- Configured time limits for the Horizon memcached client to prevent connection issues.
+- The blueprint descriptor is now published using only the current installation's addresses.
+
+### Infrastructure
+- The memcached service now uses the official 1.6.47 Alpine image.
+
+
 ## 0.3.89 — 2026-12-31
 
 ### Breaking

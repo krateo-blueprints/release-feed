@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-openstack-blueprint 0.3.90](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.90) — 2027-01-02
+
+- Added image builds for masakari, ceilometer, barbican, and gnocchi supporting OpenStack 2026.2.
+- Implemented a limit on access duration after a sign-in session is ended.
+- The Neutron network agent now restarts automatically if it hangs following an Open vSwitch restart.
+
+[full note](notes/krateo-openstack-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.181](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.181) — 2027-01-02
 
 *   **Installation Order:** Apply `child-platform-profile-crd` before the profile during installation or upgrades.

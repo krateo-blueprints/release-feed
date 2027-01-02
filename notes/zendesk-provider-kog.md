@@ -1,3 +1,14 @@
+## 0.8.0 — 2027-01-02
+
+### Features
+
+Support requests can now carry a category and a subcategory. Service owners can configure which categories are available and map each to a specific support queue.
+
+These settings are off by default; existing installations behave unchanged unless configured.
+
+A new chart, `zendesk-organisations-crd`, is introduced. If you enable category and queue settings, install this chart before installing `zendesk-organisations`.
+
+
 ## 0.7.0 — 2027-01-01
 
 ## Breaking

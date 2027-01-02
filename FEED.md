@@ -1,3 +1,13 @@
+### [krateo-blueprints/zendesk-provider-kog 0.8.0](https://github.com/krateo-blueprints/zendesk-provider-kog/releases/tag/0.8.0) — 2027-01-02
+
+Support requests can now carry a category and a subcategory. Service owners can configure which categories are available and map each to a specific support queue.
+These settings are off by default; existing installations behave unchanged unless configured.
+A new chart, `zendesk-organisations-crd`, is introduced. If you enable category and queue settings, install this chart before installing `zendesk-organisations`.
+
+[full note](notes/zendesk-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.180](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.180) — 2027-01-02
 
 A new `tenant` chart creates a team's namespace with a quota and grants listed users the right to create specific blueprints there. Network rules between tenants of a platform are now finalized by a dedicated step.

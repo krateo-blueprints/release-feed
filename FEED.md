@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-keycloak-blueprint 0.23.0](https://github.com/krateo-blueprints/krateo-keycloak-blueprint/releases/tag/0.23.0) — 2027-01-02
+
+Three new keys are available under `db.cloudnativepg`. All are neutral by default.
+- `affinity.podAntiAffinityType` and `affinity.topologyKey`: Configure instances to run on different machines, as a preference or a rule.
+- `synchronous.dataDurability`: Ensures a write is confirmed only once a standby has received it.
+
+[full note](notes/krateo-keycloak-blueprint.md)
+
+---
+
 ### [krateo-blueprints/keycloak-provider-kog 0.38.0](https://github.com/krateo-blueprints/keycloak-provider-kog/releases/tag/0.38.0) — 2027-01-02
 
 `KeycloakUser` password credentials now enforce strict validation. You must specify exactly one of `valueSecretRef` (plain value) or `secretDataSecretRef` (with `credentialData`). Configurations providing both or neither are refused. Invalid hashes and empty Secret keys are also rejected before submission.

@@ -1,3 +1,25 @@
+## 0.23.0 — 2027-01-02
+
+### Database Configuration
+
+Three new keys are available under `db.cloudnativepg`. All are neutral by default.
+
+- `affinity.podAntiAffinityType` and `affinity.topologyKey`: Configure instances to run on different machines, as a preference or a rule.
+- `synchronous.dataDurability`: Ensures a write is confirmed only once a standby has received it.
+- `primaryUpdateMethod`: Selects restart or switchover when the primary is replaced.
+
+Guidance on figures and selection is in `docs/configuration.md`.
+
+### Documentation
+
+- `docs/api.md` and `README.md` explicitly state constraints regarding what the restore identity must not do.
+
+### Internal Improvements
+
+- Added end-to-end tests and scripts for database instance validation under `hack/e2e/`.
+- Updated Helm templates and values schema to support new database configuration options.
+
+
 ## 0.22.0 — 2027-01-01
 
 ### Breaking

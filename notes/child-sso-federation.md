@@ -1,3 +1,11 @@
+## 0.5.11 — 2027-01-02
+
+- `openstack.tenantServiceUser` now supports `identityProvider.mode: external` in addition to `own`.
+- Disabling the tenant service user now triggers removal of tenant providers, the Keystone user, and associated Secrets once no network or volume orders remain.
+- Service user and provider removal jobs now respect `waitTimeoutSeconds`.
+- Newly generated passwords meet a minimum length of 32 characters; existing Secrets retain their values.
+
+
 ## 0.5.10 — 2027-01-01
 
 ## Breaking

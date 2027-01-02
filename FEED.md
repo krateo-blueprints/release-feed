@@ -1,3 +1,13 @@
+### [krateo-blueprints/child-sso-federation 0.5.11](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.11) — 2027-01-02
+
+- `openstack.tenantServiceUser` now supports `identityProvider.mode: external` in addition to `own`.
+- Disabling the tenant service user now triggers removal of tenant providers, the Keystone user, and associated Secrets once no network or volume orders remain.
+- Service user and provider removal jobs now respect `waitTimeoutSeconds`.
+
+[full note](notes/child-sso-federation.md)
+
+---
+
 ### [krateo-blueprints/openstack-neutron-operator-kog 0.6.6](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.6.6) — 2027-01-02
 
 - Updated documentation and example configurations to reference version 0.6.6.

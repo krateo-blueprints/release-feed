@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-network-blueprint 0.1.7](https://github.com/krateo-blueprints/openstack-network-blueprint/releases/tag/0.1.7) — 2027-01-02
+
+*   Order edits now either reach OpenStack or are refused.
+*   Configuration schema updated to accept an optional request ID.
+*   Chart templates updated for network, router, router-interface, subnet, and tag-properties resources.
+
+[full note](notes/openstack-network-blueprint.md)
+
+---
+
 ### [krateo-blueprints/openstack-volume-blueprint 0.1.4](https://github.com/krateo-blueprints/openstack-volume-blueprint/releases/tag/0.1.4) — 2027-01-02
 
 - Volume order edits now reliably reach OpenStack or are explicitly refused, preventing silent failures during volume modifications.

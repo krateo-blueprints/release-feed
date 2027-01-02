@@ -1,3 +1,15 @@
+## 0.1.7 — 2027-01-02
+
+## 0.1.7
+
+### Features
+
+*   Order edits now either reach OpenStack or are refused.
+*   Configuration schema updated to accept an optional request ID.
+*   Chart templates updated for network, router, router-interface, subnet, and tag-properties resources.
+*   Example compositions updated.
+
+
 ## 0.1.4 — 2027-01-01
 
 ### Features

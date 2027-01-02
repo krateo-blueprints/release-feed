@@ -1,3 +1,13 @@
+### [krateo-blueprints/krateo-selfservice-blueprint 0.2.181](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.181) — 2027-01-02
+
+*   **Installation Order:** Apply `child-platform-profile-crd` before the profile during installation or upgrades.
+*   **Console Sign-In Levels:** Approved blueprint versions can now enforce specific sign-in levels for their consoles. The gate-writer records the level, and customer platforms enforce it during rendering. This feature is disabled by default.
+*   **Tenant Onboarding:** Child control planes are now counted from Vcluster compositions. `ChildPlatformProfile` introduces the `childAccess.readers` list. The `childAccess.collectorServiceAccount` field is deprecated but remains functional if the readers list is empty.
+
+[full note](notes/krateo-selfservice-blueprint.md)
+
+---
+
 ### [krateo-blueprints/openstack-keystone-operator-kog 0.7.0](https://github.com/krateo-blueprints/openstack-keystone-operator-kog/releases/tag/0.7.0) — 2027-01-02
 
 The auth-bridge now supports requiring the caller's token. This update introduces new Helm templates and validation scripts to enforce the new authentication contract. Users configuring the auth-bridge should review the updated `values.yaml` and associated templates for new configuration options.

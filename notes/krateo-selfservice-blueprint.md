@@ -1,3 +1,22 @@
+## 0.2.181 — 2027-01-02
+
+### Breaking
+
+*   **Installation Order:** Apply `child-platform-profile-crd` before the profile during installation or upgrades.
+
+### Changes
+
+*   **Console Sign-In Levels:** Approved blueprint versions can now enforce specific sign-in levels for their consoles. The gate-writer records the level, and customer platforms enforce it during rendering. This feature is disabled by default.
+*   **Tenant Onboarding:** Child control planes are now counted from Vcluster compositions. `ChildPlatformProfile` introduces the `childAccess.readers` list. The `childAccess.collectorServiceAccount` field is deprecated but remains functional if the readers list is empty.
+*   **Trial Reaper:** Tenant teardown logic now requires verification that the user is a person and holds no administrator role.
+*   **Secret Stores:** Stores authenticating via ServiceAccount now automatically include a Role and RoleBinding granting External Secrets access to a token for that account.
+*   **New Chart:** Added `gate-writer-crd` to support reporting kinds for approvers.
+
+### Fixes
+
+*   Corrected a reference to `docs/configuration.md` in the changelog.
+
+
 ## 0.2.180 — 2027-01-02
 
 ### New Tenant Blueprint

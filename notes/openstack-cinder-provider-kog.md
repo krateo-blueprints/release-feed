@@ -1,3 +1,13 @@
+## 0.3.0 — 2027-01-02
+
+### Features
+
+*   The auth-bridge can now be configured to require the caller's token.
+*   New chart templates added for caller token handling (`auth-bridge-caller-token.yaml`) and resource validation (`vap-create-only.yaml`).
+*   Chart values and schema updated to support new authentication options.
+*   The `openstack-auth-proxy.py` script has been updated to support token logic.
+
+
 ## 0.2.2 — 2027-01-01
 
 ### Bug Fixes

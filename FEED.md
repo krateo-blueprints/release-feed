@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-cinder-provider-kog 0.3.0](https://github.com/krateo-blueprints/openstack-cinder-provider-kog/releases/tag/0.3.0) — 2027-01-02
+
+*   The auth-bridge can now be configured to require the caller's token.
+*   New chart templates added for caller token handling (`auth-bridge-caller-token.yaml`) and resource validation (`vap-create-only.yaml`).
+*   Chart values and schema updated to support new authentication options.
+
+[full note](notes/openstack-cinder-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/krateo-openstack-blueprint 0.3.90](https://github.com/krateo-blueprints/krateo-openstack-blueprint/releases/tag/0.3.90) — 2027-01-02
 
 - Added image builds for masakari, ceilometer, barbican, and gnocchi supporting OpenStack 2026.2.

@@ -1,3 +1,14 @@
+## 0.9.0 — 2027-01-02
+
+### New Features
+
+**zendesk-organisations** support rules now accept `definitionNamespace` within `organisations[].supportRules[]`.
+
+- Service `ownerGroups` are granted `get` permissions on the named `CompositionDefinition` object.
+- Disabled by default.
+- If the namespace does not exist, the permission is omitted without failing the update.
+
+
 ## 0.8.0 — 2027-01-02
 
 ### Features

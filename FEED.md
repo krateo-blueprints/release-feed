@@ -1,3 +1,13 @@
+### [krateo-blueprints/zendesk-provider-kog 0.9.0](https://github.com/krateo-blueprints/zendesk-provider-kog/releases/tag/0.9.0) — 2027-01-02
+
+**zendesk-organisations** support rules now accept `definitionNamespace` within `organisations[].supportRules[]`.
+- Service `ownerGroups` are granted `get` permissions on the named `CompositionDefinition` object.
+- Disabled by default.
+
+[full note](notes/zendesk-provider-kog.md)
+
+---
+
 ### [krateo-blueprints/openstack-cinder-provider-kog 0.3.0](https://github.com/krateo-blueprints/openstack-cinder-provider-kog/releases/tag/0.3.0) — 2027-01-02
 
 *   The auth-bridge can now be configured to require the caller's token.

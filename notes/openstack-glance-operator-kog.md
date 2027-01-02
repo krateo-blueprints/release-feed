@@ -1,3 +1,15 @@
+## 0.3.0 — 2027-01-02
+
+### Features
+*   **Auth-bridge caller token:** The auth-bridge now supports requiring the caller's token. New configuration options, templates (`auth-bridge-caller-token.yaml`), and scripts (`make-caller-token.py`, `validate-caller-token.py`) are included to support this workflow.
+
+### Maintenance
+*   **Chart icon stability:** The chart icon URL now references a specific commit hash instead of a branch name. This prevents icons from changing or breaking for already-published chart versions.
+
+### Documentation
+*   Updates to `configuration.md`, `quickstart.md`, and `usage.md` reflect the new authentication capabilities.
+
+
 ## 0.2.0 — 2026-12-26
 
 ### Breaking

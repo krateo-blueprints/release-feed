@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-glance-operator-kog 0.3.0](https://github.com/krateo-blueprints/openstack-glance-operator-kog/releases/tag/0.3.0) — 2027-01-02
+
+*   **Auth-bridge caller token:** The auth-bridge now supports requiring the caller's token. New configuration options, templates (`auth-bridge-caller-token.yaml`), and scripts (`make-caller-token.py`, `validate-caller-token.py`) are included to support this workflow.
+*   **Chart icon stability:** The chart icon URL now references a specific commit hash instead of a branch name. This prevents icons from changing or breaking for already-published chart versions.
+*   Updates to `configuration.md`, `quickstart.md`, and `usage.md` reflect the new authentication capabilities.
+
+[full note](notes/openstack-glance-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/child-sso-federation 0.5.11](https://github.com/krateo-blueprints/child-sso-federation/releases/tag/0.5.11) — 2027-01-02
 
 - `openstack.tenantServiceUser` now supports `identityProvider.mode: external` in addition to `own`.

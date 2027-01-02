@@ -1,3 +1,14 @@
+## 0.38.0 — 2027-01-02
+
+### Breaking Changes
+
+`KeycloakUser` password credentials now enforce strict validation. You must specify exactly one of `valueSecretRef` (plain value) or `secretDataSecretRef` (with `credentialData`). Configurations providing both or neither are refused. Invalid hashes and empty Secret keys are also rejected before submission.
+
+### Features
+
+`KeycloakUser` resources support setting a password as a ready-made hash from a Secret. Use `secretDataSecretRef` to reference a Secret containing the hash.
+
+
 ## 0.37.0 — 2026-12-29
 
 ## 0.37.0

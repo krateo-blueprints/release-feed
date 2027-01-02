@@ -1,3 +1,13 @@
+### [krateo-blueprints/openstack-volume-blueprint 0.1.4](https://github.com/krateo-blueprints/openstack-volume-blueprint/releases/tag/0.1.4) — 2027-01-02
+
+- Volume order edits now reliably reach OpenStack or are explicitly refused, preventing silent failures during volume modifications.
+- Added optional request ID support for tracking volume operations.
+- Updated configuration, usage, and example docs to reflect new order edit behavior and request ID options.
+
+[full note](notes/openstack-volume-blueprint.md)
+
+---
+
 ### [krateo-blueprints/krateo-selfservice-blueprint 0.2.182](https://github.com/krateo-blueprints/krateo-selfservice-blueprint/releases/tag/0.2.182) — 2027-01-02
 
 *   The installer must be updated to carry this release's component entry for `selfservice-status`, which defines an additional field.

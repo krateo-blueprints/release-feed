@@ -1,3 +1,19 @@
+## 0.1.4 — 2027-01-02
+
+## Features
+
+- Volume order edits now reliably reach OpenStack or are explicitly refused, preventing silent failures during volume modifications.
+- Added optional request ID support for tracking volume operations.
+
+## Documentation
+
+- Updated configuration, usage, and example docs to reflect new order edit behavior and request ID options.
+
+## Tests
+
+- Added test coverage for order edit propagation and request ID handling.
+
+
 ## 0.1.3 — 2027-01-01
 
 ## OpenStack Tag Compatibility

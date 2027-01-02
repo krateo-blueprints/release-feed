@@ -1,3 +1,8 @@
+## 0.6.6 — 2027-01-02
+
+- Updated documentation and example configurations to reference version 0.6.6.
+
+
 ## 0.6.5 — 2027-01-02
 
 ### Fixes

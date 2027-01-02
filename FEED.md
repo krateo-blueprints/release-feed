@@ -1,3 +1,11 @@
+### [krateo-blueprints/openstack-neutron-operator-kog 0.6.6](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.6.6) — 2027-01-02
+
+- Updated documentation and example configurations to reference version 0.6.6.
+
+[full note](notes/openstack-neutron-operator-kog.md)
+
+---
+
 ### [krateo-blueprints/openstack-neutron-operator-kog 0.6.5](https://github.com/krateo-blueprints/openstack-neutron-operator-kog/releases/tag/0.6.5) — 2027-01-02
 
 *   Updates to `Subnet`, `Port`, and `FloatingIP` resources are now correctly propagated to OpenStack. Previously, modifications to these resources were not applied.
